@@ -29,7 +29,7 @@ if ( ! class_exists( 'Sydney_Style_Book' ) ) :
 
 	public function enqueue() {
         wp_enqueue_style( 'sydney-style-book', get_template_directory_uri() . '/inc/customizer/style-book/css/styles.min.css', array(), '20260819' );
-        wp_enqueue_script( 'sydney-style-book', get_template_directory_uri() . '/inc/customizer/style-book/js/scripts.min.js', array( 'customize-controls' ), '20260910', true );
+        wp_enqueue_script( 'sydney-style-book', get_template_directory_uri() . '/inc/customizer/style-book/js/scripts.min.js', array( 'customize-controls' ), '20261125', true );
 
             /**
              * Dynamic CSS
@@ -49,8 +49,11 @@ if ( ! class_exists( 'Sydney_Style_Book' ) ) :
             $custom .= Sydney_Custom_CSS::get_top_bottom_padding_css( 'button_top_bottom_padding', $defaults = array( 'desktop' => 12, 'tablet' => 12, 'mobile' => 12 ), '.sydney-style-book-section-content .roll-button' );
             $custom .= Sydney_Custom_CSS::get_left_right_padding_css( 'button_left_right_padding', $defaults = array( 'desktop' => 35, 'tablet' => 35, 'mobile' => 35 ), '.sydney-style-book-section-content .roll-button' );
 
-            $buttons_radius = get_theme_mod( 'buttons_radius', 0 );
-            $custom .= ".sydney-style-book-section-content .roll-button { border-radius:" . intval( $buttons_radius ) . "px;}" . "\n";
+            // New sites: the controls frame never loads the theme stylesheet, so it gets the corner radius here.
+            if ( ! sydney_is_legacy_design() ) {
+                $custom .= Sydney_Custom_CSS::get_radius_css( '.sydney-style-book' );
+            }
+            $custom .= ".sydney-style-book-section-content .roll-button { border-radius:" . Sydney_Custom_CSS::get_buttons_radius() . ";}" . "\n";
 
             $custom .= Sydney_Custom_CSS::get_font_sizes_css( 'button_font_size', $defaults = array( 'desktop' => 13, 'tablet' => 13, 'mobile' => 13 ), '.sydney-style-book-section-content .roll-button' );
             $button_text_transform = get_theme_mod( 'button_text_transform', 'uppercase' );
@@ -143,8 +146,12 @@ if ( ! class_exists( 'Sydney_Style_Book' ) ) :
             $body_font      = is_array( $body_font )     ? $body_font     : json_decode( $typography_defaults, true );
             $headings_font  = is_array( $headings_font ) ? $headings_font : json_decode( $typography_defaults, true );
 
-            $custom .= ".sydney-style-book-section-content .style-book-body { font-family:\"" . esc_attr( $body_font['font'] ) . "\"," . esc_attr( $body_font['category'] ) . '; font-weight: ' . esc_attr( $body_font['regularweight'] ) . ';}' . "\n";
-            $custom .= ".sydney-style-book-section-content h1.style-book-heading, .sydney-style-book-section-content h2.style-book-heading, .sydney-style-book-section-content h3.style-book-heading, .sydney-style-book-section-content h4.style-book-heading, .sydney-style-book-section-content h5.style-book-heading, .sydney-style-book-section-content h6.style-book-heading { font-family:\"" . esc_attr( $headings_font['font'] ) . "\"," . esc_attr( $headings_font['category'] ) . '; font-weight: ' . esc_attr( $headings_font['regularweight'] ) . ';}' . "\n";
+            if ( 'System default' !== $body_font['font'] ) {
+                $custom .= ".sydney-style-book-section-content .style-book-body { " . Sydney_Custom_CSS::get_font_css( $body_font ) . '}' . "\n";
+            }
+            if ( 'System default' !== $headings_font['font'] ) {
+                $custom .= ".sydney-style-book-section-content h1.style-book-heading, .sydney-style-book-section-content h2.style-book-heading, .sydney-style-book-section-content h3.style-book-heading, .sydney-style-book-section-content h4.style-book-heading, .sydney-style-book-section-content h5.style-book-heading, .sydney-style-book-section-content h6.style-book-heading { " . Sydney_Custom_CSS::get_font_css( $headings_font ) . '}' . "\n";
+            }
 
             //Headings styling
             $custom .= Sydney_Custom_CSS::get_font_sizes_css( 'h1_font_size', $defaults = array( 'desktop' => 48, 'tablet' => 42, 'mobile' => 32 ), '.sydney-style-book-section-content h1.style-book-heading' );

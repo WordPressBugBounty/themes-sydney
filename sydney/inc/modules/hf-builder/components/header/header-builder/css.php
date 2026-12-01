@@ -14,6 +14,7 @@ $min_width         = $mobile_breakpoint + 1;
 
 // Some of the CSS below is already present in the .CSS files. However we have to duplicate it here 
 // because the breakpoint in those static CSS files are not dynamic.
+// The sticky header rules near the end of this block exist only here.
 $css .= "
     @media (max-width: {$mobile_breakpoint}px) {
         .shfb-header.shfb-mobile,
@@ -30,7 +31,7 @@ $css .= "
         }
 
         .sydney-mega-menu-column {
-            margin-left: -10px;
+            margin-left: calc(-1 * var(--sydney-space-2));
         }
         .sydney-mega-menu-column > .sydney-dropdown-link,
         .sydney-mega-menu-column > span {
@@ -61,6 +62,89 @@ $css .= "
             display: flex;
             -ms-flex-wrap: wrap;
             flex-wrap: wrap;
+        }
+    }
+
+    /* Desktop-specific sticky header rules */
+    @media (min-width: {$min_width}px) {
+        /* Ensure mobile headers are never sticky on desktop */
+        .shfb-mobile.has-sticky-header {
+            position: relative !important;
+        }
+
+        .shfb-mobile .shfb-sticky-header.sticky-active {
+            position: relative !important;
+        }
+
+        body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
+            top: 0;
+        }
+
+        body.sticky-header-active.sydney-site-layout-boxed.sydney-scrolling-down .shfb.has-sticky-header.sticky-row-main-header-row.sticky-scrolltop {
+            -webkit-transform: translate3d(-50%, -100%, 0);
+            transform: translate3d(-50%, -100%, 0);
+        }
+
+        body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
+            left: auto;
+        }
+    }
+
+    /* Mobile-specific sticky header rules */
+    @media (max-width: {$mobile_breakpoint}px) {
+        /* Ensure desktop headers are never sticky on mobile */
+        .shfb-desktop.has-sticky-header {
+            position: relative !important;
+        }
+
+        .shfb-desktop .shfb-sticky-header.sticky-active {
+            position: relative !important;
+        }
+    }
+
+    /* Admin bar offsets: core's admin bar is 32px above 782px, whatever the header breakpoint */
+    @media (min-width: 783px) {
+        body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
+            top: calc(var(--sydney_padded_spacing, 25px) + 32px);
+        }
+
+        body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
+            top: calc(var(--sydney_padded_spacing, 25px) + 32px);
+        }
+
+        .admin-bar .shfb.has-sticky-header.sticky-row-all {
+            top: 32px;
+        }
+
+        .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-main-header-row .sticky-active {
+            top: 32px;
+        }
+
+        .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-below-header-row .sticky-active {
+            top: 32px;
+        }
+    }
+
+    /* Admin bar offsets: core's admin bar is 46px at 782px and below, whatever the header breakpoint */
+    @media (max-width: 782px) {
+        body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
+            top: calc(var(--sydney_padded_spacing, 25px) + 46px);
+        }
+
+        body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
+            top: calc(var(--sydney_padded_spacing, 25px) + 46px);
+        }
+
+        .admin-bar .shfb.has-sticky-header.sticky-row-all {
+            top: 46px;
+        }
+
+        .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-main-header-row .sticky-active {
+            top: 46px;
+        }
+
+        .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-below-header-row .sticky-active {
+            top: 46px;
         }
     }
 ";

@@ -69,6 +69,8 @@ if ( post_password_required() ) {
 	<?php 
 		$args = array(
 			'comment_notes_after'  => '',
+			'title_reply_before'   => '<h4 id="reply-title" class="comment-reply-title">',
+			'title_reply_after'    => '</h4>',
 		);
 		comment_form($args);
 	?>

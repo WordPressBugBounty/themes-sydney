@@ -115,22 +115,31 @@ if ( ! function_exists( 'sydney_posted_by' ) ) :
 
 		$byline = '<span class="author vcard">';
 		if ( $show_avatar ) {
-			$avatar = get_avatar( get_the_author_meta( 'email', $author ) , 16 );
+			// 20px, so the 2x srcset WordPress adds is 40px.
+			$avatar = get_avatar( get_the_author_meta( 'email', $author ) , 20 );
 		} else {
 			$avatar = '';
 		}
 
-		$byline .= sprintf(
-			/* translators: %1$s: avatar, %2$s: author name. */
-			esc_html_x( 'By %1$s %2$s', 'post author', 'sydney' ),
-			$avatar,
-			// Resolved from the post, not from the loop globals: Pro renders the
-			// single page header on sydney_before_main_container_start, which
-			// fires before the_post(), so get_the_author() and
-			// get_the_author_meta( 'ID' ) both read an unset $authordata and
-			// return nothing. Sydney#610.
-			'<a class="url fn n" href="' . esc_url( get_author_posts_url( $author ) ) . '">' . esc_html( get_the_author_meta( 'display_name', $author ) ) . '</a>'
-		);
+		// Resolved from the post, not from the loop globals: Pro renders the
+		// single page header on sydney_before_main_container_start, which
+		// fires before the_post(), so get_the_author() and
+		// get_the_author_meta( 'ID' ) both read an unset $authordata and
+		// return nothing. Sydney#610.
+		$author_link = '<a class="url fn n" href="' . esc_url( get_author_posts_url( $author ) ) . '">' . esc_html( get_the_author_meta( 'display_name', $author ) ) . '</a>';
+
+		if ( sydney_is_legacy_design() ) {
+			$byline .= sprintf(
+				/* translators: %1$s: avatar, %2$s: author name. */
+				esc_html_x( 'By %1$s %2$s', 'post author', 'sydney' ),
+				$avatar,
+				$author_link
+			);
+		} else {
+			// New sites: the avatar, when shown, then the name, with no "By".
+			// The stylesheet sets the gap between them.
+			$byline .= $avatar . $author_link;
+		}
 
 		$byline .= '</span>';
 

@@ -6,8 +6,11 @@
  * filtering template_include: WooCommerce's own coming soon mode and the page
  * builders filter that later and would win. Priority 11 is after core's
  * redirect_canonical and the sitemap renderer (both at 10) and before
- * template-loader.php serves robots.txt, the favicon and feeds, which is why
- * those three are bypassed by hand.
+ * template-loader.php serves robots.txt and the favicon, which is why those
+ * two are bypassed by hand. Feeds follow the mode like any other URL.
+ *
+ * REST requests never reach template_redirect, so anonymous REST requests are
+ * gated separately on rest_pre_dispatch by gate_rest().
  *
  * Order: bypass checks, headers, query swap, render, exit.
  *
@@ -81,6 +84,7 @@ if ( ! class_exists( 'Sydney_Coming_Soon_Gate' ) ) :
 		 */
 		public static function init() {
 			add_action( 'template_redirect', array( __CLASS__, 'maybe_render' ), 11 );
+			add_filter( 'rest_pre_dispatch', array( __CLASS__, 'gate_rest' ), 10, 3 );
 		}
 
 		/**
@@ -215,6 +219,54 @@ if ( ! class_exists( 'Sydney_Coming_Soon_Gate' ) ) :
 		}
 
 		/**
+		 * Whether this caller would get the Placeholder page, for requests that
+		 * have no URL to cover: REST and AJAX. Pro's display conditions are not
+		 * asked, so the check fails closed. edit_posts keeps Authors and
+		 * Contributors in the block editor, which runs on the REST API.
+		 *
+		 * @return bool
+		 */
+		public static function caller_gets_placeholder() {
+			if ( 'off' === Sydney_Coming_Soon::get_mode() ) {
+				return false;
+			}
+
+			if ( current_user_can( 'edit_posts' ) ) {
+				return false;
+			}
+
+			return ! self::user_sees_real_site();
+		}
+
+		/**
+		 * Refuse the REST API, whatever the method, to a caller who would get
+		 * the Placeholder page. Runs on rest_pre_dispatch, after authentication
+		 * is final. A write is refused too: its answer can carry the content
+		 * the mode withholds.
+		 *
+		 * @param mixed           $result  Response to short-circuit with, or null.
+		 * @param WP_REST_Server  $server  Server instance.
+		 * @param WP_REST_Request $request Request.
+		 * @return mixed
+		 */
+		public static function gate_rest( $result, $server, $request ) {
+			if ( 'off' === Sydney_Coming_Soon::get_mode() ) {
+				return $result;
+			}
+
+			// A response the mode governs must not be cached, whoever gets it.
+			add_filter( 'rest_send_nocache_headers', '__return_true' );
+
+			if ( ! self::caller_gets_placeholder() ) {
+				return $result;
+			}
+
+			// Refused even when an earlier filter short-circuited: that could be
+			// a cached copy of the content.
+			return new WP_Error( 'sydney_site_mode', __( 'This site is not available.', 'sydney' ), array( 'status' => 503 ) );
+		}
+
+		/**
 		 * Whether the mode applies to this URL.
 		 *
 		 * @return bool
@@ -229,18 +281,25 @@ if ( ! class_exists( 'Sydney_Coming_Soon_Gate' ) ) :
 		}
 
 		/**
-		 * Requests that always get through: robots.txt, the favicon, feeds,
+		 * Requests that always get through: robots.txt, the favicon,
 		 * /.well-known/, XML sitemaps, WooCommerce's wc-api and core's shortcut
 		 * URLs to the admin and the login screen. wp-admin, wp-login.php,
-		 * admin-ajax, the REST API and wp-cron never reach template_redirect.
+		 * admin-ajax and wp-cron never reach template_redirect, and the REST
+		 * API is gated by gate_rest().
 		 *
 		 * @return bool
 		 */
 		public static function is_always_reachable() {
+			// A feed follows the mode whatever its path: query vars in the query
+			// string or a POST body override the ones parsed from the path.
+			if ( is_feed() ) {
+				return false;
+			}
+
 			$reachable = false;
 			$path      = self::request_path();
 
-			if ( is_robots() || is_favicon() || is_feed() ) {
+			if ( is_robots() || is_favicon() ) {
 				$reachable = true;
 			} elseif ( 0 === strpos( $path, '.well-known/' ) ) {
 				$reachable = true;
@@ -298,14 +357,22 @@ if ( ! class_exists( 'Sydney_Coming_Soon_Gate' ) ) :
 		}
 
 		/**
-		 * Status and cache headers for the Placeholder page. Coming Soon is a
-		 * normal 200 on every URL, unknown ones included. Maintenance is a 503
-		 * that tells crawlers to come back in an hour.
+		 * Status, cache and content type headers for the Placeholder page.
+		 * Coming Soon is a normal 200 on every URL, unknown ones included.
+		 * Maintenance is a 503 that tells crawlers to come back in an hour.
 		 *
 		 * @param string $mode 'coming-soon' or 'maintenance'.
 		 */
 		public static function send_headers( $mode ) {
 			self::no_cache();
+
+			// WP::send_headers() already gave a feed URL the feed's content type
+			// and ETag. Without removing the ETag, a client that cached the
+			// Placeholder gets 304 on the real feed after the mode is switched off.
+			if ( is_feed() ) {
+				header( 'Content-Type: ' . get_option( 'html_type' ) . '; charset=' . get_option( 'blog_charset' ) );
+				header_remove( 'ETag' );
+			}
 
 			if ( 'maintenance' === $mode ) {
 				status_header( 503 );
@@ -501,7 +568,7 @@ if ( ! class_exists( 'Sydney_Coming_Soon_Gate' ) ) :
 		public static function enqueue_page_assets() {
 			// The Log in link sits on whatever the design puts behind it, so it
 			// carries its own dark pill rather than taking the design's colors.
-			wp_add_inline_style( 'sydney-style-min', 'body.sydney-coming-soon{margin:0;padding:0}#sydney-coming-soon{min-height:100vh}body.sydney-coming-soon .sydney-coming-soon-login{position:fixed;bottom:16px;left:50%;z-index:99;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.4;text-decoration:none}body.sydney-coming-soon .sydney-coming-soon-login:hover,body.sydney-coming-soon .sydney-coming-soon-login:focus{background:rgba(0,0,0,.8);color:#fff}' );
+			wp_add_inline_style( 'sydney-style-min', 'body.sydney-coming-soon{margin:0;padding:0}#sydney-coming-soon{min-height:100vh}body.sydney-coming-soon .sydney-coming-soon-login{position:fixed;bottom:16px;left:50%;z-index:99;transform:translateX(-50%);padding:var(--sydney-space-1) var(--sydney-space-3);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.4;text-decoration:none}body.sydney-coming-soon .sydney-coming-soon-login:hover,body.sydney-coming-soon .sydney-coming-soon-login:focus{background:rgba(0,0,0,.8);color:#fff}' );
 
 			$page_id = self::$page_id;
 

@@ -331,7 +331,7 @@ class Sydney_Header_Footer_Builder {
         wp_enqueue_script( 'jquery-ui-sortable' );
 
         wp_enqueue_style( 'sydney-shfb', get_template_directory_uri() . '/inc/modules/hf-builder/assets/css/admin/sydney-shfb.min.css', array(), '20261009.2' );
-        wp_enqueue_script( 'sydney-shfb', get_template_directory_uri() . '/inc/modules/hf-builder/assets/js/admin/sydney-shfb.min.js', array(), '20261019', true );
+        wp_enqueue_script( 'sydney-shfb', get_template_directory_uri() . '/inc/modules/hf-builder/assets/js/admin/sydney-shfb.min.js', array(), '20261123', true );
         wp_localize_script( 'sydney-shfb', 'sydney_hfb', array(
             'rows' => array(
                 'defaults' => array(
@@ -429,7 +429,7 @@ class Sydney_Header_Footer_Builder {
      * Enqueue Front Scripts.
      */
     public function enqueue_scripts() {
-        wp_enqueue_style( 'sydney-shfb', get_template_directory_uri() . '/inc/modules/hf-builder/assets/css/sydney-shfb.min.css', array(), '20250404' );
+        wp_enqueue_style( 'sydney-shfb', get_template_directory_uri() . '/inc/modules/hf-builder/assets/css/sydney-shfb.min.css', array(), '20261126.1' );
     }
 
     /**
@@ -1045,7 +1045,8 @@ class Sydney_Header_Footer_Builder {
         $sticky_mobile_header = get_theme_mod( 'enable_sticky_mobile_header_hb', 0 );
 
         $devices = array( 'desktop', 'mobile' );
-        foreach( $devices as $device ) { ?>
+        foreach( $devices as $device ) {
+            $native_sticky = self::has_native_sticky_header( $device ) ? ' sticky-native' : ''; ?>
 
             <?php 
             if ( ! did_action( 'sydney_before_header' ) ) {
@@ -1059,7 +1060,7 @@ class Sydney_Header_Footer_Builder {
             } 
             ?>
 
-            <header class="shfb shfb-header shfb-<?php echo esc_attr( $device ); ?><?php echo ( $device === 'desktop' && $sticky_header ? ' has-sticky-header sticky-' . esc_attr( $sticky_header_type ) . ' sticky-row-' . esc_attr( $sticky_row ) : '' ); ?><?php echo ( $device === 'mobile' && $sticky_header && $sticky_mobile_header ? ' has-sticky-header sticky-' . esc_attr( $sticky_header_type ) . ' sticky-row-' . esc_attr( $sticky_row ) : '' ); ?>"<?php echo $device === 'desktop' && ! empty($sticky_header_styles) ? 'style="' . esc_attr( implode( ' ', $sticky_header_styles ) ) . '"' : ''; ?> <?php sydney_get_schema( 'header' ); ?>> <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <header class="shfb shfb-header shfb-<?php echo esc_attr( $device ); ?><?php echo ( $device === 'desktop' && $sticky_header ? ' has-sticky-header sticky-' . esc_attr( $sticky_header_type ) . ' sticky-row-' . esc_attr( $sticky_row ) . $native_sticky : '' ); ?><?php echo ( $device === 'mobile' && $sticky_header && $sticky_mobile_header ? ' has-sticky-header sticky-' . esc_attr( $sticky_header_type ) . ' sticky-row-' . esc_attr( $sticky_row ) . $native_sticky : '' ); ?>"<?php echo $device === 'desktop' && ! empty($sticky_header_styles) ? 'style="' . esc_attr( implode( ' ', $sticky_header_styles ) ) . '"' : ''; ?> <?php sydney_get_schema( 'header' ); ?>> <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
                 <?php 
                 /**
@@ -1343,6 +1344,41 @@ class Sydney_Header_Footer_Builder {
         }
     
         return $cols; 
+    }
+
+    /**
+     * Whether a device's header sticks natively, with position: sticky.
+     *
+     * Only a header that is always sticky, pinned on the main row, whose main
+     * row is the only row with components on that device. The row then stays
+     * in the flow, so nothing moves when it sticks. Every other sticky header
+     * keeps the fixed row. So does a transparent header: the stylesheet
+     * leaves it out by its body class. The script falls back to the fixed row
+     * when an ancestor's overflow stops the header from sticking.
+     *
+     * @param string $device 'desktop' or 'mobile'.
+     * @return bool
+     */
+    public static function has_native_sticky_header( $device ) {
+        if ( ! get_theme_mod( 'enable_sticky_header', 1 ) || ( 'mobile' === $device && ! get_theme_mod( 'enable_sticky_mobile_header_hb', 0 ) ) ) {
+            return false;
+        }
+
+        if ( 'always' !== get_theme_mod( 'sticky_header_type', 'always' ) || 'main-header-row' !== get_theme_mod( 'sydney_section_hb_wrapper__header_builder_sticky_row', 'main-header-row' ) ) {
+            return false;
+        }
+
+        $rows_with_components = array();
+
+        foreach ( array( 'above_header_row', 'main_header_row', 'below_header_row' ) as $row ) {
+            $row_data = self::get_row_data( $row, 'header' );
+
+            if ( isset( $row_data->$device ) && ! self::is_row_empty( $row_data->$device ) ) {
+                $rows_with_components[] = $row;
+            }
+        }
+
+        return array( 'main_header_row' ) === $rows_with_components;
     }
 
     /**

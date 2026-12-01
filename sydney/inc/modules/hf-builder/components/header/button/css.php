@@ -69,7 +69,7 @@ if( sydney_callback_sticky_header() ) {
     $css .= Sydney_Custom_CSS::get_background_color_css( 'shfb_button_sticky_background_color_hover', '#757575', '.sticky-header-active .shfb-component-button .button:hover', true );
 
     // Text Color
-    $css .= Sydney_Custom_CSS::get_color_css( 'shfb_button_sticky_color_hover', '#757575', '.sticky-header-active .shfb-component-button .button:hover', true );
+    $css .= Sydney_Custom_CSS::get_color_css( 'shfb_button_sticky_color_hover', '#FFF', '.sticky-header-active .shfb-component-button .button:hover', true );
 
     // Border Color
     $css .= Sydney_Custom_CSS::get_border_color_css( 'shfb_button_sticky_border_color_hover', '#757575', '.sticky-header-active .shfb-component-button .button:hover', true );

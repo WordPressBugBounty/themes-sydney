@@ -23,7 +23,7 @@
         )
     );
 
-    if ( !get_option( 'sydney-update-header' ) ) {
+    if ( !get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         $front_default = 'nothing';
         $site_default = 'image';
     } else {

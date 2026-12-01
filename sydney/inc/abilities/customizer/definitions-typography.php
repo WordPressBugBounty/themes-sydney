@@ -80,6 +80,13 @@ return array(
 			'type'      => 'number',
 			'default'   => 0,
 		),
+		// The update ability saves px with a letter spacing sent without it.
+		'headings_letter_spacing_unit' => array(
+			'theme_mod' => 'headings_letter_spacing_unit',
+			'type'      => 'enum',
+			'enum'      => array( 'px', 'em' ),
+			'default'   => 'px',
+		),
 		'headings_text_transform'  => array(
 			'theme_mod' => 'headings_text_transform',
 			'type'      => 'enum',

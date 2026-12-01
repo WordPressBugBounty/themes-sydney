@@ -1,13 +1,12 @@
 <?php
 /**
- * Integration with WPML for the header's Customizer text options.
+ * Integration with WPML for the theme's Customizer text options.
  *
  * Those values are stored as theme mods, so they never pass through a gettext
  * function and WPML's scan of the theme files can never see them: the frontend
  * keeps rendering the source language even when a translation exists. This
  * class registers them as WPML strings and translates them back on read, via
- * the core `theme_mod_{$name}` filter, which covers both the header/footer
- * builder components and the classic header.
+ * the core `theme_mod_{$name}` filter, for every theme mod listed in its map.
  *
  * @package Sydney
  */
@@ -80,11 +79,13 @@ if ( ! class_exists( 'Sydney_WPML_Strings' ) ) :
 		 */
 		public static function get_strings() {
 			$strings = array(
-				'header_html_content'  => 'Header HTML content',
-				'header_button_text'   => 'Header button text',
-				'header_button_link'   => 'Header button link',
-				'header_contact_mail'  => 'Header contact email',
-				'header_contact_phone' => 'Header contact phone',
+				'header_html_content'          => 'Header HTML content',
+				'header_button_text'           => 'Header button text',
+				'header_button_link'           => 'Header button link',
+				'header_contact_mail'          => 'Header contact email',
+				'header_contact_phone'         => 'Header contact phone',
+				'scrolltop_text'               => 'Back to top text',
+				'offcanvas_header_custom_text' => 'Off-canvas header text',
 			);
 
 			$filtered = apply_filters( 'sydney_wpml_translatable_theme_mods', $strings );

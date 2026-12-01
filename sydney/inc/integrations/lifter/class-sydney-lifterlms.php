@@ -90,7 +90,7 @@ if ( !class_exists( 'Sydney_LifterLMS' ) ) :
 		 * Enqueue custom Lifter styles
 		 */
 		public function enqueue() {
-			wp_enqueue_style( 'sydney-lifter-css', get_template_directory_uri() . '/inc/integrations/lifter/lifter.min.css', array(), '20250901' );
+			wp_enqueue_style( 'sydney-lifter-css', get_template_directory_uri() . '/inc/integrations/lifter/lifter.min.css', array(), '20261123' );
 		}
 		
 		/**

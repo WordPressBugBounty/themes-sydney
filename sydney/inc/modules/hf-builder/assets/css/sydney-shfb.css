@@ -13,8 +13,9 @@
    color: var(--sydney-text-color);
  }
  
+ /* Global Color 7, the link the background setting shows in the Customizer. */
  .shfb .header-search-form {
-  background-color: #f5f5f5;
+  background-color: var(--sydney-global-color-7);
 }
 .shfb.has-sticky-header .header-search-form {
   position: fixed;
@@ -26,7 +27,7 @@
 
 .shfb-desktop {
   display: none;
-  z-index: 999;
+  z-index: 1000;
 }
 
 .shfb-footer {
@@ -229,18 +230,18 @@
           align-items: center;
 }
 .shfb-footer .shfb-row {
-  gap: 30px;
+  gap: var(--sydney-space-6);
 }
 @media (min-width: 768px) and (max-width: 991px) {
   .shfb-footer .shfb-row.shfb-cols-2, .shfb-footer .shfb-row.shfb-cols-3, .shfb-footer .shfb-row.shfb-cols-4, .shfb-footer .shfb-row.shfb-cols-5, .shfb-footer .shfb-row.shfb-cols-6 {
-    gap: 30px;
+    gap: var(--sydney-space-6);
     grid-template-columns: repeat(2, 1fr);
     grid-auto-flow: row;
   }
 }
 @media (max-width: 767px) {
   .shfb-footer .shfb-row.shfb-cols-2, .shfb-footer .shfb-row.shfb-cols-3, .shfb-footer .shfb-row.shfb-cols-4, .shfb-footer .shfb-row.shfb-cols-5, .shfb-footer .shfb-row.shfb-cols-6 {
-    gap: 30px;
+    gap: var(--sydney-space-6);
     grid-template-columns: 1fr;
     grid-auto-flow: row;
   }
@@ -281,8 +282,8 @@
   border-bottom: 0;
 }
 .sydney-offcanvas-menu #mainnav ul ul a {
-  padding-top: 14px !important;
-  padding-bottom: 14px !important;
+  padding-top: var(--sydney-space-3) !important;
+  padding-bottom: var(--sydney-space-3) !important;
 }
 .sydney-offcanvas-menu #mainnav:not(.mainnav.toggled) .sub-menu.toggled {
   padding-top: 0 !important;
@@ -293,7 +294,7 @@
 }
 .shfb.shfb-header .social-profile a + a,
 .shfb-mobile_offcanvas .social-profile a + a {
-  margin-left: 20px;
+  margin-left: var(--sydney-space-4);
 }
 .shfb.shfb-header .shfb-builder-item,
 .shfb-mobile_offcanvas .shfb-builder-item {
@@ -343,7 +344,7 @@
 }
 .shfb.shfb-header .shfb-component-contact_info .header-contact.header-contact-inline a + a,
 .shfb-mobile_offcanvas .shfb-component-contact_info .header-contact.header-contact-inline a + a {
-  margin-left: 20px;
+  margin-left: var(--sydney-space-4);
 }
 .shfb.shfb-header .shfb-component-pll_switcher .sydney-pll-switcher,
 .shfb-mobile_offcanvas .shfb-component-pll_switcher .sydney-pll-switcher {
@@ -369,7 +370,7 @@
 }
 .shfb.shfb-header .shfb-component-pll_switcher .sydney-pll-switcher li + li,
 .shfb-mobile_offcanvas .shfb-component-pll_switcher .sydney-pll-switcher li + li {
-  margin-left: 20px;
+  margin-left: var(--sydney-space-4);
 }
 .shfb.shfb-header .shfb-component-login_register .header-login-register > a,
 .shfb-mobile_offcanvas .shfb-component-login_register .header-login-register > a {
@@ -430,7 +431,7 @@
 
 /* Components */
 .shfb-component-woo_icons .header-item {
-  margin-right: var(--bt-shfb-woo-icons-gap, 25px);
+  margin-right: var(--bt-shfb-woo-icons-gap, var(--sydney-space-5));
 }
 .shfb-component-woo_icons .header-item:last-child {
   margin-right: 0;
@@ -471,7 +472,7 @@
   }
 
   .sydney-dropdown.main-navigation>div#primary-menu>ul li+li {
-      margin-left: 35px
+      margin-left: var(--sydney-space-5)
   }
 }
 
@@ -521,8 +522,8 @@
 }
 
 .sydney-dropdown .sydney-dropdown-ul .sydney-dropdown-ul .sydney-dropdown-li .dropdown-symbol {
-  margin-top: 10px;
-  margin-right: 15px
+  margin-top: var(--sydney-space-2);
+  margin-right: var(--sydney-space-3)
 }
 
 .sydney-offcanvas-menu .sydney-dropdown .sydney-dropdown-ul .sydney-dropdown-ul .sydney-dropdown-li .dropdown-symbol {
@@ -542,7 +543,7 @@
   width: 100%;
   display: inline-block;
   text-transform: none;
-  padding: 10px 15px
+  padding: var(--sydney-space-2) var(--sydney-space-3)
 }
 
 .sydney-dropdown .sydney-dropdown-ul .sydney-dropdown-li.hovered>.sydney-dropdown-ul,.sydney-dropdown .sydney-dropdown-ul .sydney-dropdown-li:hover>.sydney-dropdown-ul,.sydney-dropdown .sydney-dropdown-ul .sydney-dropdown-li.focus>.sydney-dropdown-ul {
@@ -581,7 +582,7 @@
 
 .sydney-dropdown .sydney-dropdown-li {
   position: relative;
-  margin-right: 35px;
+  margin-right: var(--sydney-space-5);
   padding-bottom: 0
 }
 
@@ -590,7 +591,7 @@
 }
 
 .sydney-dropdown .sydney-dropdown-link {
-  padding: 10px 0;
+  padding: var(--sydney-space-2) 0;
   display: inline-block;
   text-decoration: none
 }
@@ -621,7 +622,7 @@
 }
 
 .sydney-dropdown .dropdown-symbol {
-  margin-left: 8px
+  margin-left: var(--sydney-space-2)
 }
 
 .sydney-dropdown.with-hover-delay .sydney-dropdown-ul .sydney-dropdown-ul {
@@ -668,7 +669,7 @@
   }
 
   .sydney-dropdown.sydney-dropdown-mobile-accordion .sydney-dropdown-li.menu-item-has-children>.sub-menu .sub-menu {
-      padding-left: 20px
+      padding-left: var(--sydney-space-4)
   }
 
   .sydney-dropdown.sydney-dropdown-mobile-accordion .sydney-dropdown-li.menu-item-has-children.expand>.sub-menu {
@@ -694,7 +695,7 @@
 }
 
 .bottom-header-row .dropdown-symbol,.site-header .dropdown-symbol {
-  margin-left: 10px;
+  margin-left: var(--sydney-space-2);
   cursor: pointer
 }
 
@@ -733,7 +734,7 @@
   width: 100%;
   top: 0;
   max-width: inherit;
-  z-index: 999;
+  z-index: 1000;
 }
 
 .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
@@ -757,14 +758,14 @@ body.sticky-header-active .shfb.has-sticky-header.sticky-row-main-header-row .st
   position: fixed;
   width: 100%;
   top: 0;
-  z-index: 999;
+  z-index: 1000;
 }
 
 body.sticky-header-active .shfb.has-sticky-header.sticky-row-below-header-row .sticky-active {
   position: fixed;
   width: 100%;
   top: 0;
-  z-index: 999;
+  z-index: 1000;
 }
 
 body.sticky-header-active .shfb.has-sticky-header.sticky-scrolltop {
@@ -801,13 +802,13 @@ body.sticky-header-active.sydney-site-layout-padded:not(.header-transparent) .si
 
 body.sticky-header-active.sydney-site-layout-padded:not(.header-transparent).single-post .content-wrapper {
   margin-top: 0;
-  padding-top: 120px;
+  padding-top: var(--sydney-space-24);
 }
 
 body.sticky-header-active.sydney-site-layout-padded:not(.header-transparent).page:not(.sydney-page-builder-mode) .content-wrapper,
 body.sticky-header-active.sydney-site-layout-padded:not(.header-transparent).single-product .content-wrapper {
   margin-top: 0;
-  padding-top: 80px;
+  padding-top: var(--sydney-space-16);
 }
 
 body.sticky-header-active.sydney-site-layout-padded .shfb.has-sticky-header {
@@ -823,81 +824,37 @@ body.sticky-header-active.sydney-site-layout-padded .shfb.has-sticky-header.stic
   top: var(--sydney_padded_spacing, 25px);
 }
 
-/* Desktop-specific sticky header rules */
-@media (min-width: 1025px) {
-  /* Ensure mobile headers are never sticky on desktop */
-  .shfb-mobile.has-sticky-header {
-    position: relative !important;
-  }
-  
-  .shfb-mobile .shfb-sticky-header.sticky-active {
-    position: relative !important;
-  }
+/* A header whose only row is the sticky main row sticks natively. The script
+   adds sticky-native-ok once it has checked that the header can stick: the row
+   then stays in the flow, so nothing moves when it sticks, and the script skips
+   the body padding. Where an ancestor's overflow stops the header from
+   sticking, the script removes sticky-native and the fixed row takes over. An
+   older cached script never adds sticky-native-ok, so it keeps the fixed row.
+   A transparent header keeps the fixed row. */
+body:not(.transparent-header) .shfb.has-sticky-header.sticky-native {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 
-  body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
-    top: calc(var(--sydney_padded_spacing, 25px) + 32px);
-  }
+body.admin-bar:not(.transparent-header) .shfb.has-sticky-header.sticky-native {
+  top: 32px;
+}
 
-  body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
-    top: 0;
-  }
-
-  body.sticky-header-active.sydney-site-layout-boxed.sydney-scrolling-down .shfb.has-sticky-header.sticky-row-main-header-row.sticky-scrolltop {
-    -webkit-transform: translate3d(-50%, -100%, 0);
-    transform: translate3d(-50%, -100%, 0);
-  }
-
-  body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
-    left: auto;
-  }
-
-  body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
-    top: calc(var(--sydney_padded_spacing, 25px) + 32px);
-  }
-
-  /* Desktop Admin Bar */
-  .admin-bar .shfb.has-sticky-header.sticky-row-all {
-    top: 32px;
-  }
-
-  .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-main-header-row .sticky-active {
-    top: 32px;
-  }
-
-  .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-below-header-row .sticky-active {
-    top: 32px;
+@media screen and (max-width: 782px) {
+  body.admin-bar:not(.transparent-header) .shfb.has-sticky-header.sticky-native {
+    top: 46px;
   }
 }
 
-/* Mobile-specific sticky header rules */
-@media (max-width: 1024px) {
-  /* Ensure desktop headers are never sticky on mobile */
-  .shfb-desktop.has-sticky-header {
-    position: relative !important;
+@media screen and (max-width: 600px) {
+  body.admin-bar:not(.transparent-header) .shfb.has-sticky-header.sticky-native {
+    top: 0;
   }
-  
-  .shfb-desktop .shfb-sticky-header.sticky-active {
-    position: relative !important;
-  }
+}
 
-  body.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all {
-    top: calc(var(--sydney_padded_spacing, 25px) + 46px); /* Mobile admin bar is 46px */
-  }
-
-  body.sticky-header-active.sydney-site-layout-padded.admin-bar .shfb.has-sticky-header.sticky-row-all.sticky-scrolltop {
-    top: calc(var(--sydney_padded_spacing, 25px) + 46px);
-  }
-
-  /* Mobile Admin Bar - 46px instead of 32px */
-  .admin-bar .shfb.has-sticky-header.sticky-row-all {
-    top: 46px;
-  }
-
-  .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-main-header-row .sticky-active {
-    top: 46px;
-  }
-
-  .admin-bar.sticky-header-active .shfb.has-sticky-header.sticky-row-below-header-row .sticky-active {
-    top: 46px;
-  }
+body.sticky-header-active:not(.transparent-header) .shfb.has-sticky-header.sticky-native.sticky-native-ok.sticky-row-main-header-row .sticky-active {
+  position: static;
+  top: auto;
+  width: auto;
 }

@@ -148,7 +148,7 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
                 $custom .= "#mainnav li { float: none; display: inline-block;}"."\n";
                 $custom .= "#mainnav ul ul li { display: block; text-align: left; float:left;}"."\n";
                 if( get_bloginfo( 'description' ) || get_bloginfo( 'name' ) || get_theme_mod('site_logo') ) {
-                    $custom .= ".site-logo, .header-wrap .col-md-4 { margin-bottom: 15px; }"."\n";
+                    $custom .= ".site-logo, .header-wrap .col-md-4 { margin-bottom: var(--sydney-space-3); }"."\n";
                 }
                 $custom .= ".btn-menu { margin: 0 auto; float: none; }"."\n";
                 $custom .= ".header-wrap .container > .row { display: block; }"."\n";
@@ -164,9 +164,13 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 
             //Primary color
             $primary_color = 'var(--sydney-global-color-1)';
-            $custom .= ".llms-student-dashboard .llms-button-secondary:hover,.llms-button-action:hover,.facts-section.style2 .roll-counter i,.roll-team.type-b.style2 .team-item .team-social li:hover a,.portfolio-section.style2 .project-filter li a:hover,.timeline-section.style2 .timeline .icon .fa::before, .style1 .plan-icon, .style3 .plan-icon, .roll-team.type-b .team-social li a,#mainnav ul li a:hover, .sydney_contact_info_widget span, .roll-team .team-content .name,.roll-team .team-item .team-pop .team-social li:hover a,.roll-infomation li.address:before,.roll-infomation li.phone:before,.roll-infomation li.email:before,.roll-button.border,.roll-button:hover,.roll-icon-list .icon i,.roll-icon-list .content h3 a:hover,.roll-icon-box.white .content h3 a,.roll-icon-box .icon i,.roll-icon-box .content h3 a:hover,.switcher-container .switcher-icon a:focus,.go-top:hover,.hentry .meta-post a:hover,#mainnav > ul > li > a.active, #mainnav > ul > li > a:hover, button:hover, input[type=\"button\"]:hover, input[type=\"reset\"]:hover, input[type=\"submit\"]:hover, .text-color, .social-menu-widget a, .social-menu-widget a:hover, .archive .team-social li a, a, h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, .classic-alt .meta-post a, .single .meta-post a, .header-contact .fa,.social-navigation li a:hover,.widget_sydney_testimonials .fa-quote-left,.timeline-section.style2 .timeline-date, .content-area.modern .hentry .meta-post span:before, .content-area.modern .post-cat,.content-area.modern .read-more-gt { color:" . esc_attr($primary_color) . "}"."\n";
-            $custom .= ".sydney-post-sharing .sharing-element:hover,.llms-student-dashboard .llms-button-secondary,.llms-button-action,.roll-team.type-b.style2 .avatar::after,.project-filter li a.active, .project-filter li a:hover,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.project-filter li.active, .project-filter li:hover,.roll-team.type-b .team-item .team-social li:hover a,.preloader .pre-bounce1, .preloader .pre-bounce2,.roll-team .team-item .team-pop,.roll-progress .progress-animate,.roll-socials li a:hover,.roll-project .project-item .project-pop,.roll-project .project-filter li.active,.roll-project .project-filter li:hover,.roll-button.light:hover,.roll-button.border:hover,.roll-button,.roll-icon-box.white .icon,.owl-theme .owl-controls .owl-page.active span,.owl-theme .owl-controls.clickable .owl-page:hover span,.go-top,.bottom .socials li:hover a,.sidebar .widget:before,.blog-pagination ul li.active,.blog-pagination ul li:hover a,.content-area .hentry:after,.text-slider .maintitle:after,.error-wrap #search-submit:hover,#mainnav .sub-menu li:hover > a,#mainnav ul li ul:after, button, input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"], .panel-grid-cell .widget-title:after, .social-section.style2 .social-menu-widget li a:hover, .count-number, .cart-amount, .sydney-video.vid-lightbox .toggle-popup,.footer-contact .widget-title:after,.fp-contact .fa,.pricing-section.style4 .plan-item.featured-plan .plan-header, .woocommerce .widget_price_filter .ui-slider .ui-slider-range { background-color:" . esc_attr($primary_color) . "}"."\n";
-            $custom .= ".llms-student-dashboard .llms-button-secondary,.llms-student-dashboard .llms-button-secondary:hover,.llms-button-action,.llms-button-action:hover,.owl-theme .owl-controls .owl-page:hover span,.owl-theme .owl-controls .owl-page.active span,.roll-team.type-b .team-social li a,.roll-socials li a:hover,.roll-socials li a,.roll-button.light:hover,.roll-button.border,.roll-button,.roll-icon-list .icon,.roll-icon-box .icon,.comment .comment-detail,.widget-tags .tag-list a:hover,.blog-pagination ul li,.error-wrap #search-submit:hover,textarea:focus,input[type=\"text\"]:focus,input[type=\"password\"]:focus,input[type=\"date\"]:focus,input[type=\"number\"]:focus,input[type=\"email\"]:focus,input[type=\"url\"]:focus,input[type=\"search\"]:focus,input[type=\"tel\"]:focus, button, input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"], .archive .team-social li a,.latest-news-wrapper.carousel.style2 .meta-post a:hover { border-color:" . esc_attr($primary_color) . "}"."\n";
+            // Bare button selectors skip the Tabs block's tabs, the Playlist block's
+            // buttons and the Accordion block's toggles, which keep core's look. See
+            // the base button rule in styles.css.
+            $bare_button = 'button:not(:where(.wp-block-tab-list button,.wp-block-playlist button,.wp-block-accordion-heading__toggle))';
+            $custom .= ".llms-student-dashboard .llms-button-secondary:hover,.llms-button-action:hover,.facts-section.style2 .roll-counter i,.roll-team.type-b.style2 .team-item .team-social li:hover a,.portfolio-section.style2 .project-filter li a:hover,.timeline-section.style2 .timeline .icon .fa::before, .style1 .plan-icon, .style3 .plan-icon, .roll-team.type-b .team-social li a,#mainnav ul li a:hover, .sydney_contact_info_widget span, .roll-team .team-content .name,.roll-team .team-item .team-pop .team-social li:hover a,.roll-infomation li.address:before,.roll-infomation li.phone:before,.roll-infomation li.email:before,.roll-button.border,.roll-button:hover,.roll-icon-list .icon i,.roll-icon-list .content h3 a:hover,.roll-icon-box.white .content h3 a,.roll-icon-box .icon i,.roll-icon-box .content h3 a:hover,.switcher-container .switcher-icon a:focus,.go-top:hover,.hentry .meta-post a:hover,#mainnav > ul > li > a.active, #mainnav > ul > li > a:hover, " . $bare_button . ":hover, input[type=\"button\"]:hover, input[type=\"reset\"]:hover, input[type=\"submit\"]:hover, .text-color, .social-menu-widget a, .social-menu-widget a:hover, .archive .team-social li a, a, h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, .classic-alt .meta-post a, .single .meta-post a, .header-contact .fa,.social-navigation li a:hover,.widget_sydney_testimonials .fa-quote-left,.timeline-section.style2 .timeline-date, .content-area.modern .hentry .meta-post span:before, .content-area.modern .post-cat,.content-area.modern .read-more-gt { color:" . esc_attr($primary_color) . "}"."\n";
+            $custom .= ".sydney-post-sharing .sharing-element:hover,.llms-student-dashboard .llms-button-secondary,.llms-button-action,.roll-team.type-b.style2 .avatar::after,.project-filter li a.active, .project-filter li a:hover,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.project-filter li.active, .project-filter li:hover,.roll-team.type-b .team-item .team-social li:hover a,.preloader .pre-bounce1, .preloader .pre-bounce2,.roll-team .team-item .team-pop,.roll-progress .progress-animate,.roll-socials li a:hover,.roll-project .project-item .project-pop,.roll-project .project-filter li.active,.roll-project .project-filter li:hover,.roll-button.light:hover,.roll-button.border:hover,.roll-button,.roll-icon-box.white .icon,.owl-theme .owl-controls .owl-page.active span,.owl-theme .owl-controls.clickable .owl-page:hover span,.go-top,.bottom .socials li:hover a,.sidebar .widget:before,.blog-pagination ul li.active,.blog-pagination ul li:hover a,.content-area .hentry:after,.text-slider .maintitle:after,.error-wrap #search-submit:hover,#mainnav .sub-menu li:hover > a,#mainnav ul li ul:after, " . $bare_button . ", input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"], .panel-grid-cell .widget-title:after, .social-section.style2 .social-menu-widget li a:hover, .count-number, .cart-amount, .sydney-video.vid-lightbox .toggle-popup,.footer-contact .widget-title:after,.fp-contact .fa,.pricing-section.style4 .plan-item.featured-plan .plan-header, .woocommerce .widget_price_filter .ui-slider .ui-slider-range { background-color:" . esc_attr($primary_color) . "}"."\n";
+            $custom .= ".llms-student-dashboard .llms-button-secondary,.llms-student-dashboard .llms-button-secondary:hover,.llms-button-action,.llms-button-action:hover,.owl-theme .owl-controls .owl-page:hover span,.owl-theme .owl-controls .owl-page.active span,.roll-team.type-b .team-social li a,.roll-socials li a:hover,.roll-socials li a,.roll-button.light:hover,.roll-button.border,.roll-button,.roll-icon-list .icon,.roll-icon-box .icon,.comment .comment-detail,.widget-tags .tag-list a:hover,.blog-pagination ul li,.error-wrap #search-submit:hover,textarea:focus,input[type=\"text\"]:focus,input[type=\"password\"]:focus,input[type=\"date\"]:focus,input[type=\"number\"]:focus,input[type=\"email\"]:focus,input[type=\"url\"]:focus,input[type=\"search\"]:focus,input[type=\"tel\"]:focus, " . $bare_button . ", input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"], .archive .team-social li a,.latest-news-wrapper.carousel.style2 .meta-post a:hover { border-color:" . esc_attr($primary_color) . "}"."\n";
 
 			//Primary color SVGs
             $custom .= ".sydney_contact_info_widget span, .header-contact-info svg, .site-header .cart-contents:hover svg, .site-header .header-account:hover svg { fill:" . esc_attr( $primary_color ) . ";}" . "\n";
@@ -257,7 +261,10 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$scrolltop_icon_size        = get_theme_mod( 'scrolltop_icon_size', 16 );
 			$scrolltop_padding          = get_theme_mod( 'scrolltop_padding', 15 );
 
-			$custom .= ".go-top.show { border-radius:" . esc_attr( $scrolltop_radius ) . "px;bottom:" . esc_attr( $scrolltop_bottom_offset ) . "px;}" . "\n";
+			// New sites round the button with --sydney-radius through the stylesheet until the owner saves a radius.
+			$scrolltop_radius_css       = self::prints_radius( 'scrolltop_radius' ) ? 'border-radius:' . esc_attr( $scrolltop_radius ) . 'px;' : '';
+
+			$custom .= ".go-top.show { " . $scrolltop_radius_css . "bottom:" . esc_attr( $scrolltop_bottom_offset ) . "px;}" . "\n";
 			$custom .= ".go-top.position-right { right:" . esc_attr( $scrolltop_side_offset ) . "px;}" . "\n";
 			$custom .= ".go-top.position-left { left:" . esc_attr( $scrolltop_side_offset ) . "px;}" . "\n";
 			$custom .= $this->get_background_color_css( 'scrolltop_bg_color', 'var(--sydney-global-color-1)', '.go-top' );
@@ -317,24 +324,75 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$custom .= ".site-info { padding-top:" . esc_attr( $footer_credits_padding ) . 'px;padding-bottom:' . esc_attr( $footer_credits_padding ) . "px;}" . "\n";
 
 			//Buttons
-			$custom .= $this->get_top_bottom_padding_css( 'button_top_bottom_padding', $defaults = array( 'desktop' => 12, 'tablet' => 12, 'mobile' => 12 ), 'button,.roll-button,a.button,.wp-block-button__link,.wp-block-button.is-style-outline a,input[type="button"],input[type="reset"],input[type="submit"]' );
-			$custom .= $this->get_left_right_padding_css( 'button_left_right_padding', $defaults = array( 'desktop' => 35, 'tablet' => 35, 'mobile' => 35 ), 'button,.roll-button,a.button,.wp-block-button__link,.wp-block-button.is-style-outline a,input[type="button"],input[type="reset"],input[type="submit"]' );
+			$custom .= $this->get_top_bottom_padding_css( 'button_top_bottom_padding', $defaults = array( 'desktop' => 12, 'tablet' => 12, 'mobile' => 12 ), $bare_button . ',.roll-button,a.button,.wp-block-button__link,.wp-block-button.is-style-outline a,input[type="button"],input[type="reset"],input[type="submit"]' );
+			$custom .= $this->get_left_right_padding_css( 'button_left_right_padding', $defaults = array( 'desktop' => 35, 'tablet' => 35, 'mobile' => 35 ), $bare_button . ',.roll-button,a.button,.wp-block-button__link,.wp-block-button.is-style-outline a,input[type="button"],input[type="reset"],input[type="submit"]' );
 
-			$buttons_radius = get_theme_mod( 'buttons_radius' );
-			$custom .= "button,.roll-button,a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"] { border-radius:" . intval( $buttons_radius ) . "px;}" . "\n";
+			// New sites: the corner radius every rounded element reads.
+			if ( ! sydney_is_legacy_design() ) {
+				$custom .= self::get_radius_css( ':root' );
+			}
+
+			// New sites round buttons with --sydney-radius through the stylesheet until the owner saves a radius.
+			if ( self::prints_radius( 'buttons_radius' ) ) {
+				$buttons_radius = self::get_buttons_radius();
+				// New sites also round element buttons that are none of these, like the file block's link.
+				$buttons_radius_elements = sydney_is_legacy_design() ? '' : ',.wp-element-button';
+				$custom .= $bare_button . ",.roll-button,a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"]" . $buttons_radius_elements . " { border-radius:" . $buttons_radius . ";}" . "\n";
+				// New sites round WooCommerce's buttons the same, over the 3px of its stylesheet.
+				if ( ! sydney_is_legacy_design() ) {
+					$custom .= ".woocommerce #respond input#submit,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button { border-radius:" . $buttons_radius . ";}" . "\n";
+				}
+			}
+
+			if ( ! sydney_is_legacy_design() ) {
+				// New sites give WooCommerce's buttons the button settings' size,
+				// padding, text transform and colors. Each selector is as specific
+				// as the WooCommerce rule that sizes or colors that button, which
+				// loads earlier, so these win and saved settings reach them. The
+				// search and file blocks' buttons take the size and transform at
+				// (0,2,0), above core's element button rule.
+				$woo_buttons   = array(
+					'.woocommerce #respond input#submit',
+					'.woocommerce a.button',
+					'.woocommerce button.button',
+					'.woocommerce input.button',
+					'.woocommerce ul.products li.product .button',
+					'.woocommerce-cart table.cart .coupon .button',
+					'.woocommerce-cart table.cart button.button[name="update_cart"]',
+					'.checkout_coupon button.button[name="apply_coupon"]',
+					'.woocommerce-checkout .button[name="woocommerce_checkout_place_order"]',
+					'.wc-proceed-to-checkout a.button',
+					'.woocommerce #review_form #respond .form-submit input',
+					'.woocommerce .sydney-quick-view-popup button.button',
+				);
+				$woo_selector  = implode( ',', $woo_buttons );
+				$woo_hover     = implode( ':hover,', $woo_buttons ) . ':hover';
+				$text_selector = $woo_selector . ',.sydney-design-v2 .wp-block-search__button,.sydney-design-v2 .wp-block-file__button';
+
+				$custom .= $this->get_font_sizes_css( 'button_font_size', array( 'desktop' => 14, 'tablet' => 14, 'mobile' => 14 ), $text_selector );
+				$custom .= $text_selector . ' { text-transform:' . esc_attr( get_theme_mod( 'button_text_transform', 'uppercase' ) ) . ';}' . "\n";
+				$custom .= $this->get_top_bottom_padding_css( 'button_top_bottom_padding', array( 'desktop' => 12, 'tablet' => 12, 'mobile' => 12 ), $woo_selector );
+				$custom .= $this->get_left_right_padding_css( 'button_left_right_padding', array( 'desktop' => 35, 'tablet' => 35, 'mobile' => 35 ), $woo_selector );
+				$custom .= $this->get_background_color_css( 'button_background_color', '', $woo_selector );
+				$custom .= $this->get_background_color_css( 'button_background_color_hover', '', $woo_hover );
+				$custom .= $this->get_color_css( 'button_color', '', $woo_selector );
+				$custom .= $this->get_color_css( 'button_color_hover', '', $woo_hover );
+				$custom .= $woo_selector . ' { border-color:' . esc_attr( self::resolve_global_color_mod( 'button_border_color', get_theme_mod( 'button_border_color', '' ) ) ) . ';}' . "\n";
+				$custom .= $woo_hover . ' { border-color:' . esc_attr( self::resolve_global_color_mod( 'button_border_color_hover', get_theme_mod( 'button_border_color_hover', '' ) ) ) . ';}' . "\n";
+			}
 
 			$custom .= ".wp-block-button__link { box-sizing: border-box; border: 2px solid transparent; }\n";
 			$custom .= ".wp-block-button:not(.is-style-outline) .wp-block-button__link, .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover { border-color: transparent; }\n";
 
-			$custom .= $this->get_font_sizes_css( 'button_font_size', $defaults = array( 'desktop' => 14, 'tablet' => 14, 'mobile' => 14 ), 'button,.roll-button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );
+			$custom .= $this->get_font_sizes_css( 'button_font_size', $defaults = array( 'desktop' => 14, 'tablet' => 14, 'mobile' => 14 ), $bare_button . ',.roll-button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );
 			$button_text_transform = get_theme_mod( 'button_text_transform', 'uppercase' );
-			$custom .= "button,.roll-button,a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"] { text-transform:" . esc_attr( $button_text_transform ) . ";}" . "\n";
+			$custom .= $bare_button . ",.roll-button,a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"] { text-transform:" . esc_attr( $button_text_transform ) . ";}" . "\n";
 
-			$custom .= $this->get_background_color_css( 'button_background_color', '', 'button,.wp-element-button,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button,.roll-button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );         
-			$custom .= $this->get_background_color_css( 'button_background_color_hover', '', 'button:hover,.wp-element-button:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type="button"]:hover,input[type="reset"]:hover,input[type="submit"]:hover' );         
+			$custom .= $this->get_background_color_css( 'button_background_color', '', $bare_button . ',.wp-element-button,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button,.roll-button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );         
+			$custom .= $this->get_background_color_css( 'button_background_color_hover', '', $bare_button . ':hover,.wp-element-button:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type="button"]:hover,input[type="reset"]:hover,input[type="submit"]:hover' );         
 
-			$custom .= $this->get_color_css( 'button_color', '', 'button,#sidebar-footer a.wp-block-button__link,.wp-element-button,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button,.checkout-button.button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );            
-			$custom .= $this->get_color_css( 'button_color_hover', '', 'button:hover,#sidebar-footer .wp-block-button__link:hover,.wp-element-button:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type="button"]:hover,input[type="reset"]:hover,input[type="submit"]:hover' );          
+			$custom .= $this->get_color_css( 'button_color', '', $bare_button . ',#sidebar-footer a.wp-block-button__link,.wp-element-button,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button,.checkout-button.button,a.button,.wp-block-button__link,input[type="button"],input[type="reset"],input[type="submit"]' );            
+			$custom .= $this->get_color_css( 'button_color_hover', '', $bare_button . ':hover,#sidebar-footer .wp-block-button__link:hover,.wp-element-button:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type="button"]:hover,input[type="reset"]:hover,input[type="submit"]:hover' );          
 
 			// wp.org theme directory preview only, for now. There core prints
 			// global-styles-inline-css *after* the theme's inline CSS, so its
@@ -356,23 +414,25 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 
 			$button_border_color = self::resolve_global_color_mod( 'button_border_color', get_theme_mod( 'button_border_color', '' ) );
 			$button_border_color_hover = self::resolve_global_color_mod( 'button_border_color_hover', get_theme_mod( 'button_border_color_hover', '' ) );
-			$custom .= ".is-style-outline .wp-block-button__link, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button, .roll-button, .wp-block-button__link.is-style-outline,button,a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"] { border-color:" . esc_attr( $button_border_color ) . ";}" . "\n";
-			$custom .= "button:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type=\"button\"]:hover,input[type=\"reset\"]:hover,input[type=\"submit\"]:hover { border-color:" . esc_attr( $button_border_color_hover ) . ";}" . "\n";
+			$custom .= ".is-style-outline .wp-block-button__link, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit],div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button, .roll-button, .wp-block-button__link.is-style-outline," . $bare_button . ",a.button,.wp-block-button__link,input[type=\"button\"],input[type=\"reset\"],input[type=\"submit\"] { border-color:" . esc_attr( $button_border_color ) . ";}" . "\n";
+			$custom .= $bare_button . ":hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form button[type=submit]:hover,div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-page-button:hover,.roll-button:hover,a.button:hover,.wp-block-button__link:hover,input[type=\"button\"]:hover,input[type=\"reset\"]:hover,input[type=\"submit\"]:hover { border-color:" . esc_attr( $button_border_color_hover ) . ";}" . "\n";
 
             //Blog
-            $list_image_size = get_theme_mod( 'archive_featured_image_size_desktop', 30 );
-            $custom .= ".posts-layout .list-image { width:" . esc_attr( $list_image_size ) . "%;}" . "\n";
-            $custom .= ".posts-layout .list-content { width:" . (100 - esc_attr( $list_image_size ) ) . "%;}" . "\n";
+            $list_image_size = absint( get_theme_mod( 'archive_featured_image_size_desktop', 30 ) );
+            $custom .= ".posts-layout .list-image { width:" . $list_image_size . "%;}" . "\n";
+            $custom .= ".posts-layout .list-content { width:" . ( 100 - $list_image_size ) . "%;}" . "\n";
 
-            $image_spacing = get_theme_mod( 'archive_featured_image_spacing_desktop', 24 );
+            // The grid has its own card spacing defaults, registered the same way in the Customizer.
+            $is_grid_archive = 'layout3' === get_theme_mod( 'blog_layout', 'layout2' );
+            $image_spacing   = get_theme_mod( 'archive_featured_image_spacing_desktop', $is_grid_archive ? 30 : 24 );
 			$custom .= ".content-area:not(.layout4):not(.layout6) .posts-layout .entry-thumb { margin:0 0 " . esc_attr( $image_spacing ) . "px 0;}" . "\n";
             $custom .= ".layout4 .entry-thumb, .layout6 .entry-thumb { margin:0 " . esc_attr( $image_spacing ) . "px 0 0;}" . "\n";
             $custom .= ".layout6 article:nth-of-type(even) .list-image .entry-thumb { margin:0 0 0 " . esc_attr( $image_spacing ) . "px;}" . "\n";
 
-            $archive_title_spacing = get_theme_mod( 'archive_title_spacing', 24 );
+            $archive_title_spacing = get_theme_mod( 'archive_title_spacing', $is_grid_archive ? ( sydney_is_legacy_design() ? 16 : 15 ) : 24 );
             $custom .= ".posts-layout .entry-header { margin-bottom:" . esc_attr( $archive_title_spacing ) . "px;}" . "\n";
 
-            $archive_meta_spacing = get_theme_mod( 'archive_meta_spacing', 15 );
+            $archive_meta_spacing = get_theme_mod( 'archive_meta_spacing', $is_grid_archive && sydney_is_legacy_design() ? 16 : 15 );
             $custom .= ".posts-layout .entry-meta.below-excerpt { margin:" . esc_attr( $archive_meta_spacing ) . "px 0 0;}" . "\n";
             $custom .= ".posts-layout .entry-meta.above-title { margin:0 0 " . esc_attr( $archive_meta_spacing ) . "px;}" . "\n";
 
@@ -492,11 +552,11 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 				$mobile_header_separator_width  = get_theme_mod( 'mobile_header_separator_width', 1 );
 
 				if ( $mobile_menu_link_separator ) {
-					$custom .= ".sydney-offcanvas-menu .mainnav ul li { padding-top:5px;border-bottom: " . intval( $mobile_header_separator_width ) . "px solid " . esc_attr( $link_separator_color ) . ";}" . "\n";
+					$custom .= ".sydney-offcanvas-menu .mainnav ul li { padding-top:var(--sydney-space-1);border-bottom: " . intval( $mobile_header_separator_width ) . "px solid " . esc_attr( $link_separator_color ) . ";}" . "\n";
 				}
 
-				$mobile_menu_link_spacing = get_theme_mod( 'mobile_menu_link_spacing', 20 );
-				$custom .= ".sydney-offcanvas-menu .mainnav a { padding:" . esc_attr( $mobile_menu_link_spacing )/2 . "px 0;}" . "\n";
+				$mobile_menu_link_spacing = absint( get_theme_mod( 'mobile_menu_link_spacing', 20 ) );
+				$custom .= ".sydney-offcanvas-menu .mainnav a { padding:" . $mobile_menu_link_spacing / 2 . "px 0;}" . "\n";
 
 				$custom .= $this->get_background_color_css( 'mobile_header_background', '', '#masthead-mobile' );
 				$custom .= $this->get_color_css( 'mobile_header_color', '', '#masthead-mobile .site-description, #masthead-mobile a:not(.button)' );
@@ -525,7 +585,7 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$logo_site_title    = get_theme_mod('logo_site_title', 0);
 
             if ( $logo_site_title && '' !== get_theme_mod( 'site_logo' ) ) {
-                $custom .= ".site-branding { display: flex;gap:15px;align-items:center; }"."\n";
+                $custom .= ".site-branding { display: flex;gap:var(--sydney-space-3);align-items:center; }"."\n";
             }           
             $site_title = self::resolve_global_color_mod( 'site_title_color', get_theme_mod( 'site_title_color' ) );
             $custom .= ".site-title a, .site-title a:visited, .main-header .site-title a, .main-header .site-title a:visited  { color:" . esc_attr($site_title) . "}"."\n";
@@ -556,11 +616,11 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$headings_font  = is_array( $headings_font ) ? $headings_font : json_decode( $typography_defaults, true );
 			
 			if ( 'System default' !== $body_font['font'] && 'google' === get_theme_mod( 'fonts_library', 'google' ) ) {
-				$custom .= 'body { font-family:' . esc_attr( $body_font['font'] ) . ',' . esc_attr( $body_font['category'] ) . '; font-weight: ' . esc_attr( $body_font['regularweight'] ) . ';}' . "\n";   
+				$custom .= 'body { ' . self::get_font_css( $body_font ) . '}' . "\n";
 			}
 			
 			if ( 'System default' !== $headings_font['font'] && 'google' === get_theme_mod( 'fonts_library', 'google' ) ) {
-				$custom .= 'h1,h2,h3,h4,h5,h6,.site-title { font-family:' . esc_attr( $headings_font['font'] ) . ',' . esc_attr( $headings_font['category'] ) . '; font-weight: ' . esc_attr( $headings_font['regularweight'] ) . ';}' . "\n";
+				$custom .= 'h1,h2,h3,h4,h5,h6,.site-title { ' . self::get_font_css( $headings_font ) . '}' . "\n";
 			}
 
             $enable_top_menu_typography = get_theme_mod( 'enable_top_menu_typography', 0 );
@@ -573,7 +633,7 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
                 $menu_text_transform = get_theme_mod( 'menu_items_text_transform' );
 
                 if ( 'System default' !== $menu_font['font'] && 'google' === get_theme_mod( 'fonts_library', 'google' ) ) {
-                    $custom .= '#mainnav > div > ul > li > a { font-family:' . esc_attr( $menu_font['font'] ) . ',' . esc_attr( $menu_font['category'] ) . '; font-weight: ' . esc_attr( $menu_font['regularweight'] ) . ';}' . "\n";   
+                    $custom .= '#mainnav > div > ul > li > a { ' . self::get_font_css( $menu_font ) . '}' . "\n";
                 }
 
                 $custom .= "#mainnav > div > ul > li > a { text-transform:" . esc_attr( $menu_text_transform ) . ";}" . "\n";   
@@ -585,10 +645,11 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$headings_font_style        = get_theme_mod( 'headings_font_style' );
 			$headings_line_height       = get_theme_mod( 'headings_line_height', 1.2 );
 			$headings_letter_spacing    = get_theme_mod( 'headings_letter_spacing' );
+			$headings_letter_spacing_unit = 'em' === get_theme_mod( 'headings_letter_spacing_unit', 'px' ) ? 'em' : 'px';
 			$headings_text_transform    = get_theme_mod( 'headings_text_transform' );
 			$headings_text_decoration   = get_theme_mod( 'headings_text_decoration' );
 
-			$custom .= "h1,h2,h3,h4,h5,h6,.site-title { text-decoration:" . esc_attr( $headings_text_decoration ) . ";text-transform:" . esc_attr( $headings_text_transform ) . ";font-style:" . esc_attr( $headings_font_style ) . ";line-height:" . esc_attr( $headings_line_height ) . ";letter-spacing:" . esc_attr( $headings_letter_spacing ) . "px;}" . "\n";    
+			$custom .= "h1,h2,h3,h4,h5,h6,.site-title { text-decoration:" . esc_attr( $headings_text_decoration ) . ";text-transform:" . esc_attr( $headings_text_transform ) . ";font-style:" . esc_attr( $headings_font_style ) . ";line-height:" . esc_attr( $headings_line_height ) . ";letter-spacing:" . esc_attr( $headings_letter_spacing ) . $headings_letter_spacing_unit . ";}" . "\n";
 
 			$custom .= $this->get_font_sizes_css( 'h1_font_size', $defaults = array( 'desktop' => 48, 'tablet' => 42, 'mobile' => 32 ), 'h1:not(.site-title)' );
 			$custom .= $this->get_font_sizes_css( 'h2_font_size', $defaults = array( 'desktop' => 38, 'tablet' => 32, 'mobile' => 24 ), 'h2' );
@@ -646,8 +707,8 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$custom .= $this->get_background_color_css( 'single_product_sale_background_color', '', '.wc-block-grid__product-onsale, span.onsale' );
 			$custom .= $this->get_color_css( 'shop_product_product_title', '', 'ul.wc-block-grid__products li.wc-block-grid__product .wc-block-grid__product-title, ul.wc-block-grid__products li.wc-block-grid__product .woocommerce-loop-product__title, ul.wc-block-grid__products li.product .wc-block-grid__product-title, ul.wc-block-grid__products li.product .woocommerce-loop-product__title, ul.products li.wc-block-grid__product .wc-block-grid__product-title, ul.products li.wc-block-grid__product .woocommerce-loop-product__title, ul.products li.product .wc-block-grid__product-title, ul.products li.product .woocommerce-loop-product__title, ul.products li.product .woocommerce-loop-category__title, .woocommerce-loop-product__title .sydney-wc-loop-product__title' );
 
-			$custom .= $this->get_color_css( 'body_text_color', '', 'a.wc-forward:not(.checkout-button)' );
-			$custom .= $this->get_color_css( 'color_link_hover', '', 'a.wc-forward:not(.checkout-button):hover' );
+			$custom .= $this->get_color_css( 'body_text_color', '', 'a.wc-forward:not(.checkout-button):not(.button)' );
+			$custom .= $this->get_color_css( 'color_link_hover', '', 'a.wc-forward:not(.checkout-button):not(.button):hover' );
 			$custom .= $this->get_color_css( 'button_color_hover', '', '.woocommerce-pagination li .page-numbers:hover' );
 			$custom .= $this->get_border_color_rgba_css( 'body_text_color', '#233452', '.woocommerce-sorting-wrapper', '0.1' );
 
@@ -656,9 +717,12 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 
 			$shop_categories_layout = get_theme_mod( 'shop_categories_layout', 'layout1' );
 			$shop_categories_radius = get_theme_mod( 'shop_categories_radius', 0 );
-			$custom .= "ul.products li.product-category > a, ul.products li.product-category > a > img { border-radius:" . esc_attr( $shop_categories_radius ) . "px;}" . "\n";
-			if( 'layout4' === $shop_categories_layout ) {
-				$custom .= ".product-category-item-layout4 ul.products li.product-category > a h2 { border-radius: 0 0 " . esc_attr( $shop_categories_radius ) . "px " . esc_attr( $shop_categories_radius ) . "px;}" . "\n";
+			// New sites round category tiles with --sydney-radius through the WooCommerce stylesheet until the owner saves a radius.
+			if ( self::prints_radius( 'shop_categories_radius' ) ) {
+				$custom .= "ul.products li.product-category > a, ul.products li.product-category > a > img { border-radius:" . esc_attr( $shop_categories_radius ) . "px;}" . "\n";
+				if( 'layout4' === $shop_categories_layout ) {
+					$custom .= ".product-category-item-layout4 ul.products li.product-category > a h2 { border-radius: 0 0 " . esc_attr( $shop_categories_radius ) . "px " . esc_attr( $shop_categories_radius ) . "px;}" . "\n";
+				}
 			}
 
 			//Cart display coupon form
@@ -682,29 +746,33 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$shop_product_card_thumb_radius = get_theme_mod( 'shop_product_card_thumb_radius' );
 			// Reuse already-fetched values; compare against registered defaults to detect user saves.
 			$apply_card_border = $is_boxed_card || $shop_product_card_border_color !== '#eeeeee' || intval( $shop_product_card_border_size ) !== 1;
+			// New sites round cards and their images with --sydney-radius through the WooCommerce
+			// stylesheet until the owner saves a radius, and a saved 0 prints to square them.
+			$print_card_radius  = sydney_is_legacy_design() ? (bool) $shop_product_card_radius : self::prints_radius( 'shop_product_card_radius' );
+			$print_thumb_radius = sydney_is_legacy_design() ? (bool) $shop_product_card_thumb_radius : self::prints_radius( 'shop_product_card_thumb_radius' );
 
 			$card_css = '';
 			if ( $shop_product_card_background ) {
 				$card_css .= 'background-color: ' . esc_attr( $shop_product_card_background ) . ';';
 			}
-			if ( $shop_product_card_radius ) {
+			if ( $print_card_radius ) {
 				$card_css .= 'border-radius: ' . intval( $shop_product_card_radius ) . 'px;';
 			}
 			if ( $apply_card_border ) {
 				$card_css .= 'border: ' . intval( $shop_product_card_border_size ) . 'px solid ' . esc_attr( $shop_product_card_border_color ) . ';';
 			}
 			if ( $is_boxed_card ) {
-				$card_css .= 'padding:30px;';
+				$card_css .= 'padding:var(--sydney-space-6);';
 			}
 			if ( $card_css ) {
 				$custom .= '.woocommerce-page ul.products li.product { ' . $card_css . '}' . "\n";
 			}
-			if ( $shop_product_card_thumb_radius ) {
+			if ( $print_thumb_radius ) {
 				$custom .= 'ul.products li.wc-block-grid__product .loop-image-wrap, ul.products li.product .loop-image-wrap { overflow:hidden;border-radius:' . intval( $shop_product_card_thumb_radius ) . 'px;}' . "\n";
 			}
 
 			if ( 'layout3' === $shop_product_card_style ) {
-				$custom .= "ul.wc-block-grid__products li.wc-block-grid__product .loop-image-wrap, ul.wc-block-grid__products li.product .loop-image-wrap, ul.products li.wc-block-grid__product .loop-image-wrap, ul.products li.product .loop-image-wrap { margin:-30px -30px 12px;}" . "\n";
+				$custom .= "ul.wc-block-grid__products li.wc-block-grid__product .loop-image-wrap, ul.wc-block-grid__products li.product .loop-image-wrap, ul.products li.wc-block-grid__product .loop-image-wrap, ul.products li.product .loop-image-wrap { margin:calc(-1 * var(--sydney-space-6)) calc(-1 * var(--sydney-space-6)) var(--sydney-space-2);}" . "\n";
 			}  
             
             //Global colors
@@ -712,8 +780,18 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			// :not() clauses inherit their argument's weight and pushed this rule from
 			// (0,4,1) to (0,7,3), which made it outrank third-party block CSS it never
 			// used to touch (issue #491). Keep any future exclusion inside the :where().
-			$custom .= $this->get_color_css( 'color_link_default', '', '.entry-content a:not(.button):not(.elementor-button-link):not(.wp-block-button__link):not(:where(.has-link-color a,.wp-block-post-title a,.wp-block-latest-posts__post-title))' );
-			$custom .= $this->get_color_css( 'color_link_hover', '', '.entry-content a:not(.button):not(.elementor-button-link):not(.wp-block-button__link):not(:where(.has-link-color a,.wp-block-post-title a,.wp-block-latest-posts__post-title)):hover' );
+			// New sites leave Elementor widget links other than the text editor's
+			// to the widget's own color, link buttons to theirs, and links in
+			// WooCommerce notices to the notice's own colors. WooCommerce's text
+			// links keep the link color. The stylesheets' content link underline
+			// leaves these links alone too.
+			// Link buttons keep their own color on every site: the theme's, the
+			// classic cart's checkout button, core's and WooCommerce's block
+			// buttons. Their background is the link color, so taking it hid
+			// their text on existing sites.
+			$link_exclusions = sydney_is_legacy_design() ? ',.roll-button,.checkout-button,.wp-element-button,.wc-block-components-button' :',.elementor-widget:not(.elementor-widget-text-editor) a,.roll-button,.checkout-button,.wp-element-button,.wc-block-components-button,.woocommerce-info a,.woocommerce-message a,.woocommerce-error a';
+			$custom .= $this->get_color_css( 'color_link_default', '', '.entry-content a:not(.button):not(.elementor-button-link):not(.wp-block-button__link):not(:where(.has-link-color a,.wp-block-post-title a,.wp-block-latest-posts__post-title' . $link_exclusions . '))' );
+			$custom .= $this->get_color_css( 'color_link_hover', '', '.entry-content a:not(.button):not(.elementor-button-link):not(.wp-block-button__link):not(:where(.has-link-color a,.wp-block-post-title a,.wp-block-latest-posts__post-title' . $link_exclusions . ')):hover' );
 			$custom .= $this->get_color_css( 'color_heading_1', '', 'h1' );
 			$custom .= $this->get_color_css( 'color_heading_2', '', 'h2' );
 			$custom .= $this->get_color_css( 'color_heading_3', '', 'h3' );
@@ -724,7 +802,7 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			$custom .= $this->get_color_css( 'color_forms_text', '', 'div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form textarea,input[type="text"],input[type="email"],input[type="url"],input[type="password"],input[type="search"],input[type="number"],input[type="tel"],input[type="date"],textarea,select,.woocommerce .select2-container .select2-selection--single,.woocommerce-page .select2-container .select2-selection--single,input[type="text"]:focus, input[type="email"]:focus, input[type="url"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="number"]:focus, input[type="tel"]:focus, input[type="date"]:focus, textarea:focus, select:focus, .woocommerce .select2-container .select2-selection--single:focus, .woocommerce-page .select2-container .select2-selection--single:focus,.select2-container--default .select2-selection--single .select2-selection__rendered,.wp-block-search .wp-block-search__input,.wp-block-search .wp-block-search__input:focus' );
 			$custom .= $this->get_background_color_css( 'color_forms_background', '', 'div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form textarea,input[type="text"],input[type="email"],input[type="url"],input[type="password"],input[type="search"],input[type="number"],input[type="tel"],input[type="date"],textarea,select,.woocommerce .select2-container .select2-selection--single,.woocommerce-page .select2-container .select2-selection--single,.woocommerce-cart .woocommerce-cart-form .actions .coupon input[type="text"]' );
 			$color_forms_borders    = self::resolve_global_color_mod( 'color_forms_borders', get_theme_mod( 'color_forms_borders' ) );
-			$custom .= "div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form textarea,input[type=\"text\"],input[type=\"email\"],input[type=\"url\"],input[type=\"password\"],input[type=\"search\"],input[type=\"number\"],input[type=\"tel\"],input[type=\"range\"],input[type=\"date\"],input[type=\"month\"],input[type=\"week\"],input[type=\"time\"],input[type=\"datetime\"],input[type=\"datetime-local\"],input[type=\"color\"],textarea,select,.woocommerce .select2-container .select2-selection--single,.woocommerce-page .select2-container .select2-selection--single,.woocommerce-account fieldset,.woocommerce-account .woocommerce-form-login, .woocommerce-account .woocommerce-form-register,.woocommerce-cart .woocommerce-cart-form .actions .coupon input[type=\"text\"],.wp-block-search .wp-block-search__input { border-color:" . esc_attr( $color_forms_borders ) . ";}" . "\n";
+			$custom .= "div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url], div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select, div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form textarea,input[type=\"text\"],input[type=\"email\"],input[type=\"url\"],input[type=\"password\"],input[type=\"search\"],input[type=\"number\"],input[type=\"tel\"],input[type=\"range\"],input[type=\"date\"],input[type=\"month\"],input[type=\"week\"],input[type=\"time\"],input[type=\"datetime\"],input[type=\"datetime-local\"],input[type=\"color\"],textarea,select,.woocommerce .select2-container .select2-selection--single,.woocommerce-page .select2-container .select2-selection--single,.woocommerce-account fieldset,.woocommerce-account .woocommerce-form-login, .woocommerce-account .woocommerce-form-register,.woocommerce-cart .woocommerce-cart-form .actions .coupon input[type=\"text\"],.wp-block-search .wp-block-search__input,.wp-block-search__button-inside .wp-block-search__inside-wrapper { border-color:" . esc_attr( $color_forms_borders ) . ";}" . "\n";
 			$color_forms_placeholder    = self::resolve_global_color_mod( 'color_forms_placeholder', get_theme_mod( 'color_forms_placeholder' ) );
 			$custom .= "input::placeholder { color:" . esc_attr( $color_forms_placeholder ) . ";opacity:1;}" . "\n";
 			$custom .= "input:-ms-input-placeholder { color:" . esc_attr( $color_forms_placeholder ) . ";}" . "\n";
@@ -751,8 +829,8 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 				$custom .= '@media (min-width: 1200px) { .container { width:100%;max-width: ' . intval( $container_width ) . 'px; } }';
 			}
 
-			$narrow_container_width = get_theme_mod( 'narrow_container_width', 860 );
-			if ( 860 !== $narrow_container_width ) {
+			$narrow_container_width = get_theme_mod( 'narrow_container_width', 780 );
+			if ( 780 !== $narrow_container_width ) {
 				$custom .= '@media (min-width: 1200px) { .container-narrow { width:100%;max-width: ' . intval( $narrow_container_width ) . 'px; } }';
 			}
 
@@ -788,20 +866,22 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			// Structural — match Sydney's field rule (css/styles.css).
 			$vars .= '--wpforms-field-border-color:var(--sydney-border-color,#e2e2e2);';
 			$vars .= '--wpforms-field-border-size:1px;';
-			$vars .= '--wpforms-field-border-radius:0;';
+			// New sites' fields round by 4px.
+			$vars .= '--wpforms-field-border-radius:' . ( sydney_is_legacy_design() ? '0' : 'var(--sydney-radius)' ) . ';';
 			$vars .= '--wpforms-field-text-color:var(--sydney-text-color,#4f5b66);';
 			$vars .= '--wpforms-field-background-color:#ffffff;';
 			$vars .= '--wpforms-label-color:var(--sydney-headings-color,#333333);';
 			// Field sizing — match Sydney's field metrics (50px tall, 20px h-padding, 16px).
 			$vars .= '--wpforms-field-size-font-size:16px;';
-			$vars .= '--wpforms-field-size-input-height:50px;';
+			// New sites' fields are 46px tall. WPForms sizes its textareas from this height.
+			$vars .= '--wpforms-field-size-input-height:' . ( sydney_is_legacy_design() ? '50px' : '46px' ) . ';';
 			$vars .= '--wpforms-field-size-padding-h:20px;';
 			// Buttons — track the Customizer button background (falls back to global color 1).
 			$vars .= '--wpforms-button-background-color:var(--sydney-button-background,var(--sydney-global-color-1));';
 			$vars .= '--wpforms-button-text-color:#ffffff;';
 			$vars .= '--wpforms-button-border-color:var(--sydney-button-background,var(--sydney-global-color-1));';
 			// Button radius — same mod the theme applies to every button.
-			$vars .= '--wpforms-button-border-radius:' . intval( get_theme_mod( 'buttons_radius' ) ) . 'px;';
+			$vars .= '--wpforms-button-border-radius:' . self::get_buttons_radius() . ';';
 
 			// Customizer "Forms" color controls override the field defaults for
 			// modern forms (classic keeps its scoped rule). Emitted last so they
@@ -826,7 +906,8 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 			// (same mods + defaults as the //Buttons block above). WPForms
 			// sizes buttons via a fixed height with zero vertical padding, so
 			// the height token carries the theme's vertical padding instead
-			// (24px line-height + padding both sides + 1px borders).
+			// (24px line-height + padding both sides + 1px borders). New sites'
+			// buttons have line height 1 and 2px borders.
 			$devices = array(
 				'desktop' => '@media (min-width: 992px)',
 				'tablet'  => '@media (min-width: 576px) and (max-width:  991px)',
@@ -836,11 +917,12 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 				$font_size = intval( get_theme_mod( 'button_font_size_' . $device, 14 ) );
 				$padding_h = intval( get_theme_mod( 'button_left_right_padding_' . $device, 35 ) );
 				$padding_v = intval( get_theme_mod( 'button_top_bottom_padding_' . $device, 12 ) );
+				$height    = sydney_is_legacy_design() ? 24 + 2 * $padding_v + 2 : $font_size + 2 * $padding_v + 4;
 
 				$vars .= $media . '{body{'
 					. '--wpforms-button-size-font-size:' . $font_size . 'px;'
 					. '--wpforms-button-size-padding-h:' . $padding_h . 'px;'
-					. '--wpforms-button-size-height:' . ( 24 + 2 * $padding_v + 2 ) . 'px;'
+					. '--wpforms-button-size-height:' . $height . 'px;'
 					. '}}';
 			}
 
@@ -914,12 +996,13 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 		 */
 		private function cache_signature() {
 			$data = array(
-				'schema'   => 5,
+				'schema'   => 7,
 				'theme'    => wp_get_theme( get_template() )->get( 'Version' ),
 				'child'    => get_stylesheet(),
 				'hfb'      => Sydney_Modules::is_module_active( 'hf-builder' ),
 				'fresh'    => (bool) get_option( 'fresh_site' ),
 				'branding' => (bool) ( get_bloginfo( 'description' ) || get_bloginfo( 'name' ) || get_theme_mod( 'site_logo' ) ),
+				'design'   => sydney_get_design_version(),
 			);
 
 			// Extensions contributing CSS via 'sydney_base_css' add their own
@@ -1118,8 +1201,8 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 						//Boxed content
 						$boxed = get_theme_mod( $post_type . '_boxed_content', 'unboxed' );
 						if ( $boxed === 'boxed' ) {
-							$custom .= "body.singular .content-inner, body.wp-singular .content-inner { padding: 60px; background-color: #fff; box-shadow: 0 0 15px 0 rgba(0,0,0,0.05);}"."\n";
-							$custom .= "@media only screen and (max-width: 767px) { body.singular .content-inner, body.wp-singular .content-inner {padding: 20px;} }" . "\n";
+							$custom .= "body.singular .content-inner, body.wp-singular .content-inner { padding: var(--sydney-space-12); background-color: var(--sydney-surface-background); box-shadow: var(--sydney-card-shadow);}"."\n";
+							$custom .= "@media only screen and (max-width: 767px) { body.singular .content-inner, body.wp-singular .content-inner {padding: var(--sydney-space-4);} }" . "\n";
 						}
 					}
 
@@ -1128,8 +1211,20 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 						$boxed = get_theme_mod( 'blog_archive_boxed_content', 'unboxed' );
 
 						if ( $boxed === 'boxed' ) {
-							$custom .= "body.archive .content-inner, body.blog .content-inner, body.home .content-inner { padding: 60px; background-color: #fff; box-shadow: 0 0 15px 0 rgba(0,0,0,0.05);}"."\n";
-							$custom .= "@media only screen and (max-width: 767px) { body.archive .content-inner, body.blog .content-inner, body.home .content-inner {padding: 20px;} }" . "\n";
+							// Grid cards are smaller, so they get less padding.
+							$is_grid_archive = 'layout3' === get_theme_mod( 'blog_layout', 'layout2' );
+							$card_padding    = $is_grid_archive ? 'var(--sydney-space-6)' : 'var(--sydney-space-12)';
+
+							$custom .= "body.archive .content-inner, body.blog .content-inner, body.home .content-inner { padding: " . $card_padding . "; background-color: var(--sydney-surface-background); box-shadow: var(--sydney-card-shadow);}"."\n";
+							$custom .= "@media only screen and (max-width: 767px) { body.archive .content-inner, body.blog .content-inner, body.home .content-inner {padding: var(--sydney-space-4);} }" . "\n";
+
+							// Grid images bleed to the card edges. These selectors beat the
+							// image spacing rule, which keeps the space below the image.
+							if ( $is_grid_archive ) {
+								$bleed_selector = "body.archive .content-area.layout3 .posts-layout .entry-thumb, body.blog .content-area.layout3 .posts-layout .entry-thumb, body.home .content-area.layout3 .posts-layout .entry-thumb";
+								$custom .= $bleed_selector . " { margin-top: calc(-1 * var(--sydney-space-6)); margin-left: calc(-1 * var(--sydney-space-6)); margin-right: calc(-1 * var(--sydney-space-6));}" . "\n";
+								$custom .= "@media only screen and (max-width: 767px) { " . $bleed_selector . " { margin-top: calc(-1 * var(--sydney-space-4)); margin-left: calc(-1 * var(--sydney-space-4)); margin-right: calc(-1 * var(--sydney-space-4));} }" . "\n";
+							}
 						}
 					}
 					break;
@@ -1167,7 +1262,7 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 		 * @return array<string,string> Setting name => global color slot.
 		 */
 		public static function get_default_color_links() {
-			return array(
+			$links = array(
 				'background_color'             => 'global_color_9',
 				'body_text_color'              => 'global_color_3',
 				'breadcrumbs_color'            => 'global_color_3',
@@ -1194,6 +1289,10 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 				'menu_items_hover'             => 'global_color_1',
 				'scrolltop_bg_color'           => 'global_color_1',
 				'scrolltop_color_hover'        => 'global_color_1',
+				// The builder stylesheet colors the header search form with
+				// Global Color 7, which the links show in the Customizer.
+				'shfb_search_background_color' => 'global_color_7',
+				'shfb_search_form_wrapper_background_color' => 'global_color_7',
 				'sidebar_background'           => 'global_color_9',
 				'sidebar_color'                => 'global_color_5',
 				'single_post_meta_color'       => 'global_color_5',
@@ -1201,6 +1300,71 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 				'sydney_header_row__main_header_row_sticky_background_color' => 'global_color_9',
 				'topbar_background'            => 'global_color_6',
 			);
+
+			if ( ! sydney_is_legacy_design() ) {
+				// New sites only: on an existing site this link would reprint every
+				// drawer color saved as #00102E, the old migration's value, as the
+				// variable.
+				$links['offcanvas_menu_background'] = 'global_color_6';
+
+				// New sites: the stylesheet colors the bottom header row with
+				// Global Color 6, which the link shows in the Customizer.
+				$links['main_header_bottom_background'] = 'global_color_6';
+
+				// New sites: the sticky main row is a plain white like the static
+				// row. Global Color 9 is the page background, which a palette can tint.
+				unset( $links['sydney_header_row__main_header_row_sticky_background_color'] );
+
+				// New sites: the builder menu's top-level items turn Global
+				// Color 1 on hover. Its literal is in the design defaults list.
+				$links['shfb_main_header_color_hover'] = 'global_color_1';
+
+				// New sites: form field text takes the text color, Global
+				// Color 3. Its literal is in the design defaults list.
+				$links['color_forms_text'] = 'global_color_3';
+
+				// New sites: buttons have a Global Color 1 background. The literal
+				// is in the design defaults list.
+				$links['button_background_color'] = 'global_color_1';
+
+				// New sites: buttons turn Global Color 2 on hover. The literals
+				// are in the design defaults list.
+				$links['button_background_color_hover'] = 'global_color_2';
+				$links['button_border_color_hover']     = 'global_color_2';
+
+				// New sites: builder buttons in the header, its sticky state and the
+				// footer take Global Color 1, and Global Color 2 on hover. The
+				// literals are in the design defaults list.
+				foreach ( array( 'shfb_button_', 'shfb_button_sticky_', 'shfb_footer_button_' ) as $prefix ) {
+					$links[ $prefix . 'background_color' ]       = 'global_color_1';
+					$links[ $prefix . 'border_color' ]           = 'global_color_1';
+					$links[ $prefix . 'background_color_hover' ] = 'global_color_2';
+					$links[ $prefix . 'border_color_hover' ]     = 'global_color_2';
+				}
+
+				// New sites: Pro's second builder buttons take the same colors.
+				foreach ( array( 'shfb_button2_', 'shfb_button2_sticky_', 'shfb_footer_button2_' ) as $prefix ) {
+					$links[ $prefix . 'background_color' ]       = 'global_color_1';
+					$links[ $prefix . 'border_color' ]           = 'global_color_1';
+					$links[ $prefix . 'background_color_hover' ] = 'global_color_2';
+					$links[ $prefix . 'border_color_hover' ]     = 'global_color_2';
+				}
+
+				// New sites: content links take Global Color 4 and turn Global
+				// Color 1 on hover. Their literals are in the design defaults list.
+				$links['color_link_default'] = 'global_color_4';
+				$links['color_link_hover']   = 'global_color_1';
+
+				// New sites: the builder footer's bottom row takes Global Color 7
+				// and its credits links the text color, Global Color 3, turning
+				// Global Color 1 on hover. Their literals are in the design
+				// defaults list.
+				$links['sydney_footer_row__below_footer_row_background_color'] = 'global_color_7';
+				$links['sydney_section_fb_component__copyright_links_color']  = 'global_color_3';
+				$links['sydney_section_fb_component__copyright_links_color_hover'] = 'global_color_1';
+			}
+
+			return $links;
 		}
 
 		/**
@@ -1287,6 +1451,43 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 					$link_setting->default = '';
 				}
 			}
+		}
+
+		/**
+		 * Whether a radius setting prints its own radius: when the owner saved
+		 * it, or on a site that predates the redesign. Otherwise new sites
+		 * round the element with --sydney-radius through the stylesheet.
+		 *
+		 * @param string $setting Radius setting name.
+		 * @return bool
+		 */
+		public static function prints_radius( $setting ) {
+			return sydney_is_legacy_design() || null !== get_theme_mod( $setting, null );
+		}
+
+		/**
+		 * The border-radius of buttons, for CSS the stylesheet's button rule
+		 * does not reach: the button radius setting in px, or on a new site
+		 * that saved none, the buttons' own variable over the corner radius.
+		 *
+		 * @return string
+		 */
+		public static function get_buttons_radius() {
+			if ( ! self::prints_radius( 'buttons_radius' ) ) {
+				return 'var(--sydney-button-radius,var(--sydney-radius))';
+			}
+
+			return intval( get_theme_mod( 'buttons_radius' ) ) . 'px';
+		}
+
+		/**
+		 * The corner radius variable of new sites, declared on a selector.
+		 *
+		 * @param string $selector Element to declare it on.
+		 * @return string
+		 */
+		public static function get_radius_css( $selector ) {
+			return $selector . '{--sydney-radius:' . intval( sydney_design_radius() ) . 'px;}' . "\n";
 		}
 
 		/**
@@ -1382,6 +1583,64 @@ if ( !class_exists( 'Sydney_Custom_CSS' ) ) :
 		$mod = self::resolve_global_color_mod( $setting, $mod );
 
 		return $selector . '{ stroke:' . esc_attr( $mod ) . ';}' . "\n";
+	}
+
+	/**
+	 * Font family and weight declarations for a decoded Google font setting. The family name is quoted because an unquoted name that starts with a digit (e.g. 7 Segment) is invalid CSS and the whole declaration is dropped. The category and weight print outside the quotes, so only known values pass: an unknown category falls back to sans-serif and an unknown weight is left out (see get_font_weight()). The name is cleaned by get_font_family_name() so it cannot escape its quotes.
+	 *
+	 * @param array $font Decoded font setting: font, regularweight, category.
+	 * @return string
+	 */
+	public static function get_font_css( $font ) {
+		$name     = isset( $font['font'] ) ? self::get_font_family_name( $font['font'] ) : '';
+		$category = isset( $font['category'] ) && in_array( $font['category'], array( 'sans-serif', 'serif', 'display', 'handwriting', 'monospace' ), true ) ? $font['category'] : 'sans-serif';
+		$weight   = isset( $font['regularweight'] ) ? self::get_font_weight( $font['regularweight'] ) : '';
+
+		$css = 'font-family:"' . esc_attr( $name ) . '",' . $category . ';';
+
+		if ( '' !== $weight ) {
+			$css .= ' font-weight: ' . $weight . ';';
+		}
+
+		return $css;
+	}
+
+	/**
+	 * Font family and weight declarations for Pro's Adobe and custom font libraries, which store no category. Same cleaning as get_font_css(): the name cannot escape its quotes and an unknown weight is left out.
+	 *
+	 * @param string $name   Font family name.
+	 * @param string $weight Font weight, or '' for none.
+	 * @return string
+	 */
+	public static function get_font_family_css( $name, $weight = '' ) {
+		$css    = 'font-family:"' . esc_attr( self::get_font_family_name( $name ) ) . '";';
+		$weight = self::get_font_weight( $weight );
+
+		if ( '' !== $weight ) {
+			$css .= ' font-weight: ' . $weight . ';';
+		}
+
+		return $css;
+	}
+
+	/**
+	 * A font family name to print inside double quotes. Backslashes, double quotes and control characters (including line breaks) are removed so the name cannot escape its quotes. The result still needs esc_attr().
+	 *
+	 * @param mixed $name Font family name.
+	 * @return string
+	 */
+	public static function get_font_family_name( $name ) {
+		return is_scalar( $name ) ? preg_replace( '/[\\\\"\x00-\x1f\x7f]/', '', (string) $name ) : '';
+	}
+
+	/**
+	 * A font weight to print outside any CSS string, or '' when the value is not a known weight. The list deliberately includes the Google variant names regular, italic and NNNitalic and the Adobe variation codes n1-n9 and i1-i9 (the Adobe setting's default is n4), which are not valid CSS font-weight values, so they print as before and keep the output matching develop: do not tighten it to numeric weights.
+	 *
+	 * @param mixed $weight Saved font weight.
+	 * @return string
+	 */
+	public static function get_font_weight( $weight ) {
+		return is_scalar( $weight ) && preg_match( '/^(?:[1-9]00(?:italic)?|[ni][1-9]|regular|italic|bold|normal)$/D', (string) $weight ) ? (string) $weight : '';
 	}
 
 		//Font sizes

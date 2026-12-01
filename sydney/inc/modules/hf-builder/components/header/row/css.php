@@ -74,7 +74,9 @@ foreach( $rows as $row ) {
         )
     );
     $css .= ".shfb-$row { border-bottom-style: solid; }";
-    $css .= Sydney_Custom_CSS::get_border_bottom_color_rgba_css( "sydney_header_row__{$row}_border_bottom_color", '#EAEAEA', ".shfb-$row", 0.1 );
+
+    // New sites draw the border color as picked. Existing sites keep it at 10% opacity.
+    $css .= Sydney_Custom_CSS::get_border_bottom_color_rgba_css( "sydney_header_row__{$row}_border_bottom_color", '#EAEAEA', ".shfb-$row", sydney_is_legacy_design() ? 0.1 : 1 );
 
     // Padding
     $css .= Sydney_Custom_CSS::get_responsive_dimensions_css( 

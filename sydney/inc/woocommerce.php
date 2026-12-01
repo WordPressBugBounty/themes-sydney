@@ -84,12 +84,12 @@ function sydney_woo_actions() {
 	}
 
     //Archive layout
-	if ( is_shop() || is_product_category() || is_product_tag() || is_tax( 'product_brand' ) || is_cart() ) {
+	if ( sydney_wc_archive_check() || is_cart() ) {
 
 		if ( 'product-list' === $layout ) {
 			add_action( 'woocommerce_before_shop_loop_item', function() use ($loop_image_wrap_extra_class) { echo '<div class="row valign"><div class="col-md-4"><div class="loop-image-wrap '. esc_attr( $loop_image_wrap_extra_class ) .'">'; }, 1 );
 			add_action( 'woocommerce_before_shop_loop_item_title', function() { echo '</div></div><div class="col-md-8">'; }, 11 );
-			add_action( 'woocommerce_after_shop_loop_item', function() { echo '</div>'; }, PHP_INT_MAX );
+			add_action( 'woocommerce_after_shop_loop_item', function() { echo '</div></div>'; }, PHP_INT_MAX );
 		}
 
 		$page_title         = get_theme_mod( 'shop_page_title', 1 );
@@ -326,7 +326,7 @@ add_filter( 'woocommerce_enqueue_styles', 'sydney_dequeue_styles' );
  * Enqueue custom CSS for Woocommerce
  */
 function sydney_woocommerce_css() {
-    wp_enqueue_style( 'sydney-wc-css', get_template_directory_uri() . '/woocommerce/css/' . sydney_edition_dir() . '/wc.min.css', array(), '20220616' );
+    wp_enqueue_style( 'sydney-wc-css', get_template_directory_uri() . '/woocommerce/css/' . sydney_edition_dir() . '/wc.min.css', array(), '20261119' );
 
 
 	//Enqueue gallery scripts for quick view
@@ -559,10 +559,10 @@ function sydney_shop_descriptions() {
 add_action( 'woocommerce_after_shop_loop_item_title', 'sydney_shop_descriptions', 11, 2); 
 
 /**
- * Returns true if current page is shop, product archive or product tag
+ * Returns true on the shop page and on any product taxonomy archive (category, tag, brand, attribute or a plugin's product taxonomy)
  */
 function sydney_wc_archive_check() {
-    if ( is_shop() || is_product_category() || is_product_tag() || is_tax( 'product_brand' ) ) {
+    if ( is_shop() || is_product_taxonomy() ) {
         return true;
     } else {
         return false;
@@ -680,7 +680,7 @@ if ( ! function_exists( 'sydney_should_register_legacy_cart_fragment' ) ) {
      * @return bool
      */
     function sydney_should_register_legacy_cart_fragment() {
-        if ( get_option( 'sydney-update-header' ) ) {
+        if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
             return false;
         }
 
@@ -730,7 +730,7 @@ if ( ! function_exists( 'sydney_maybe_register_legacy_cart_fragment' ) ) {
  */
 function sydney_nav_cart ( $items, $args ) {
 
-	if ( get_option( 'sydney-update-header' ) ) {
+	if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 		return $items;
 	}
 
@@ -749,7 +749,7 @@ add_filter( 'wp_nav_menu_items', 'sydney_nav_cart', 10, 2 );
  */
 function sydney_woocommerce_account_link( $items, $args ) {
 
-	if ( get_option( 'sydney-update-header' ) ) {
+	if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 		return $items;
 	}
 
@@ -1043,6 +1043,10 @@ add_action( 'sydney_quick_view_after_add_to_cart_button', 'sydney_single_addtoca
  */
 function sydney_quick_view_content_callback_function() {
 	check_ajax_referer( 'sydney-qview-nonce', 'nonce' );
+
+	if ( class_exists( 'Sydney_Coming_Soon_Gate' ) && Sydney_Coming_Soon_Gate::caller_gets_placeholder() ) {
+		wp_die();
+	}
 	
 	if( !isset( $_POST['product_id'] ) ) {
 		return;
@@ -1389,3 +1393,45 @@ function sydney_sale_badge( $html, $post, $product ) {
 	return $badge;
 }
 add_filter( 'woocommerce_sale_flash', 'sydney_sale_badge', 10, 3 );
+/**
+ * Show each classic cart item's remove link as a trash icon beside its
+ * quantity field, like the Cart block. The cart stylesheet hides the remove
+ * column. The link keeps its .product-remove wrapper, which WooCommerce's cart
+ * script binds its AJAX removal to, and it still runs WooCommerce's remove
+ * link filter, so an item another plugin makes unremovable gets no icon.
+ *
+ * @param string $product_quantity The quantity field's HTML.
+ * @param string $cart_item_key    The cart item key.
+ * @param array  $cart_item        The cart item.
+ * @return string
+ */
+function sydney_cart_item_remove_beside_quantity( $product_quantity, $cart_item_key, $cart_item ) {
+	// Only the classic cart table: other carts that print this filter keep theirs.
+	if ( ! did_action( 'woocommerce_before_cart_table' ) || did_action( 'woocommerce_after_cart_table' ) ) {
+		return $product_quantity;
+	}
+
+	$product = $cart_item['data'];
+
+	$remove_link = sprintf(
+		'<a role="button" href="%s" class="remove" aria-label="%s" data-product_id="%s" data-product_sku="%s">%s</a>',
+		esc_url( wc_get_cart_remove_url( $cart_item_key ) ),
+		/* translators: %s: product name */
+		esc_attr( sprintf( __( 'Remove %s from cart', 'sydney' ), wp_strip_all_tags( $product->get_name() ) ) ),
+		esc_attr( $cart_item['product_id'] ),
+		esc_attr( $product->get_sku() ),
+		sydney_get_svg_icon( 'icon-trash' )
+	);
+
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own filter, run so its removal rules still apply.
+	$remove_link = apply_filters( 'woocommerce_cart_item_remove_link', $remove_link, $cart_item_key );
+
+	if ( '' === trim( (string) $remove_link ) ) {
+		return $product_quantity;
+	}
+
+	// Trimmed: the quantity field's trailing newline would print as a space
+	// between the field and the icon.
+	return rtrim( $product_quantity ) . '<span class="product-remove">' . $remove_link . '</span>';
+}
+add_filter( 'woocommerce_cart_item_quantity', 'sydney_cart_item_remove_beside_quantity', 10, 3 );

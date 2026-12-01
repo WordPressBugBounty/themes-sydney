@@ -85,7 +85,7 @@ if ( !class_exists( 'Sydney_LearnPress' ) ) :
 		 * Enqueue custom Learnpress styles
 		 */
 		public function enqueue() {
-			wp_enqueue_style( 'sydney-learnpress-css', get_template_directory_uri() . '/inc/integrations/learnpress/learnpress.css', array(), '20250901' );
+			wp_enqueue_style( 'sydney-learnpress-css', get_template_directory_uri() . '/inc/integrations/learnpress/learnpress.css', array(), '20261123' );
 		}
 	}
 

@@ -53,6 +53,7 @@ $wp_customize->add_control(
                 array(
                     '#customize-control-sydney_section_fb_component__copyright_text_color',
                     '#customize-control-sydney_section_fb_component__copyright_links',
+                    '#customize-control-sydney_section_fb_component__copyright_links_hover',
                     '#customize-control-sydney_section_fb_component__copyright_padding',
                     '#customize-control-sydney_section_fb_component__copyright_margin'
                 )
@@ -130,12 +131,29 @@ $wp_customize->add_control(
 	)
 );
 
-// Links Color
+// Links Color. New sites link it to Global Color 3, the text color.
+$wp_customize->add_setting(
+	'global_sydney_section_fb_component__copyright_links_color',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_3',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'postMessage'
+	)
+);
 $wp_customize->add_setting(
 	'sydney_section_fb_component__copyright_links_color',
 	array(
 		'default'           => '#212121',
 		'sanitize_callback' => 'sydney_sanitize_hex_rgba',
+		'transport'         => 'postMessage'
+	)
+);
+// Links Color Hover. New sites link it to Global Color 1.
+$wp_customize->add_setting(
+	'global_sydney_section_fb_component__copyright_links_color_hover',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_1',
+		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage'
 	)
 );
@@ -148,17 +166,32 @@ $wp_customize->add_setting(
     )
 );
 $wp_customize->add_control(
-    new Sydney_Color_Group(
+    new Sydney_Alpha_Color(
         $wp_customize,
         'sydney_section_fb_component__copyright_links',
         array(
             'label'    => esc_html__( 'Links Color', 'sydney' ),
             'section'  => 'sydney_section_fb_component__copyright',
             'settings' => array(
-                'normal' => 'sydney_section_fb_component__copyright_links_color',
-                'hover'  => 'sydney_section_fb_component__copyright_links_color_hover',
+                'global'  => 'global_sydney_section_fb_component__copyright_links_color',
+                'setting' => 'sydney_section_fb_component__copyright_links_color',
             ),
             'priority' => 25
+        )
+    )
+);
+$wp_customize->add_control(
+    new Sydney_Alpha_Color(
+        $wp_customize,
+        'sydney_section_fb_component__copyright_links_hover',
+        array(
+            'label'    => esc_html__( 'Links Color (Hover)', 'sydney' ),
+            'section'  => 'sydney_section_fb_component__copyright',
+            'settings' => array(
+                'global'  => 'global_sydney_section_fb_component__copyright_links_color_hover',
+                'setting' => 'sydney_section_fb_component__copyright_links_color_hover',
+            ),
+            'priority' => 26
         )
     )
 );

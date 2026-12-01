@@ -968,6 +968,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
           rowId = settingId.replace('sydney_' + builderType + '_row__', '');
         wp.customize(settingId, function (setting) {
           setting.bind(function (to) {
+            // builderColumnsLayout() briefly sets the row to '', and jsonDecode('') throws
+            if (!to) {
+              return;
+            }
             var value = _this.jsonDecode(to),
               count = 0;
             if (!value) {

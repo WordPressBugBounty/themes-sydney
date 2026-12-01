@@ -328,11 +328,23 @@ function sydney_scripts() {
 	$is_amp = sydney_is_amp();
 
 	if ( null !== sydney_google_fonts_url() ) {
-		wp_enqueue_style( 'sydney-google-fonts', sydney_google_fonts_url(), array(), '20250902' );
+		// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- WordPress before 7.0 re-parses the query to append ver and keeps only the last repeated family.
+		wp_enqueue_style( 'sydney-google-fonts', sydney_google_fonts_url(), array(), null );
 	}
 
 	if ( !$is_amp ) {
-		wp_enqueue_script( 'sydney-functions', get_template_directory_uri() . '/js/' . sydney_edition_dir() . '/functions.min.js', array(), '20261013', true );
+		wp_enqueue_script( 'sydney-functions', get_template_directory_uri() . '/js/' . sydney_edition_dir() . '/functions.min.js', array(), '20261125', true );
+
+		// The breakpoint where the desktop and mobile headers swap: the header builder's Mobile Breakpoint,
+		// Pro's classic header Mobile Menu Breakpoint, or 1024 for free's classic header.
+		if ( class_exists( 'Sydney_Modules' ) && Sydney_Modules::is_module_active( 'hf-builder' ) ) {
+			$mobile_breakpoint = absint( get_theme_mod( 'mobile_breakpoint', 1024 ) );
+		} elseif ( sydney_is_pro() ) {
+			$mobile_breakpoint = absint( get_theme_mod( 'mobile_menu_breakpoint', 1024 ) );
+		} else {
+			$mobile_breakpoint = 1024;
+		}
+		wp_localize_script( 'sydney-functions', 'sydneyData', array( 'mobileBreakpoint' => $mobile_breakpoint ) );
 		
 		//Enqueue hero slider script only if the slider is in use
 		$slider_home = get_theme_mod('front_header_type','nothing');
@@ -340,19 +352,19 @@ function sydney_scripts() {
 		if ( ( $slider_home === 'slider' && is_front_page() ) || ( $slider_site === 'slider' && !is_front_page() ) ) {
 			wp_enqueue_script( 'sydney-scripts', get_template_directory_uri() . '/js/scripts.js', array( 'jquery' ), '20250902', true );
 			wp_enqueue_script( 'sydney-hero-slider', get_template_directory_uri() . '/js/hero-slider.js', array( 'jquery' ), '20250902', true );
-			wp_enqueue_style( 'sydney-hero-slider', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/components/hero-slider.min.css', array(), '20220824' );
+			wp_enqueue_style( 'sydney-hero-slider', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/components/hero-slider.min.css', array(), '20261123' );
 		}
 	}
 
 	if ( class_exists( 'Elementor\Plugin' ) ) {
 		wp_enqueue_script( 'sydney-scripts', get_template_directory_uri() . '/js/scripts.js', array( 'jquery' ), '20250902', true );
 
-		wp_enqueue_style( 'sydney-elementor', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/components/elementor.min.css', array(), '20220824' );
+		wp_enqueue_style( 'sydney-elementor', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/components/elementor.min.css', array(), '20261123' );
 	}
 
 	if ( defined( 'SITEORIGIN_PANELS_VERSION' ) ) {
 
-		wp_enqueue_style( 'sydney-siteorigin', get_template_directory_uri() . '/css/components/siteorigin.min.css', array(), '20251002' );
+		wp_enqueue_style( 'sydney-siteorigin', get_template_directory_uri() . '/css/components/siteorigin.min.css', array(), '20261123' );
 
 		wp_enqueue_script( 'sydney-scripts', get_template_directory_uri() . '/js/scripts.js', array( 'jquery' ), '20250902', true );
 
@@ -368,14 +380,14 @@ function sydney_scripts() {
 	}
 
 	if ( is_singular() && ( comments_open() || '0' !== get_comments_number() ) ) {
-		wp_enqueue_style( 'sydney-comments', get_template_directory_uri() . '/css/components/comments.min.css', array(), '20220824' );
+		wp_enqueue_style( 'sydney-comments', get_template_directory_uri() . '/css/components/comments.min.css', array(), '20261119' );
 	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 	
-	wp_enqueue_style( 'sydney-style-min', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/styles.min.css', '', '20260720' );
+	wp_enqueue_style( 'sydney-style-min', get_template_directory_uri() . '/css/' . sydney_edition_dir() . '/styles.min.css', '', '20261119' );
 
 	wp_enqueue_style( 'sydney-style', get_stylesheet_uri(), '', '20230821' );
 }
@@ -576,6 +588,13 @@ require get_template_directory() . '/inc/custom-header.php';
  * Custom template tags for this theme.
  */
 require get_template_directory() . '/inc/template-tags.php';
+
+/**
+ * Tells sites that predate the redesign apart from new ones, and gives each
+ * design its own defaults.
+ */
+require get_template_directory() . '/inc/design-version.php';
+require get_template_directory() . '/inc/design-defaults.php';
 
 /**
  * Custom functions that act independently of the theme templates.
@@ -807,7 +826,6 @@ require get_template_directory() . '/inc/dashboard/class-dashboard.php';
 require get_template_directory() . '/inc/dashboard/class-pro-upgrade.php';
 
 require get_template_directory() . '/inc/dashboard/class-setup-checklist.php';
-require get_template_directory() . '/inc/dashboard/class-setup-checklist-rest.php';
 require get_template_directory() . '/inc/customizer/controls/typography/class-sydney-google-fonts-rest.php';
 
 /**

@@ -58,7 +58,7 @@ if ( ! function_exists( 'sydney_header_style' ) ) :
  * @see sydney_custom_header_setup().
  */
 function sydney_header_style() {
-    if ( !get_option( 'sydney-update-header' ) ) {
+    if ( !get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         $site_header = get_theme_mod('site_header_type','image');
     } else {
         $site_header = get_theme_mod('site_header_type','nothing');

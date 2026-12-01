@@ -93,9 +93,29 @@ $wp_customize->add_control( new Sydney_Responsive_Slider( $wp_customize, 'headin
 			'size_desktop'      => 'headings_letter_spacing',
 		),
 		'input_attrs' => array(
-			'min'   => 0,
+			'min'   => -5,
 			'max'   => 5,
-			'step'  => 0.5,
+			'step'  => 0.01,
+		),
+	)
+) );
+
+// The unit of headings_letter_spacing. A value saved before the unit existed
+// has no saved unit, so it stays in px.
+$wp_customize->add_setting( 'headings_letter_spacing_unit',
+	array(
+		'default'           => 'px',
+		'sanitize_callback' => 'sydney_sanitize_select',
+		'transport'         => 'postMessage',
+	)
+);
+$wp_customize->add_control( new Sydney_Radio_Buttons( $wp_customize, 'headings_letter_spacing_unit',
+	array(
+		'label'   => esc_html__( 'Letter spacing unit', 'sydney' ),
+		'section' => 'sydney_section_typography_headings',
+		'choices' => array(
+			'px' => 'px',
+			'em' => 'em',
 		),
 	)
 ) );

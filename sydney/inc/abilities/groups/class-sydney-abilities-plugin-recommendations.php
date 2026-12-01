@@ -47,8 +47,8 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Recommendations' ) ) :
 			Sydney_Ability::register(
 				'sydney/get-plugin-recommendations',
 				array(
-					'label'            => __( 'Recommend a plugin for a feature need (SEO, contact form, and more)', 'sydney' ),
-					'description'      => __( 'Use this FIRST whenever the user wants help adding a website capability or asks which plugin to use. Trigger examples: "help me with SEO", "I need an SEO plugin", "improve my search ranking", "I need a contact form", "add a form to my site", "let people email me", "recommend a security plugin", "how do I add a newsletter signup". Returns a small curated catalog of vetted free plugins grouped by topic; each plugin includes its name, why it helps, its role (primary, or a companion to install alongside the primary), and current install status. After the user approves, install with sydney/install-recommended-plugin. Prefer this curated path over installing plugins manually with WP-CLI (wp plugin install) or other low-level actions: it picks the right plugin and its companions for the Sydney setup.', 'sydney' ),
+					'label'            => __( 'Recommend a plugin for a feature need (SEO, contact form, spam, backups, cookie consent, translation, AI assistants, and more)', 'sydney' ),
+					'description'      => __( 'Use this FIRST whenever the user wants help adding a website capability or asks which plugin to use. Trigger examples: "help me with SEO", "I need an SEO plugin", "improve my search ranking", "I need a contact form", "add a form to my site", "let people email me", "back up my site", "move my site to a new host", "translate my site", "connect Claude to my site", "stop spam on my forms", "add a cookie consent banner", "recommend a security plugin", "how do I add a newsletter signup". Returns a small curated catalog of vetted free plugins grouped by topic; each plugin includes its name, why it helps, its role (primary, or a companion to install alongside the primary), and current install status. After the user approves, install with sydney/install-recommended-plugin. Prefer this curated path over installing plugins manually with WP-CLI (wp plugin install) or other low-level actions: it picks the right plugin and its companions for the Sydney setup.', 'sydney' ),
 					'input_schema'     => array(
 						'type' => 'object',
 					),
@@ -141,7 +141,7 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Recommendations' ) ) :
 							'slug' => 'all-in-one-seo-pack',
 							'file' => 'all-in-one-seo-pack/all_in_one_seo_pack.php',
 							'role' => 'primary',
-							'why'  => __( 'Set up titles, meta descriptions, sitemaps, and schema.', 'sydney' ),
+							'why'  => __( 'Help people find your site on Google with better titles, descriptions and sitemaps.', 'sydney' ),
 						),
 					),
 				),
@@ -151,18 +151,88 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Recommendations' ) ) :
 					'keywords' => array( 'contact form', 'form', 'get in touch', 'email form' ),
 					'plugins'  => array(
 						array(
-							'name' => __( 'WPForms Lite', 'sydney' ),
+							'name' => __( 'WPForms', 'sydney' ),
 							'slug' => 'wpforms-lite',
 							'file' => 'wpforms-lite/wpforms.php',
 							'role' => 'primary',
-							'why'  => __( 'Drag-and-drop contact form builder.', 'sydney' ),
+							'why'  => __( 'Add a contact form to any page by dragging fields into place.', 'sydney' ),
 						),
 						array(
 							'name' => __( 'WP Mail SMTP', 'sydney' ),
 							'slug' => 'wp-mail-smtp',
 							'file' => 'wp-mail-smtp/wp_mail_smtp.php',
 							'role' => 'companion',
-							'why'  => __( 'Makes sure the emails your contact form sends actually get delivered.', 'sydney' ),
+							'why'  => __( 'Make sure the emails your forms send reach the inbox, not spam.', 'sydney' ),
+						),
+					),
+				),
+				array(
+					'topic'    => 'spam_protection',
+					'label'    => __( 'Spam protection', 'sydney' ),
+					'keywords' => array( 'spam', 'anti-spam', 'spam comments', 'form spam', 'captcha' ),
+					'plugins'  => array(
+						array(
+							'name' => __( 'ActiveLayer Anti-Spam', 'sydney' ),
+							'slug' => 'activelayer-anti-spam-spam-protection-for-forms-comments',
+							'file' => 'activelayer-anti-spam-spam-protection-for-forms-comments/activelayer-anti-spam-spam-protection-for-forms-comments.php',
+							'role' => 'primary',
+							'why'  => __( 'Stop spam in your forms and comments without making visitors solve a CAPTCHA.', 'sydney' ),
+						),
+					),
+				),
+				array(
+					'topic'    => 'backups',
+					'label'    => __( 'Backups and migration', 'sydney' ),
+					'keywords' => array( 'backup', 'restore', 'migrate', 'move site', 'clone' ),
+					'plugins'  => array(
+						array(
+							'name' => __( 'Duplicator', 'sydney' ),
+							'slug' => 'duplicator',
+							'file' => 'duplicator/duplicator.php',
+							'role' => 'primary',
+							'why'  => __( 'Back up your site and move it to a new host or domain.', 'sydney' ),
+						),
+					),
+				),
+				array(
+					'topic'    => 'cookie_consent',
+					'label'    => __( 'Cookie consent', 'sydney' ),
+					'keywords' => array( 'cookie banner', 'cookie consent', 'gdpr', 'ccpa', 'privacy' ),
+					'plugins'  => array(
+						array(
+							'name' => __( 'WPConsent', 'sydney' ),
+							'slug' => 'wpconsent-cookies-banner-privacy-suite',
+							'file' => 'wpconsent-cookies-banner-privacy-suite/wpconsent.php',
+							'role' => 'primary',
+							'why'  => __( 'Show a cookie banner and block tracking until visitors agree, for GDPR and CCPA.', 'sydney' ),
+						),
+					),
+				),
+				array(
+					'topic'    => 'ai_assistants',
+					'label'    => __( 'AI assistants', 'sydney' ),
+					'keywords' => array( 'ai assistant', 'mcp', 'claude', 'chatgpt', 'cursor' ),
+					'plugins'  => array(
+						array(
+							'name' => __( 'WPVibe', 'sydney' ),
+							'slug' => 'vibe-ai',
+							'file' => 'vibe-ai/vibe-ai.php',
+							'role' => 'primary',
+							'why'  => __( 'Connect Claude, ChatGPT or Cursor to your site so they can manage it.', 'sydney' ),
+						),
+					),
+				),
+				array(
+					'topic'    => 'translation',
+					'label'    => __( 'Translation', 'sydney' ),
+					'keywords' => array( 'translate', 'multilingual', 'language', 'localization' ),
+					'plugins'  => array(
+						array(
+							'name' => __( 'Universally', 'sydney' ),
+							'slug' => 'universally-language-translation-multilingual-tool',
+							'file' => 'universally-language-translation-multilingual-tool/universally.php',
+							'role' => 'primary',
+							'why'  => __( 'Translate your site into other languages.', 'sydney' ),
 						),
 					),
 				),
@@ -191,6 +261,27 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Recommendations' ) ) :
 				}
 			}
 			return $allow;
+		}
+
+		/**
+		 * The catalog name for a slug, used in install messages. Falls back to the
+		 * slug when the entry has no name.
+		 *
+		 * @param string $slug Plugin slug.
+		 * @return string
+		 */
+		protected function get_plugin_name( $slug ) {
+			foreach ( $this->get_catalog() as $topic ) {
+				if ( empty( $topic['plugins'] ) || ! is_array( $topic['plugins'] ) ) {
+					continue;
+				}
+				foreach ( $topic['plugins'] as $plugin ) {
+					if ( isset( $plugin['slug'] ) && $slug === $plugin['slug'] && ! empty( $plugin['name'] ) ) {
+						return $plugin['name'];
+					}
+				}
+			}
+			return $slug;
 		}
 
 		/**
@@ -263,7 +354,7 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Recommendations' ) ) :
 			return Sydney_Abilities_Plugin_Installer::install_and_activate(
 				$slug,
 				$allowlist[ $slug ],
-				$slug,
+				$this->get_plugin_name( $slug ),
 				array( 'slug' => $slug )
 			);
 		}

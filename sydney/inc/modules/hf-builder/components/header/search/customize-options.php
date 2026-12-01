@@ -146,11 +146,11 @@ $wp_customize->add_control(
     )
 );
 
-// Background Color
+// Background Color. The builder stylesheet colors the form with Global Color 7.
 $wp_customize->add_setting(
 	'global_shfb_search_background_color',
 	array(
-		'default'           => '',
+		'default'           => 'global_color_7',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage'
 	)

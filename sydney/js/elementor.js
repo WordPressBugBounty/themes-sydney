@@ -133,7 +133,7 @@
 				// allowlist, which would also drop mailto:, tel: and the bare
 				// domains the Elementor url control accepts.
 				var url = String(link.url || '');
-				if (/^\s*(javascript|data|vbscript):/i.test(url)) {
+				if (/^(javascript|data|vbscript):/i.test(url.replace(/[\x00-\x20]/g, ''))) {
 					return;
 				}
 				if (link.is_external) {
@@ -151,8 +151,9 @@
 		$mailchimp_id = $mailchimp.data('mc-id') !== undefined ? $mailchimp.data('mc-id') : '',
 		$button_text = $mailchimp.data('button-text') !== undefined ? $mailchimp.data('button-text') : '',
 		$success_text = $mailchimp.data('success') !== undefined ? $mailchimp.data('success') : '',
-		$loading_text = $mailchimp.data('loading') !== undefined ? $mailchimp.data('loading') : '';
-		$list_id = $mailchimp.data('list-id') !== undefined ? $mailchimp.data('list-id') : '';
+		$loading_text = $mailchimp.data('loading') !== undefined ? $mailchimp.data('loading') : '',
+		$error_text = $mailchimp.data('error') !== undefined ? $mailchimp.data('error') : '',
+		$document_id = $mailchimp.closest('[data-elementor-id]').attr('data-elementor-id') || '';
 	
 		$('#sydney-mailchimp-form-' + $mailchimp_id, $scope).on('submit', function (e) {
 			e.preventDefault();
@@ -169,14 +170,15 @@
 				data: {
 				  action: 'mailchimp_subscribe',
 				  fields: _this.serialize(),
-				  listId: $list_id
+				  widgetId: $mailchimp_id,
+				  postId: $document_id
 				},
 				success: function success(data) {
 				  if (data.status == 'subscribed') {
 					$('input[type=text], input[type=email], textarea', _this).val('');
 					$('.sydney-mc-response', _this).css('display', 'block').html('<p>' + $success_text + '</p>');
 				  } else {
-					$('.sydney-mc-response', _this).css('display', 'block').empty().append($('<p>').text(data.status));
+					$('.sydney-mc-response', _this).css('display', 'block').empty().append($('<p>').text($error_text));
 				  }
 		
 				  $('.sydney-mailchimp-subscribe', _this).removeClass('button--loading');

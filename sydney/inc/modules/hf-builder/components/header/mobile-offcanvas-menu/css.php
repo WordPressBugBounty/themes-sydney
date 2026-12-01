@@ -22,8 +22,8 @@ $mobile_menu_link_separator 	= get_theme_mod( 'mobile_menu_link_separator', 0 );
 $link_separator_color 			= get_theme_mod( 'link_separator_color', 'rgba(238, 238, 238, 0.14)' );
 $mobile_header_separator_width	= get_theme_mod( 'mobile_header_separator_width', 1 );
 
-    $css .= ".sydney-offcanvas-menu .sydney-dropdown ul li { padding-top: 5px; border-bottom: " . intval( $mobile_header_separator_width ) . "px solid " . esc_attr( $link_separator_color ) . ";}";
-    $css .= ".sydney-offcanvas-menu #mainnav ul ul li:first-of-type { margin-top:5px;border-top: 1px solid rgba(238, 238, 238, 0.14); }";
+    $css .= ".sydney-offcanvas-menu .sydney-dropdown ul li { padding-top: var(--sydney-space-1); border-bottom: " . intval( $mobile_header_separator_width ) . "px solid " . esc_attr( $link_separator_color ) . ";}";
+    $css .= ".sydney-offcanvas-menu #mainnav ul ul li:first-of-type { margin-top:var(--sydney-space-1);border-top: 1px solid rgba(238, 238, 238, 0.14); }";
 // Text Color
 $css .= Sydney_Custom_CSS::get_color_css( 'mobile_offcanvas_menu_color', '#ffffff', '.shfb.shfb-mobile_offcanvas #mainnav a.sydney-dropdown-link' );
 $css .= Sydney_Custom_CSS::get_fill_css( 'mobile_offcanvas_menu_color', '#ffffff', '.shfb.shfb-mobile_offcanvas #mainnav a.sydney-dropdown-link + .dropdown-symbol svg' );

@@ -300,7 +300,7 @@ $wp_customize->add_control( new Sydney_Responsive_Slider( $wp_customize, 'archiv
 
 
 $wp_customize->add_setting( 'archive_featured_image_spacing_desktop', array(
-	'default'           => 24,
+	'default'           => 'layout3' === get_theme_mod( 'blog_layout', 'layout2' ) ? 30 : 24,
 	'sanitize_callback' => 'absint',
 ) );            
 
@@ -376,7 +376,7 @@ $wp_customize->add_control( new Sydney_Radio_Buttons( $wp_customize, 'archives_l
 ) );
 
 $wp_customize->add_setting( 'archive_title_spacing', array(
-	'default'           => 24,
+	'default'           => 'layout3' === get_theme_mod( 'blog_layout', 'layout2' ) ? ( sydney_is_legacy_design() ? 16 : 15 ) : 24,
 	'sanitize_callback' => 'absint',
 	'transport'         => 'postMessage',
 ) );            
@@ -555,7 +555,7 @@ $wp_customize->add_control(
 
 
 $wp_customize->add_setting( 'archive_meta_spacing', array(
-	'default'           => 15,
+	'default'           => 'layout3' === get_theme_mod( 'blog_layout', 'layout2' ) && sydney_is_legacy_design() ? 16 : 15,
 	'sanitize_callback' => 'absint',
 	'transport'         => 'postMessage',
 ) );            

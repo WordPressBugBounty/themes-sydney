@@ -15,6 +15,13 @@ if ( !class_exists( 'Sydney_Posts_Archive' ) ) :
 		private static $instance;
 
 		/**
+		 * Whether the theme's own loop entry, content.php, is printing.
+		 *
+		 * @var bool
+		 */
+		private $in_loop_entry = false;
+
+		/**
 		 * Initiator
 		 */
 		public static function get_instance() {
@@ -56,6 +63,24 @@ if ( !class_exists( 'Sydney_Posts_Archive' ) ) :
 			}
 
 			add_filter( 'post_class', array( $this, 'post_classes' ) );
+			// Last before the article and first after it, so output other
+			// handlers print around the article gets no column classes.
+			add_action( 'sydney_before_loop_entry', array( $this, 'start_loop_entry' ), PHP_INT_MAX );
+			add_action( 'sydney_after_loop_entry', array( $this, 'end_loop_entry' ), PHP_INT_MIN );
+		}
+
+		/**
+		 * Mark the start of the theme's own loop entry.
+		 */
+		public function start_loop_entry() {
+			$this->in_loop_entry = true;
+		}
+
+		/**
+		 * Mark the end of the theme's own loop entry.
+		 */
+		public function end_loop_entry() {
+			$this->in_loop_entry = false;
 		}
 
 		public function post_classes( $classes ) {
@@ -67,6 +92,12 @@ if ( !class_exists( 'Sydney_Posts_Archive' ) ) :
 			$vertical_align = get_theme_mod( 'archives_list_vertical_alignment', 'middle' );
 			$classes[] = 'post-vertical-align-' . esc_attr( $vertical_align );
 
+			// On a new site, only the theme's own loop gets the column classes.
+			// Other loops, like block template and Template Builder archives,
+			// lay out their posts in their own grid.
+			if ( ! $this->in_loop_entry && ! sydney_is_legacy_design() ) {
+				return $classes;
+			}
 
 			if ( 'layout3' === $this->blog_layout() || 'layout5' === $this->blog_layout() || ( sydney_is_pro() && 'layout7' === $this->blog_layout() ) ) {
 				$classes[] = $columns;

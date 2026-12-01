@@ -17,7 +17,7 @@ class Sydney_Theme_Review_Notice {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_action( 'after_setup_theme', array( $this, 'review_notice' ) );
+		add_action( 'after_switch_theme', array( $this, 'review_notice' ) );
 		add_action( 'admin_notices', array( $this, 'review_notice_markup' ), 0 );
 		add_action( 'admin_init', array( $this, 'ignore_theme_review_notice' ), 0 );
 		add_action( 'admin_init', array( $this, 'ignore_theme_review_notice_partially' ), 0 );
@@ -25,12 +25,11 @@ class Sydney_Theme_Review_Notice {
 	}
 
 	/**
-	 * Set the required option value as needed for theme review notice.
+	 * Restart the notice's 14-day wait when Sydney is activated again.
+	 * The install time itself is kept by sydney_get_install_time().
 	 */
 	public function review_notice() {
-		if ( !get_option( 'sydney_theme_installed_time' ) ) {
-			update_option( 'sydney_theme_installed_time', time() );
-		}
+		update_option( 'sydney_review_notice_start', time() );
 	}
 
 	/**
@@ -50,7 +49,7 @@ class Sydney_Theme_Review_Notice {
 			return;
 		}
 
-		if ( ( get_option( 'sydney_theme_installed_time' ) > strtotime( '-14 day' ) ) || ( $ignored_notice_partially > strtotime( '-14 day' ) ) || ( $ignored_notice ) ) {
+		if ( ( max( (int) get_option( 'sydney_theme_installed_time' ), (int) get_option( 'sydney_review_notice_start' ) ) > strtotime( '-14 day' ) ) || ( $ignored_notice_partially > strtotime( '-14 day' ) ) || ( $ignored_notice ) ) {
 			return;
 		}
 		?>
@@ -108,16 +107,10 @@ class Sydney_Theme_Review_Notice {
 	}
 
 	/**
-	 * Delete data on theme switch
+	 * Clear the notice's dismissed and delayed state on theme switch.
 	 */
 	public function review_notice_data_remove() {
-		$get_all_users        = get_users();
-		$theme_installed_time = get_option( 'sydney_theme_installed_time' );
-
-		// Delete options data.
-		if ( $theme_installed_time ) {
-			delete_option( 'sydney_theme_installed_time' );
-		}
+		$get_all_users = get_users();
 
 		foreach ( $get_all_users as $user ) {
 			$ignored_notice           = get_user_meta( $user->ID, 'sydney_disable_review_notice', true );

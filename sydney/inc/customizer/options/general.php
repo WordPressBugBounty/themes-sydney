@@ -57,7 +57,7 @@ $wp_customize->add_control(
 $wp_customize->add_setting(
 	'narrow_container_width',
 	array(
-		'default'           => 860,
+		'default'           => 780,
 		'sanitize_callback' => 'absint',
 		'transport'         => 'postMessage',
 	)
@@ -754,7 +754,7 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'buttons_def
 $wp_customize->add_setting(
 	'global_button_background_color',
 	array(
-		'default'           => '',
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_1',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)
@@ -860,7 +860,7 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'buttons_hov
 $wp_customize->add_setting(
 	'global_button_background_color_hover',
 	array(
-		'default'           => '',
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_2',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)
@@ -920,7 +920,7 @@ $wp_customize->add_control(
 $wp_customize->add_setting(
 	'global_button_border_color_hover',
 	array(
-		'default'           => '',
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_2',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)

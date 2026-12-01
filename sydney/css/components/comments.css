@@ -2,11 +2,11 @@
 Comments
 --------------------------------------------------------------*/
 .comments-area {
-	margin-bottom: 60px;
-	margin-top: 30px;
+	margin-bottom: var(--sydney-space-12);
+	margin-top: var(--sydney-space-6);
 }
 .comments-title {
-	margin: 0 0 30px 0;
+	margin: 0 0 var(--sydney-space-6) 0;
 	font-size: 24px;
 }
 .comments-area ol {
@@ -16,7 +16,7 @@ Comments
 	padding: 0;
 }
 .comments-area .children {
-	padding-left: 20px;
+	padding-left: var(--sydney-space-4);
 }
 .comments-area .fn {
 	color: #505050;
@@ -26,24 +26,24 @@ Comments
 }
 .comment-author .fn,
 .comment-metadata {
-	margin-left: 80px;
+	margin-left: var(--sydney-space-16);
 }
 .comment-metadata {
 	font-size: 13px;
-	margin-bottom: 20px;
+	margin-bottom: var(--sydney-space-4);
 	text-transform: uppercase;
 }
 .comment-form .form-submit {
-    margin-top: 20px;
+    margin-top: var(--sydney-space-4);
 	margin-bottom: 0;
 }
 .comment-body {
-	margin-bottom: 40px;
+	margin-bottom: var(--sydney-space-8);
 }
 .reply {
-	margin-left: 80px;
+	margin-left: var(--sydney-space-16);
 	display: table;
-	margin-top: 15px;
+	margin-top: var(--sydney-space-3);
 }
 .comment-reply-link {
 	font-weight: 600;
@@ -54,7 +54,7 @@ Comments
 }
 .bypostauthor {
 }
-.comment-form input:not([type="checkbox"]) {
+.comment-form input:not([type="checkbox"]):not([type="submit"]) {
 	width: 100%;
 	max-width: 100%;
 }
@@ -62,7 +62,7 @@ Comments
 	width: auto;
 }
 .comment-content {
-	margin-left: 80px;
+	margin-left: var(--sydney-space-16);
 }
 #commentform {
     display: -webkit-box;
@@ -79,18 +79,22 @@ Comments
 	width: calc(50% - 15px);
 }
 #commentform .comment-form-email {
-	margin-right: 15px;
+	margin-right: var(--sydney-space-3);
 }
 #commentform .comment-form-url {
-	margin-left: 15px;
+	margin-left: var(--sydney-space-3);
 }
 .comment-respond {
 	background-color: var(--sydney-light-background);
-	padding: 60px;
+	padding: var(--sydney-space-6);
 }
 .comment-respond .comment-notes {
-	margin-bottom: 40px;
+	margin-bottom: var(--sydney-space-8);
+}
+.comment-reply-title {
+	margin-top: 0;
+	margin-bottom: var(--sydney-space-3);
 }
 .comment-reply-title #cancel-comment-reply-link {
-	margin-left: 10px;
+	margin-left: var(--sydney-space-2);
 }

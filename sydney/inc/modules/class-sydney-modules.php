@@ -104,7 +104,9 @@ if ( ! class_exists( 'Sydney_Modules' ) ) {
 		 * Resolution order:
 		 * 1. If the slug is present in the `sydney-modules` option, return that value
 		 *    (explicit user choice wins, including explicit `false` opt-outs).
-		 * 2. Otherwise fall back to the module's default from {@see self::get_module_defaults()}.
+		 * 2. `hf-builder` without a saved choice is on for new sites and off for
+		 *    sites that predate the redesign.
+		 * 3. Otherwise fall back to the module's default from {@see self::get_module_defaults()}.
 		 *    Missing slug means off.
 		 *
 		 * This path must stay translation-free — module bootstrap files call
@@ -121,6 +123,13 @@ if ( ! class_exists( 'Sydney_Modules' ) ) {
 				return (bool) $all_modules[ $module ];
 			}
 
+			// The routine that turns the builder on runs only on after_switch_theme,
+			// which the theme preview, Playground and sites created with Sydney
+			// already active never fire.
+			if ( 'hf-builder' === $module ) {
+				return ! sydney_is_legacy_design();
+			}
+
 			$defaults = self::get_module_defaults();
 
 			return ! empty( $defaults[ $module ] );
@@ -131,6 +140,8 @@ if ( ! class_exists( 'Sydney_Modules' ) ) {
 		 *
 		 * Kept separate from {@see self::get_modules()} so `is_module_active()`
 		 * can resolve defaults without touching translation functions.
+		 * `hf-builder` is resolved in `is_module_active()` instead, because its
+		 * default depends on the design the site started on.
 		 */
 		private static function get_module_defaults() {
 			return array(

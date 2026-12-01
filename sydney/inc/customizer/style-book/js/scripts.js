@@ -138,12 +138,14 @@
 
 			$( '#sydney-preview-style-book-google-fonts-headings-css' ).attr( 'href', 'https://fonts.googleapis.com/css?family=' + jQuery.parseJSON( to )['font'].replace(/ /g, '+') + ':' + jQuery.parseJSON( to )['regularweight'] + '&display=swap' );
 
-			$( '.style-book-heading' ).css( 'font-family', jQuery.parseJSON( to )['font'] );
+			$( '.style-book-heading' ).css( 'font-family', '"' + jQuery.parseJSON( to )['font'] + '"' );
 
-            $( '.style-book-headings-typography-data' ).find( '.style-book-typography-family' ).html( jQuery.parseJSON( to )['font'] );
-            $( '.style-book-headings-typography-data' ).find( '.style-book-typography-weight' ).html( jQuery.parseJSON( to )['regularweight'] );
+            $( '.style-book-headings-typography-data' ).find( '.style-book-typography-family' ).text( jQuery.parseJSON( to )['font'] );
+            $( '.style-book-headings-typography-data' ).find( '.style-book-typography-weight' ).text( jQuery.parseJSON( to )['regularweight'] );
 
-			$( 'head' ).append('<style id="sydney-preview-style-book-headings-weight-css" type="text/css">.style-book-heading {font-weight:' + jQuery.parseJSON( to )['regularweight'] + ';}</style>');
+			if ( sydneyIsFontWeight( jQuery.parseJSON( to )['regularweight'] ) ) {
+				$( 'head' ).append('<style id="sydney-preview-style-book-headings-weight-css" type="text/css">.style-book-heading {font-weight:' + jQuery.parseJSON( to )['regularweight'] + ';}</style>');
+			}
 
 		} );
 	} );
@@ -178,7 +180,7 @@
         wp.customize(option, function(value) {
             value.bind(function(newval) {
                 $(selector).css('font-size', newval + 'px');
-                $( '.style-book-headings-typography-data[data-heading="' + selector.replace('.style-book-heading', '') + '"]' ).find( '.style-book-typography-size' ).html( newval + 'px' );
+                $( '.style-book-headings-typography-data[data-heading="' + selector.replace('.style-book-heading', '') + '"]' ).find( '.style-book-typography-size' ).text( newval + 'px' );
             });
         });
     });
@@ -194,11 +196,13 @@
 
             $( '#sydney-preview-style-book-google-fonts-body-css' ).attr( 'href', 'https://fonts.googleapis.com/css?family=' + jQuery.parseJSON( to )['font'].replace(/ /g, '+') + ':' + jQuery.parseJSON( to )['regularweight'] + '&display=swap' );
 
-            $( '.sydney-style-book .style-book-body' ).css( 'font-family', jQuery.parseJSON( to )['font'] );
-            $( '.style-book-body-typography-data' ).find( '.style-book-typography-family' ).html( jQuery.parseJSON( to )['font'] );
-            $( '.style-book-body-typography-data' ).find( '.style-book-typography-weight' ).html( jQuery.parseJSON( to )['regularweight'] );
+            $( '.sydney-style-book .style-book-body' ).css( 'font-family', '"' + jQuery.parseJSON( to )['font'] + '"' );
+            $( '.style-book-body-typography-data' ).find( '.style-book-typography-family' ).text( jQuery.parseJSON( to )['font'] );
+            $( '.style-book-body-typography-data' ).find( '.style-book-typography-weight' ).text( jQuery.parseJSON( to )['regularweight'] );
 
-            $( 'head' ).append('<style id="sydney-preview-style-book-body-weight-css" type="text/css">.sydney-style-book .style-book-body {font-weight:' + jQuery.parseJSON( to )['regularweight'] + ';}</style>');
+            if ( sydneyIsFontWeight( jQuery.parseJSON( to )['regularweight'] ) ) {
+                $( 'head' ).append('<style id="sydney-preview-style-book-body-weight-css" type="text/css">.sydney-style-book .style-book-body {font-weight:' + jQuery.parseJSON( to )['regularweight'] + ';}</style>');
+            }
 
         } );
     });
@@ -220,7 +224,7 @@
                 $( '.sydney-style-book .style-book-body' ).css( prop, newval + suffix );
 
                 if ( option === 'body_font_size_desktop' ) { 
-                    $( '.style-book-body-typography-data' ).find( '.style-book-typography-size' ).html( newval + suffix );
+                    $( '.style-book-body-typography-data' ).find( '.style-book-typography-size' ).text( newval + suffix );
                 }
             } );
         });
@@ -361,3 +365,12 @@
     });
 
 } )( jQuery );
+
+/**
+ * Whether a saved font weight may be printed into a preview style element. Same
+ * list as Sydney_Custom_CSS::get_font_weight(): any other value could close the
+ * rule and add rules of its own.
+ */
+function sydneyIsFontWeight( weight ) {
+    return /^(?:[1-9]00(?:italic)?|[ni][1-9]|regular|italic|bold|normal)$/.test( weight );
+}

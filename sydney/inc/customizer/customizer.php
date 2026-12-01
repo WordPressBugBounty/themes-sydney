@@ -14,7 +14,7 @@ function sydney_customize_register( $wp_customize ) {
     $wp_customize->get_section( 'header_image' )->priority = 99;
     $wp_customize->get_section( 'title_tagline' )->priority = 9;
 
-    if ( get_option( 'sydney-update-header' ) ) {
+    if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         $wp_customize->get_section( 'title_tagline' )->panel = 'sydney_panel_header';
     }
 
@@ -130,7 +130,7 @@ $wp_customize->register_control_type( 'Sydney_Toggle_Control' );
 
     require get_template_directory() . '/inc/customizer/options/general.php';
     
-    if ( get_option( 'sydney-update-header' ) ) {
+    if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         require get_template_directory() . '/inc/customizer/options/header.php';
         require get_template_directory() . '/inc/customizer/options/header-mobile.php';
     }
@@ -159,7 +159,7 @@ $wp_customize->register_control_type( 'Sydney_Toggle_Control' );
      */
     require get_template_directory() . '/inc/customizer/style-book/class-sydney-style-book.php';
 
-    if ( false === get_option( 'sydney-update-header' ) ) {
+    if ( false === get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
     //___Menu style___//
     $wp_customize->add_section(
         'sydney_menu_style',
@@ -714,7 +714,7 @@ function sydney_sanitize_selects( $input, $setting ){
  * Binds JS handlers to make Theme Customizer preview reload changes asynchronously.
  */
 function sydney_customize_preview_js() {
-	wp_enqueue_script( 'sydney_customizer', get_template_directory_uri() . '/js/' . sydney_edition_dir() . '/customizer.min.js', array( 'customize-preview' ), '20261014', true );
+	wp_enqueue_script( 'sydney_customizer', get_template_directory_uri() . '/js/' . sydney_edition_dir() . '/customizer.min.js', array( 'customize-preview' ), '20261126', true );
 
     $post_type_array = sydney_get_posts_types_for_js();
 

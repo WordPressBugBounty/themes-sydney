@@ -11,20 +11,20 @@
 }
 .content-area .llms-loop-item .llms-loop-title,
 .content-area .llms-loop-item .llms-loop-item-footer > div {
-	padding-left: 20px;
-	padding-right: 20px;
+	padding-left: var(--sydney-space-4);
+	padding-right: var(--sydney-space-4);
 }
 .content-area .llms-loop-item .llms-loop-title {
-	margin-top: 20px;
+	margin-top: var(--sydney-space-4);
 }
 .llms-loop-item-content {
-	padding-bottom: 20px;
+	padding-bottom: var(--sydney-space-4);
 }
 .llms-loop-item-content .llms-author {
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 }
 .llms-instructor-info {
-	margin-top: 30px;
+	margin-top: var(--sydney-space-6);
 }
 .llms-button-action {
 	border: 1px solid var(--sydney-global-color-1);
@@ -49,12 +49,12 @@
 	margin-right: 0;
 }
 .llms-course-navigation {
-	margin-top: 30px;
+	margin-top: var(--sydney-space-6);
 }
 .llms-course-navigation h6 {
 	font-weight: 400;
 	font-size: 16px;
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 }
 .llms-course-navigation .llms-next-lesson h5,
 .llms-course-navigation .llms-next-lesson h6 {
@@ -64,7 +64,7 @@
 	text-align: left;
 	font-size: 20px;
 	background-color: #2295ff;
-	padding: 15px;
+	padding: var(--sydney-space-3);
 	color: #fff;
 }
 .llms-syllabus-wrapper h5 {
@@ -79,10 +79,10 @@
 .llms-checkout-wrapper .llms-notice {
 	border: 0;
     background: #efefef;
-    margin-bottom: 30px;
+    margin-bottom: var(--sydney-space-6);
 }
 .llms-checkout-wrapper .order-summary {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .llms-checkout-wrapper .llms-checkout-section {
 	border: 0;
@@ -91,15 +91,15 @@
 	margin: 0;
 }
 .llms-checkout-wrapper .llms-checkout-section-content.llms-form-fields {
-	margin: 0 -10px;
+	margin: 0 calc(-1 * var(--sydney-space-2));
 }
 .llms-checkout-wrapper .llms-form-heading {
 	background: transparent;
     color: inherit;
     padding: 0;
     border-bottom: 2px solid #ebebeb;
-    padding-bottom: 5px;
-    margin-bottom: 20px;
+    padding-bottom: var(--sydney-space-1);
+    margin-bottom: var(--sydney-space-4);
 }
 .llms-student-dashboard .llms-sd-item a {
 	color: #47425d;
@@ -107,25 +107,25 @@
 .llms-student-dashboard .llms-sd-header,
 .llms-student-dashboard section {
     border-bottom: 2px solid #ebebeb;
-    padding-bottom: 30px;
-    margin-bottom: 30px;	
+    padding-bottom: var(--sydney-space-6);
+    margin-bottom: var(--sydney-space-6);	
 }
 .llms-student-dashboard .llms-sd-section-title {
 	font-size: 20px;
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 }
 @media (min-width: 800px) {
 	.llms-checkout-cols-2 .llms-checkout-col.llms-col-2 {
-		margin-left: 30px;
+		margin-left: var(--sydney-space-6);
 		width: calc( 42% - 30px);
 	}
 }
 @media ( min-width: 991px ) {
 	.llms-content-area.sidebar-right {
-		padding-right: 30px;
+		padding-right: var(--sydney-space-6);
 	}
 	.llms-content-area.sidebar-left {
 		float: right;
-		padding-left: 30px;
+		padding-left: var(--sydney-space-6);
 	}
 }

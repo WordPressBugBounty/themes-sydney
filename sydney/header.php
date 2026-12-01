@@ -54,7 +54,7 @@
 			<?php
 			// Same default as sydney_header_style(): a site that never ran the header upgrade and never saved a type has an image header.
 			$sydney_header_is_image = ( get_theme_mod( 'front_header_type', 'nothing' ) === 'image' && is_front_page() )
-				|| ( get_theme_mod( 'site_header_type', get_option( 'sydney-update-header' ) ? 'nothing' : 'image' ) === 'image' && ! is_front_page() );
+				|| ( get_theme_mod( 'site_header_type', get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ? 'nothing' : 'image' ) === 'image' && ! is_front_page() );
 
 			/**
 			 * An image header renders the <img> that takes over from the background

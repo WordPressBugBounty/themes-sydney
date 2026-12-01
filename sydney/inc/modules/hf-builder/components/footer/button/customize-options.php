@@ -183,7 +183,23 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'shfb_footer
 	)
 );
 
-// Background Color.
+// Background Color. New sites link it to Global Colors 1 and 2.
+$wp_customize->add_setting(
+	'global_shfb_footer_button_background_color',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_1',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'postMessage',
+	)
+);
+$wp_customize->add_setting(
+	'global_shfb_footer_button_background_color_hover',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_2',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'postMessage',
+	)
+);
 $wp_customize->add_setting(
 	'shfb_footer_button_background_color',
 	array(
@@ -249,7 +265,23 @@ $wp_customize->add_control(
     )
 );
 
-// Border Color.
+// Border Color. New sites link it to Global Colors 1 and 2.
+$wp_customize->add_setting(
+	'global_shfb_footer_button_border_color',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_1',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'postMessage',
+	)
+);
+$wp_customize->add_setting(
+	'global_shfb_footer_button_border_color_hover',
+	array(
+		'default'           => sydney_is_legacy_design() ? '' : 'global_color_2',
+		'sanitize_callback' => 'wp_kses_post',
+		'transport'         => 'postMessage',
+	)
+);
 $wp_customize->add_setting(
 	'shfb_footer_button_border_color',
 	array(

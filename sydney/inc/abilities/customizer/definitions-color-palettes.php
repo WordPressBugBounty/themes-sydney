@@ -12,6 +12,9 @@
  * (themeColorSchemes.sydney). Keep the two in sync. Single-source plan: expose the plugin catalog
  * over a filter or JSON file the theme can read once the plugin ships it.
  * dark_colors are theme-only: the starter-sites catalog has no dark versions.
+ * Default holds the redesign's palette on every site, which the plugin's copy
+ * does not have yet. On a site that predates the redesign it is not the
+ * palette the theme starts on, see sydney_get_global_color_defaults().
  *
  * @package Sydney
  */
@@ -26,13 +29,13 @@ return array(
 		'colors'      => array(
 			'global_color_1' => '#d65050',
 			'global_color_2' => '#b73d3d',
-			'global_color_3' => '#233452',
-			'global_color_4' => '#00102E',
-			'global_color_5' => '#6d7685',
-			'global_color_6' => '#00102E',
-			'global_color_7' => '#F4F5F7',
-			'global_color_8' => '#dbdbdb',
-			'global_color_9' => '#ffffff',
+			'global_color_3' => '#3A4250',
+			'global_color_4' => '#10141C',
+			'global_color_5' => '#626B7A',
+			'global_color_6' => '#10141C',
+			'global_color_7' => '#F1F2F3',
+			'global_color_8' => '#DADDE1',
+			'global_color_9' => '#F9FAFB',
 		),
 		'dark_colors' => array(
 			'global_color_1' => '#e96060',

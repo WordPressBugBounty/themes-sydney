@@ -9,7 +9,7 @@
 if ( ! function_exists( 'sydney_slider_template' ) ) :
 function sydney_slider_template() {
 
-    if ( !get_option( 'sydney-update-header' ) ) {
+    if ( !get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         $front_header = get_theme_mod('front_header_type','slider');
     } else {
         $front_header = get_theme_mod('front_header_type','nothing');

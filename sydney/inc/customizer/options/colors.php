@@ -177,7 +177,8 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'links_color
 $wp_customize->add_setting(
 	'global_color_link_default',
 	array(
-		'default'           => 'global_color_1',
+		// New sites link content links to Global Color 4.
+		'default'           => sydney_is_legacy_design() ? 'global_color_1' : 'global_color_4',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)
@@ -208,7 +209,8 @@ $wp_customize->add_control(
 $wp_customize->add_setting(
 	'global_color_link_hover',
 	array(
-		'default'           => 'global_color_2',
+		// New sites link the content links hover to Global Color 1.
+		'default'           => sydney_is_legacy_design() ? 'global_color_2' : 'global_color_1',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)
@@ -454,7 +456,7 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'forms_color
 $wp_customize->add_setting(
 	'global_color_forms_text',
 	array(
-		'default'           => 'global_color_5',
+		'default'           => sydney_is_legacy_design() ? 'global_color_5' : 'global_color_3',
 		'sanitize_callback' => 'wp_kses_post',
 		'transport'         => 'postMessage',
 	)
@@ -576,7 +578,7 @@ $wp_customize->add_control(
 );
 
 
-if ( false === get_option('sydney-update-header' ) ) {
+if ( false === get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 	$wp_customize->add_setting( 'header_old_color_title',
 		array(
 			'default'           => '',

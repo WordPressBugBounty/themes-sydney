@@ -15,6 +15,8 @@ body {
   --sydney-dashboard-success: #4ab866;
   --sydney-dashboard-success-hover: #3da556;
   --sydney-dashboard-success-tint: #eff9f1;
+  /* Text on the success tint: the base green is too light to read there. */
+  --sydney-dashboard-success-strong: color-mix(in srgb, var(--sydney-dashboard-success) 55%, #000);
   /* One red and one tint are authored; the state shades mix off them. */
   --sydney-dashboard-danger: #cc1818;
   --sydney-dashboard-danger-hover: color-mix(in srgb, var(--sydney-dashboard-danger) 80%, #000);
@@ -2813,7 +2815,7 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
   color: var(--sydney-dashboard-gray-700);
 }
 
-.sydney-display-conditions-schedule-field input[type=datetime-local] {
+.sydney-display-conditions-schedule-field input {
   width: 100%;
   min-height: 32px;
 }
@@ -2989,19 +2991,6 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
   margin-top: auto;
 }
 
-/* Setup Checklist */
-.sydney-setup-checklist-intro {
-	margin-bottom: var(--sydney-dashboard-space-6);
-}
-.sydney-setup-checklist-intro h2 {
-	font-size: var(--sydney-dashboard-font-size-2xl);
-	line-height: 30px;
-	margin: 0 0 var(--sydney-dashboard-space-2);
-}
-.sydney-setup-checklist-intro p {
-	margin: 0;
-	max-width: 70ch;
-}
 /* Benefit list on the Home sidebar's Sydney Pro card. */
 .sydney-dashboard-pro-benefits {
 	margin: 0 0 var(--sydney-dashboard-space-3);
@@ -3039,30 +3028,14 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 .sydney-dashboard-card .sydney-dashboard-starter-sites-pro-row .sydney-dashboard-external-link {
 	margin-top: 0;
 }
-/* The card that follows a finished setup checklist. */
-.sydney-dashboard-next-step-card {
-	position: relative;
-	padding: var(--sydney-dashboard-space-6);
-	border: 1px solid var(--sydney-dashboard-primary-tint-border);
-	border-radius: var(--sydney-dashboard-radius-lg);
-	background: var(--sydney-dashboard-primary-tint-light);
-}
-.sydney-dashboard-next-step-card h2 {
-	font-size: var(--sydney-dashboard-font-size-2xl);
-	line-height: 30px;
-	margin: 0 0 var(--sydney-dashboard-space-2);
-}
-.sydney-dashboard-next-step-card p {
-	margin: 0 0 var(--sydney-dashboard-space-4);
-	max-width: 70ch;
-}
+/* Setup Checklist: section accordion and item rows */
 .sydney-setup-checklist-category-box {
 	border: 1px solid var(--sydney-dashboard-border);
 	border-radius: var(--sydney-dashboard-radius-md);
 	background: var(--sydney-dashboard-surface);
 	overflow: hidden;
 }
-.sydney-setup-checklist-category.is-fully-done.is-collapsed .sydney-setup-checklist-category-box {
+.sydney-setup-checklist-category.is-complete.is-collapsed .sydney-setup-checklist-category-box {
 	background: var(--sydney-dashboard-success-tint);
 	border-color: var(--sydney-dashboard-success-tint);
 }
@@ -3073,57 +3046,19 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 	padding: var(--sydney-dashboard-space-3) var(--sydney-dashboard-space-5);
 	margin: 0;
 	border-bottom: 1px solid var(--sydney-dashboard-border-subtle);
-}
-.sydney-setup-checklist-category.is-fully-done.is-collapsed .sydney-setup-checklist-category-header {
-	border-bottom: 0;
+	cursor: pointer;
 }
 .sydney-setup-checklist-category.is-collapsed .sydney-setup-checklist-category-header {
-	cursor: pointer;
+	border-bottom: 0;
 }
 .sydney-setup-checklist-category-label {
 	font-size: var(--sydney-dashboard-font-size-lg);
 	line-height: var(--sydney-dashboard-line-height-snug);
 	margin: 0;
 }
-.sydney-setup-checklist-category-progress {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	border-radius: var(--sydney-dashboard-radius-circle);
-	flex-shrink: 0;
-	font-size: var(--sydney-dashboard-font-size-xs);
-	font-weight: var(--sydney-dashboard-font-weight-medium);
-	line-height: 1;
-	font-variant-numeric: tabular-nums;
-	box-sizing: border-box;
-}
-.sydney-setup-checklist-category-progress.is-state-empty,
-.sydney-setup-checklist-category-progress.is-state-partial {
-	background: var(--sydney-dashboard-surface-sunken);
-}
-.sydney-setup-checklist-category-progress.is-state-done {
-	background: var(--sydney-dashboard-success);
-	border: 1.5px solid var(--sydney-dashboard-success);
-	color: var(--sydney-dashboard-on-accent);
-}
-.sydney-setup-checklist-category-progress-fraction {
-	display: inline;
-}
-.sydney-setup-checklist-category-progress-check {
-	display: none;
-}
-.sydney-setup-checklist-category-progress.is-state-done .sydney-setup-checklist-category-progress-fraction {
-	display: none;
-}
-.sydney-setup-checklist-category-progress.is-state-done .sydney-setup-checklist-category-progress-check {
-	display: inline-block;
-}
 .sydney-setup-checklist-category-toggle {
-	display: none;
-	margin-left: auto;
+	display: inline-flex;
+	margin-inline-start: auto;
 	background: transparent;
 	border: 0;
 	padding: var(--sydney-dashboard-space-1);
@@ -3138,13 +3073,10 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 .sydney-setup-checklist-category-toggle svg {
 	transition: transform var(--sydney-dashboard-duration-base) ease;
 }
-.sydney-setup-checklist-category.is-fully-done .sydney-setup-checklist-category-toggle {
-	display: inline-flex;
-}
-.sydney-setup-checklist-category.is-fully-done:not(.is-collapsed) .sydney-setup-checklist-category-toggle svg {
+.sydney-setup-checklist-category:not(.is-collapsed) .sydney-setup-checklist-category-toggle svg {
 	transform: rotate(180deg);
 }
-.sydney-setup-checklist-category.is-fully-done.is-collapsed .sydney-setup-checklist-items {
+.sydney-setup-checklist-category.is-collapsed .sydney-setup-checklist-items {
 	display: none;
 }
 .sydney-setup-checklist-items {
@@ -3172,27 +3104,7 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 	width: 28px;
 	height: 28px;
 	color: var(--sydney-dashboard-gray-400);
-	background: transparent;
-	border: 0;
-	padding: 0;
-	margin: 0;
 	line-height: 0;
-	cursor: pointer;
-	border-radius: var(--sydney-dashboard-radius-circle);
-	transition: color var(--sydney-dashboard-duration-fast) ease;
-}
-.sydney-setup-checklist-item-status:hover:not([disabled]) {
-	color: var(--sydney-dashboard-primary);
-}
-.sydney-setup-checklist-item-status:focus-visible {
-	outline: 2px solid var(--sydney-dashboard-primary);
-	outline-offset: 2px;
-}
-.sydney-setup-checklist-item-status[disabled] {
-	cursor: default;
-}
-.sydney-setup-checklist-item-status.is-loading {
-	opacity: 0.5;
 }
 .sydney-setup-checklist-item-status .check {
 	display: none;
@@ -3205,10 +3117,6 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 	display: inline;
 	stroke: var(--sydney-dashboard-on-accent);
 }
-.sydney-setup-checklist-item.is-done .sydney-setup-checklist-item-status:hover:not([disabled]) .ring {
-	fill: var(--sydney-dashboard-success-hover);
-	stroke: var(--sydney-dashboard-success-hover);
-}
 .sydney-setup-checklist-item-text {
 	flex: 1 1 auto;
 	display: flex;
@@ -3217,8 +3125,7 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 .sydney-setup-checklist-item.is-done .sydney-setup-checklist-item-title {
 	text-decoration: line-through;
 }
-.sydney-setup-checklist-item.is-done .sydney-setup-checklist-item-text,
-.sydney-setup-checklist-item.is-done .sydney-setup-checklist-item-actions {
+.sydney-setup-checklist-item.is-done .sydney-setup-checklist-item-text {
 	opacity: 0.5;
 }
 .sydney-setup-checklist-item-desc {
@@ -3237,87 +3144,191 @@ body.wp-core-ui .sydney-dashboard .button .dashicons {
 	min-width: 115px;
 	text-align: center;
 }
-.sydney-setup-checklist-item-actions svg {
-	vertical-align: middle;
-	margin-right: var(--sydney-dashboard-space-1);
-}
-.sydney-setup-checklist-help {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	padding: 0;
-	margin: 0;
-	background: transparent;
-	border: 0;
-	border-radius: var(--sydney-dashboard-radius-circle);
-	color: var(--sydney-dashboard-gray-700);
-	cursor: pointer;
-	line-height: 0;
-	transition: color var(--sydney-dashboard-duration-fast) ease, background var(--sydney-dashboard-duration-fast) ease;
-}
-.sydney-setup-checklist-help:hover {
-	color: var(--sydney-dashboard-primary);
-	background: var(--sydney-dashboard-primary-tint-light);
-}
-.sydney-setup-checklist-help:focus-visible {
-	outline: 2px solid var(--sydney-dashboard-primary);
-	outline-offset: 2px;
-}
-.sydney-setup-checklist-help svg {
-	margin: 0;
-}
-.sydney-setup-checklist-help-dialog {
-	position: fixed;
-	padding: 0;
-	border: 0;
-	border-radius: var(--sydney-dashboard-radius-lg);
-	background: var(--sydney-dashboard-surface);
-	box-shadow: var(--sydney-dashboard-shadow-modal);
-	max-width: min(960px, 92vw);
-	max-height: 92vh;
-	overflow: visible;
-}
-.sydney-setup-checklist-help-dialog::backdrop {
-	background: var(--sydney-dashboard-scrim);
-}
-.sydney-setup-checklist-help-dialog-image {
-	display: block;
-	width: 100%;
-	height: auto;
-	max-height: 92vh;
-	border-radius: var(--sydney-dashboard-radius-lg);
-}
-.sydney-setup-checklist-help-dialog-close {
-	position: absolute;
-	top: -14px;
-	right: -14px;
-	width: 32px;
-	height: 32px;
-	padding: 0;
-	border: 0;
-	border-radius: var(--sydney-dashboard-radius-circle);
-	background: var(--sydney-dashboard-gray-900);
-	color: var(--sydney-dashboard-on-accent);
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: var(--sydney-dashboard-shadow-sm);
-}
-.sydney-setup-checklist-help-dialog-close:hover {
-	background: var(--sydney-dashboard-gray-900);
-}
-.sydney-setup-checklist-help-dialog-close:focus-visible {
-	outline: 2px solid var(--sydney-dashboard-primary);
-	outline-offset: 2px;
-}
 @media (max-width: 720px) {
 	.sydney-setup-checklist-item-actions {
 		width: 100%;
 		justify-content: flex-end;
 	}
+}
+/* Setup Checklist page: elements with no dashboard equivalent (the page
+   stack, the progress bar, the state badges, the promo card description and
+   footer, the page footer). */
+.sydney-setup-checklist {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sydney-dashboard-space-5);
+}
+/* The stack's gap spaces these; their own margins are for the dashboard page. */
+.sydney-setup-checklist .sydney-dashboard-hero {
+	margin-bottom: 0;
+}
+.sydney-setup-checklist .sydney-dashboard-card + .sydney-dashboard-card {
+	margin-top: 0;
+}
+.sydney-setup-checklist-header .sydney-dashboard-card-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sydney-dashboard-space-4);
+}
+.sydney-setup-checklist-progress {
+	flex: 0 1 320px;
+}
+.sydney-setup-checklist-progress-meta {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--sydney-dashboard-space-4);
+	margin-bottom: var(--sydney-dashboard-space-2);
+	font-size: var(--sydney-dashboard-font-size-base);
+	line-height: 1;
+}
+.sydney-setup-checklist-progress-count {
+	font-weight: var(--sydney-dashboard-font-weight-semibold);
+	font-variant-numeric: tabular-nums;
+}
+.sydney-setup-checklist-progress-bar {
+	height: 6px;
+	border-radius: var(--sydney-dashboard-radius-pill);
+	background: var(--sydney-dashboard-border-subtle);
+	overflow: hidden;
+}
+.sydney-setup-checklist-progress-bar span {
+	display: block;
+	height: 100%;
+	min-width: 6px;
+	border-radius: inherit;
+	background: var(--sydney-dashboard-primary);
+}
+.sydney-setup-checklist-progress.is-complete .sydney-setup-checklist-progress-bar span {
+	background: var(--sydney-dashboard-success);
+}
+.sydney-setup-checklist-sections {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sydney-dashboard-space-5);
+}
+.sydney-setup-checklist-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 var(--sydney-dashboard-space-2);
+	border-radius: var(--sydney-dashboard-radius-sm);
+	font-size: var(--sydney-dashboard-font-size-xs);
+	font-weight: var(--sydney-dashboard-font-weight-semibold);
+	line-height: 20px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.sydney-setup-checklist-badge.is-incomplete {
+	color: var(--sydney-dashboard-gray-700);
+	background: var(--sydney-dashboard-border-subtle);
+}
+.sydney-setup-checklist-badge.is-complete,
+.sydney-setup-checklist-badge.is-installed,
+.sydney-setup-checklist-badge.is-pro {
+	color: var(--sydney-dashboard-success-strong);
+	background: var(--sydney-dashboard-success-tint);
+}
+/* Merchant Pro modules: the PRO tag sits in the card's top-right corner, as in Botiga. */
+.sydney-setup-checklist-badge.is-pro {
+	position: absolute;
+	top: var(--sydney-dashboard-space-2);
+	right: var(--sydney-dashboard-space-2);
+}
+/* A collapsed complete section is already on the tint, so its badge takes the surface. */
+.sydney-setup-checklist-category.is-complete.is-collapsed .sydney-setup-checklist-badge {
+	background: var(--sydney-dashboard-surface);
+}
+/* No hover icon on these cards, so the title needs no room for one. */
+.sydney-setup-checklist-promo .sydney-dashboard-feature-card-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sydney-dashboard-space-2);
+	padding-right: 0;
+}
+.sydney-dashboard-card .sydney-dashboard-card-body .sydney-setup-checklist-promo-desc {
+	margin: 0 0 var(--sydney-dashboard-space-3);
+	font-size: var(--sydney-dashboard-font-size-base);
+}
+.sydney-setup-checklist-promo .sydney-dashboard-feature-card-actions {
+	margin-top: auto;
+}
+/* Plugin icons come in different aspect ratios: each sits in the same 40px box so the titles in a row line up. */
+.sydney-setup-checklist-promo .sydney-dashboard-feature-card > img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	object-position: left center;
+}
+/* Merchant module cards carry no description: icon, title and link sit centered, five to a row. */
+.sydney-setup-checklist-promo[data-promotion="merchant"] .sydney-dashboard-feature-card {
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+.sydney-setup-checklist-promo[data-promotion="merchant"] .sydney-dashboard-feature-card-title {
+	justify-content: center;
+}
+.sydney-setup-checklist-promo[data-promotion="merchant"] .sydney-dashboard-feature-card-actions {
+	margin-top: 0;
+}
+@media (min-width: 1025px) {
+	.sydney-setup-checklist-promo[data-promotion="merchant"] .sydney-dashboard-column.sydney-dashboard-column-4 {
+		flex-basis: calc( 20% - 17px );
+	}
+}
+.sydney-setup-checklist-promo-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sydney-dashboard-space-4);
+	margin-top: var(--sydney-dashboard-space-5);
+	padding-top: var(--sydney-dashboard-space-5);
+	border-top: 1px solid var(--sydney-dashboard-border-subtle);
+}
+/* Cancels the card body's "p + a" top margin, which pushed the button below the text. */
+.sydney-dashboard-card .sydney-setup-checklist-promo-footer .button {
+	margin-top: 0;
+}
+.sydney-setup-checklist-footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--sydney-dashboard-space-3);
+	padding: var(--sydney-dashboard-space-5) 0;
+	text-align: center;
+}
+.sydney-setup-checklist-dismiss {
+	font-weight: var(--sydney-dashboard-font-weight-medium);
+	color: var(--sydney-dashboard-primary);
+}
+.sydney-setup-checklist-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--sydney-dashboard-space-2);
+	color: var(--sydney-dashboard-gray-600);
+}
+.sydney-setup-checklist-footer-links a {
+	color: var(--sydney-dashboard-gray-700);
+	text-decoration: none;
+}
+.sydney-setup-checklist-footer-links a:hover,
+.sydney-setup-checklist-footer-links a:focus {
+	color: var(--sydney-dashboard-primary);
+}
+.sydney-setup-checklist-footer-meta {
+	margin: 0;
+	font-size: var(--sydney-dashboard-font-size-sm);
+}
+.sydney-setup-checklist-footer-meta a {
+	color: var(--sydney-dashboard-primary);
+	text-decoration: none;
+}
+.sydney-setup-checklist-footer-version {
+	margin-inline-start: var(--sydney-dashboard-space-2);
 }
 .sydney-dashboard-upgrade-reassurance {
 	margin: 0;

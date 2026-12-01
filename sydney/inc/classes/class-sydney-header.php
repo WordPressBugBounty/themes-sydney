@@ -28,7 +28,7 @@ if ( !class_exists( 'Sydney_Header' ) ) :
 		 */
 		public function __construct() {
 
-			if ( get_option( 'sydney-update-header' ) ) {
+			if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 				add_action( 'sydney_header', array( $this, 'header_markup' ) );
 				add_action( 'sydney_header', array( $this, 'offcanvas_markup' ) );
 				add_action( 'sydney_header', array( $this, 'header_mobile_markup' ) );

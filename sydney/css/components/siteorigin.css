@@ -14,12 +14,12 @@ Social
 }
 .social-menu-widget li {
 	display: inline-block;
-	padding: 5px 20px;
+	padding: var(--sydney-space-1) var(--sydney-space-4);
 	list-style: none;
 	line-height: 1;
 }
 .widget-area .widget_fp_social div ul li {
-	padding: 5px 10px;
+	padding: var(--sydney-space-1) var(--sydney-space-2);
 	line-height: 1;
 }
 .social-menu-widget a {
@@ -111,7 +111,7 @@ Social
 
 .social-section.style2 .social-menu-widget li {
 	padding: 0;
-	margin: 5px;
+	margin: var(--sydney-space-1);
 }
 .social-section.style2 .social-menu-widget li a {
 	color: #fff !important;
@@ -167,7 +167,7 @@ Social
 .roll-counter .name-count {
 	font-size: 14px;
 	font-weight: 600;
-	padding: 15px 0;
+	padding: var(--sydney-space-3) 0;
 }
 .roll-counter .numb-count {
 	font-size: 44px;
@@ -184,7 +184,7 @@ Social
 	display: inline-block;
 	width: 19%;
 	text-align: center;
-	margin: 15px 0;
+	margin: var(--sydney-space-3) 0;
 }
 .roll-client .client-item img {
 	max-width: 150px;
@@ -193,10 +193,10 @@ Social
 /* Icon Box
 -------------------------------------------------------------- */
 .service {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .widget_sydney_services_type_b .service {
-	margin-bottom: 20px;
+	margin-bottom: var(--sydney-space-4);
 }
 .widget_sydney_services_type_b .service:last-of-type {
 	margin-bottom: 0;
@@ -204,8 +204,8 @@ Social
  .widget_sydney_services_type_b .service-thumb { 
 	float: left; 
 	 max-width: 120px; 
-	 margin-right: 30px; 
-	 margin-top: 7px; 
+	 margin-right: var(--sydney-space-6); 
+	 margin-top: var(--sydney-space-1); 
  } 		
 .service.col-md-4:nth-of-type(3n+1) {
 	clear: left;
@@ -217,14 +217,14 @@ Social
 	text-align: center;
 }
 .roll-icon-box .service-thumb { 
-	margin: 0 auto 20px; 
+	margin: 0 auto var(--sydney-space-4); 
 } 	
 .roll-icon-box .icon {
 	text-align: center;
 	width: 70px;
 	height: 70px;
 	line-height: 75px;
-	margin: 0 auto 20px;
+	margin: 0 auto var(--sydney-space-4);
 	border-radius: 50%;
 }
 .roll-icon-box.left {
@@ -232,8 +232,8 @@ Social
 }
 .roll-icon-box.left .icon {
 	float: left;
-	margin-top: 7px;
-	margin-right: 30px;
+	margin-top: var(--sydney-space-1);
+	margin-right: var(--sydney-space-6);
 }
 .roll-icon-box .icon i {
 	font-size: 26px;
@@ -245,7 +245,7 @@ Social
 	font-size: 16px;
 	font-weight: 500;
 	line-height: normal;
-	margin: 7px 0 10px;
+	margin: var(--sydney-space-1) 0 var(--sydney-space-2);
 }
 .roll-icon-box .content h3,
 .roll-icon-box .content h3 a {
@@ -257,7 +257,7 @@ Social
 /* Type A - style 2 */
 .services-a-section.style2 .roll-icon-box {
 	background-color: #f7f7f7;
-	padding: 50px 40px;
+	padding: var(--sydney-space-10) var(--sydney-space-8);
 	transition: all 0.3s;
 }
 .services-a-section.style2 .roll-icon-box .icon {
@@ -265,7 +265,7 @@ Social
 	width: auto;
 	height: auto;
 	line-height: 1;
-	margin-bottom: 20px;
+	margin-bottom: var(--sydney-space-4);
 }
 .services-a-section.style2 .roll-icon-box .icon i {
 	font-size: 36px;
@@ -283,13 +283,13 @@ Social
 	color: #fff !important;
 }
 .services-a-section.style2 .service {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 
 /* Icon List
 -------------------------------------------------------------- */
 .roll-icon-list {
-	padding-top: 15px;
+	padding-top: var(--sydney-space-3);
 }
 .roll-icon-list .icon {
 	text-align: center;
@@ -297,15 +297,15 @@ Social
 	height: 70px;
 	line-height: 75px;
 	float: left;
-	margin-right: 30px;
-	margin-top: 7px;
+	margin-right: var(--sydney-space-6);
+	margin-top: var(--sydney-space-1);
 	border-radius: 50%;
 }
 .roll-icon-list .icon i {
 	font-size: 26px;
 }
 .roll-icon-list .list-item {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .roll-icon-list .content {
 	overflow: hidden;
@@ -314,7 +314,7 @@ Social
 	font-size: 16px;
 	font-weight: 500;
 	line-height: normal;
-	margin: 7px 0 10px;
+	margin: var(--sydney-space-1) 0 var(--sydney-space-2);
 }
 .roll-icon-list .content h3 a {
 	color: #443f3f;
@@ -327,12 +327,12 @@ Social
 -------------------------------------------------------------- */
 .roll-list {
 	list-style: none;
-	margin: 0 0 30px 10px;
+	margin: 0 0 var(--sydney-space-6) var(--sydney-space-2);
 }
 .roll-list li {
 	line-height: 32px;
 	position: relative;
-	padding-left: 40px;
+	padding-left: var(--sydney-space-8);
 }
 .roll-list li:before {
 	content: "\f006";
@@ -349,7 +349,7 @@ Social
 .roll-socials li {
 	display: inline-block;
 	text-align: center;
-	margin: 2px 8px 8px 0;
+	margin: 2px var(--sydney-space-2) var(--sydney-space-2) 0;
 }
 .roll-socials li:last-child {
 	margin-right: 0;
@@ -371,7 +371,7 @@ Social
 -------------------------------------------------------------- */
 .roll-progress {
 	position: relative;
-	margin-bottom: 20px;
+	margin-bottom: var(--sydney-space-4);
 }
 .roll-progress .name {
 	position: absolute;
@@ -390,7 +390,7 @@ Social
 .roll-progress .progress-bar {
 	background: #f3f3f3;
 	width: 100%;
-	margin-top: 10px;
+	margin-top: var(--sydney-space-2);
 	border-radius: 2px;
 }
 .roll-progress .perc {
@@ -407,26 +407,26 @@ Social
 -------------------------------------------------------------- */
 .roll-promobox {
 	text-align: center;
-	padding: 20px 0;
+	padding: var(--sydney-space-4) 0;
 }
 .roll-promobox .promo-controls {
-	margin-top: 25px;
+	margin-top: var(--sydney-space-5);
 }
 .roll-promobox .title {
 	font-size: 18px;
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 	color: #8e8e8e;
 	font-weight: 500;
 }
 .roll-promobox .promo-content p {
-	margin-bottom: 40px;
+	margin-bottom: var(--sydney-space-8);
 	font-size: 16px;
 }
 .roll-promobox.aside-style {
 	text-align: left
 }
 .roll-promobox.aside-style .promo-content p {
-	padding-bottom: 15px;
+	padding-bottom: var(--sydney-space-3);
 }
 .roll-promobox.aside-style .promo-wrap {
 	display: table;
@@ -439,7 +439,7 @@ Social
 	width: 70%;
 }
 .roll-promobox.aside-style .promo-content p {
-	margin: 0 0 5px;
+	margin: 0 0 var(--sydney-space-1);
 }
 .roll-promobox.aside-style .promo-controls {
 	display: table-cell;
@@ -482,7 +482,7 @@ Social
 }
 .sydney-video.vid-lightbox .video-text {
 	display: block;
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .sydney-video.vid-lightbox .video-text:empty {
 	margin-bottom: 0;
@@ -544,7 +544,7 @@ Social
 	color: var(--sydney-global-color-1);
 	font-size: 40px;
 	width: 20%;
-	margin-top: 5px;
+	margin-top: var(--sydney-space-1);
 	float: left;
 }
 .facts-section.style2 .roll-counter .name-count {
@@ -554,7 +554,7 @@ Social
 	text-align: left;
 	font-size: 16px;
 	color: #a49fba;
-	padding-left: 5px;
+	padding-left: var(--sydney-space-1);
 	text-transform: uppercase;
 	line-height: 1.5;
 }
@@ -563,7 +563,7 @@ Social
 	float: left;
 	line-height: 1;
 	font-size: 52px;
-	padding-left: 5px;
+	padding-left: var(--sydney-space-1);
 }
 
 @media only screen and (max-width: 1024px) {
@@ -575,10 +575,10 @@ Social
         padding: 0 !important;
     }
     .panel-row-style.mob-pad-15 {
-        padding: 15px 0 !important;
+        padding: var(--sydney-space-3) 0 !important;
     }
     .panel-row-style.mob-pad-30 {
-        padding: 30px 0 !important;
+        padding: var(--sydney-space-6) 0 !important;
     }
     .panel-row-style.mob-pad-45 {
         padding: 45px 0 !important;
@@ -589,14 +589,14 @@ Social
         max-width: 100%;
       }
       .panel-grid-cell {
-           padding-left:15px !important;
-        padding-right:15px !important;
-        margin-bottom: 15px !important;
+           padding-left:var(--sydney-space-3) !important;
+        padding-right:var(--sydney-space-3) !important;
+        margin-bottom: var(--sydney-space-3) !important;
       }
 }
 @media only screen and (max-width: 575px) {
     .roll-client .client-item {
-        padding: 5px;
+        padding: var(--sydney-space-1);
         margin: 0;
         width: 32.5%;
     }
@@ -618,12 +618,12 @@ Panels
 --------------------------------------------------------------*/
 .panel-grid-cell .widget-title {
 	text-align: center;
-	margin-bottom: 50px;
+	margin-bottom: var(--sydney-space-10);
 	position: relative;
 	font-weight: 600;
 	line-height: normal;
 	text-transform: uppercase;
-	padding-bottom: 10px;
+	padding-bottom: var(--sydney-space-2);
 }
 .panel-grid-cell .widget-title:after {
 	content: "";
@@ -640,16 +640,16 @@ Panels
 /* Lastest news
 -------------------------------------------------------------- */
 .blog-post {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .blog-post .entry-title {
-	margin: 15px 0;
+	margin: var(--sydney-space-3) 0;
 	font-size: 16px;
 }
 /* Lastest Projects
 -------------------------------------------------------------- */
 .project-filter {
-	margin: 20px 0 50px 0;
+	margin: var(--sydney-space-4) 0 var(--sydney-space-10) 0;
 	text-align: center;
 	padding-left: 0;
 }
@@ -670,7 +670,7 @@ Panels
 	font-size: 13px;
 	font-weight: 600;
 	outline: 0;
-		padding: 10px;
+		padding: var(--sydney-space-2);
 }
 .project-filter li a.active,
 .project-filter li a:hover,
@@ -680,11 +680,11 @@ Panels
 }
 .roll-project {
 	width: 100%;
-	padding-bottom: 50px;
+	padding-bottom: var(--sydney-space-10);
 	margin: 0;
 }
 .roll-project .project-item {
-	margin: 0 0 30px;
+	margin: 0 0 var(--sydney-space-6);
 }
 .roll-project.fullwidth .project-item {
 	float: left;
@@ -702,7 +702,7 @@ Panels
 	top: 0;
 	width: 100%;
 	height: 100%;
-	padding: 10px;
+	padding: var(--sydney-space-2);
 	z-index: 10;
 	opacity: 0;
 	transition: all 1s;
@@ -745,7 +745,7 @@ Panels
 	position: absolute;
 	left: 0;
 	top: 50%;
-	padding-top: 20px;
+	padding-top: var(--sydney-space-4);
 	margin: 0;
 }
 .roll-project .project-item .project-cat li {
@@ -754,7 +754,7 @@ Panels
 .roll-project .project-item .project-cat li a {
 	position: relative;
 	font-style: italic;
-	padding: 0 5px;
+	padding: 0 var(--sydney-space-1);
 }
 .roll-project .project-item .project-cat li a:before {
 	position: absolute;
@@ -799,20 +799,20 @@ Panels
 .roll-project .project-title span{
 	display: table-cell;
 	vertical-align: middle;
-	padding-left: 10px;
-	padding-right: 10px;
+	padding-left: var(--sydney-space-2);
+	padding-right: var(--sydney-space-2);
 }
 
 /* Testimonials
 -------------------------------------------------------------- */
 .roll-testimonials {
 	max-width: 750px;
-	margin: 0 auto 30px;
+	margin: 0 auto var(--sydney-space-6);
 	text-align: center;
 }
 .roll-testimonials .avatar {
 	width: 100px;
-	margin: 7px auto 26px;
+	margin: var(--sydney-space-1) auto var(--sydney-space-5);
 	border: 2px solid #fff;
 }
 .roll-testimonials .avatar,
@@ -823,7 +823,7 @@ Panels
 	font-size: 18px;
 	font-style: italic;
 	line-height: 26px;
-	padding: 0 0 20px;
+	padding: 0 0 var(--sydney-space-4);
 	margin: 0;
 	border: 0;
 }
@@ -841,7 +841,7 @@ Panels
 	color: var(--sydney-grey-color);
 }
 .roll-testimonials .owl-controls {
-	margin-top: 40px;
+	margin-top: var(--sydney-space-8);
 }
 .hentry .roll-testimonials blockquote {
 	background: transparent;
@@ -899,7 +899,7 @@ Panels
 }
 .owl-theme .owl-controls{
 	text-align: center;
-	margin-top: 45px;
+	margin-top: var(--sydney-space-8);
 }
 .owl-theme .owl-controls .owl-page{
 	display: inline-block;
@@ -909,7 +909,7 @@ Panels
 	display: block;
 	width: 9px;
 	height: 9px;
-	margin: 4px;
+	margin: var(--sydney-space-1);
 	background-color: transparent;
 	opacity: 1;
 border-radius: 50%;
@@ -923,13 +923,13 @@ border-radius: 50%;
 /* Team
 -------------------------------------------------------------- */
 .roll-team.carousel .team-item {
-	padding: 0 25px;
+	padding: 0 var(--sydney-space-5);
 }
 .post-type-archive-employees .team-item {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .roll-team .team-inner {
-	padding: 4px;
+	padding: var(--sydney-space-1);
 	background-color: #fff;
 	position: relative;
 	text-align: center;
@@ -938,7 +938,7 @@ border-radius: 50%;
 	font-size: 16px;
 	font-weight: 600;
 	color: #fff;
-	padding: 10px 0;
+	padding: var(--sydney-space-2) 0;
 }
 .roll-team .team-item .team-pop .pos {
 	font-style: italic;
@@ -954,14 +954,14 @@ border-radius: 50%;
 	top: 0;
 	width: 100%;
 	height: 100%;
-	padding: 10px;
+	padding: var(--sydney-space-2);
 	z-index: 10;
 	opacity: 0;
 	transition: all 1s;
 }
 .roll-team .team-item .team-social {
 	text-align: center;
-	padding: 17px 0 0;
+	padding: var(--sydney-space-3) 0 0;
 	margin: 0;
 }
 .roll-team .team-item .team-social li {
@@ -971,7 +971,7 @@ border-radius: 50%;
 	font-size: 16px;
 	color: #fff;
 	display: block;
-	margin-left: 5px;
+	margin-left: var(--sydney-space-1);
 	height: 30px;
 	width: 30px;
 	line-height: 28px;
@@ -995,7 +995,7 @@ border-radius: 50%;
 	z-index: 20;
 	width: 100%;
 	height: 100%;
-	padding: 0 10px;
+	padding: 0 var(--sydney-space-2);
 	cursor: pointer;
 	opacity: 0;
 	transition: all 0.3s;
@@ -1015,10 +1015,10 @@ border-radius: 50%;
 .roll-team .team-content .name {
 	font-size: 16px;
 	font-weight: 600;
-	padding: 12px 0 2px;
+	padding: var(--sydney-space-2) 0 2px;
 }
 .roll-team .team-content .pos {
-	padding-bottom: 12px;
+	padding-bottom: var(--sydney-space-2);
 	color: #443f3f;
 }
 .archive .team-item:nth-of-type(3n+1) {
@@ -1092,7 +1092,7 @@ border-radius: 50%;
 		font-weight: 500;
 	}
 	.roll-team.type-b.style2 .team-content {
-		margin-top: 18px;
+		margin-top: var(--sydney-space-4);
 	}
 
 .project-filter li a.active,
@@ -1146,7 +1146,7 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
     width: 100%;
 }
 .elementor-section-boxed .athemes-hero-slider .hero-slide-inner {
-	padding: 30px;
+	padding: var(--sydney-space-6);
 }
 .elementor-section-boxed .athemes-hero-slider .hero-slide-inner .container {
 	width: 100%;
@@ -1163,13 +1163,13 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 }
 .athemes-hero-slider .roll-button {
 	display: inline-block;
-	margin-top: 20px;
+	margin-top: var(--sydney-space-4);
 }
 
 /* Smaller than standard 1200 */
 @media only screen and (max-width: 1199px) {
 	.roll-icon-list .list-item {
-		margin-bottom: 18px;
+		margin-bottom: var(--sydney-space-4);
 	}
 	.roll-project.fullwidth .project-item {
 		width: 25%;
@@ -1181,7 +1181,7 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 		font-size: 24px;
 	}
 	.roll-icon-box {
-		margin-bottom: 30px;
+		margin-bottom: var(--sydney-space-6);
 	}
 	.roll-promobox.aside-style,
 	.roll-promobox.aside-style .promo-wrap,
@@ -1192,7 +1192,7 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 		width: 100%;
 	}
 	.roll-promobox.aside-style .title {
-		margin-bottom: 20px;
+		margin-bottom: var(--sydney-space-4);
 	}
 	.roll-project.fullwidth .project-item {
 		width: 33.3%;
@@ -1212,13 +1212,13 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 		width: 50%;
 	}
 	.roll-counter {
-		margin-bottom: 30px;
+		margin-bottom: var(--sydney-space-6);
 	}
 	.sydney_facts_widget .col-md-3:last-of-type .roll-counter {
 		margin-bottom: 0;
 	}
 	.roll-counter .name-count {
-		padding: 5px 0;
+		padding: var(--sydney-space-1) 0;
 	}	
 }
 
@@ -1237,7 +1237,7 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 	width: 33.33333334%;
 }
 .portfolio-section.style2 .project-inner {
-	margin: 15px;
+	margin: var(--sydney-space-3);
 	position: relative;
 }
 .portfolio-section.style2 .project-item:hover .project-pop {
@@ -1248,7 +1248,7 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 	height: auto;
 	width: auto;
 	bottom: 0;
-	padding: 30px;
+	padding: var(--sydney-space-6);
 }
 .portfolio-section.style2 .project-title-wrap span {
 	padding: 0;
@@ -1268,16 +1268,16 @@ _:-ms-lang(x), .elementor-section, .panel-row-style { transform: none !important
 	color: var(--sydney-global-color-1);
 }
 .portfolio-section.style2 .project-filter {
-	margin-bottom: 15px;
+	margin-bottom: var(--sydney-space-3);
 }
 .portfolio-section.style2 .project-filter li a {
-	padding: 10px 18px;
+	padding: var(--sydney-space-2) var(--sydney-space-4);
 }
 .roll-project .project-title span{
   display: table-cell;
   vertical-align: middle;
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-left: var(--sydney-space-2);
+  padding-right: var(--sydney-space-2);
   color: #fff;
 }
 .roll-project .project-title{

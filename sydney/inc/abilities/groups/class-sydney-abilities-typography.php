@@ -224,7 +224,12 @@ if ( ! class_exists( 'Sydney_Abilities_Typography' ) ) :
 									),
 									'headings_letter_spacing'  => array(
 										'type'        => 'number',
-										'description' => 'Letter spacing in px as a number (no unit), e.g. 2.',
+										'description' => 'Letter spacing as a number (no unit), e.g. 2. Saved in px unless headings_letter_spacing_unit "em" is sent with it.',
+									),
+									'headings_letter_spacing_unit' => array(
+										'type'        => 'string',
+										'enum'        => array( 'px', 'em' ),
+										'description' => 'Unit of headings_letter_spacing. sydney/get-typography reports the current one.',
 									),
 									'headings_text_transform'  => array(
 										'type' => 'string',
@@ -469,6 +474,12 @@ if ( ! class_exists( 'Sydney_Abilities_Typography' ) ) :
 
 					$updated[] = $name; // Caller-facing key, matching ignored[].
 				}
+			}
+
+			// A heading letter spacing sent without a valid unit is in px. An
+			// unsaved unit reads em on new sites, so it is saved with the value.
+			if ( isset( $pending['headings_letter_spacing'] ) && ! isset( $pending['headings_letter_spacing_unit'] ) ) {
+				$pending['headings_letter_spacing_unit'] = 'px';
 			}
 
 			// --- Sizes: fan {desktop,tablet,mobile} out to three flat mods (absint).

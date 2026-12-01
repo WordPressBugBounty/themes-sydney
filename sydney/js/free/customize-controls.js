@@ -1323,10 +1323,12 @@ jQuery(document).ready(function ($) {
 	  }
 	});
 	$(document).on('click', '.sydney-display-conditions-modal', function (event) {
-	  event.preventDefault();
 	  var $modal = $(this);
 
+	  //Only the backdrop: cancelling every click that bubbles here would also
+	  //cancel a label focusing its input.
 	  if ($(event.target).is($modal)) {
+		event.preventDefault();
 		$modal.removeClass('open');
 	  }
 	});

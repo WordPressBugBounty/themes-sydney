@@ -71,7 +71,7 @@ class Sydney_Command_Palette {
 		$hf_builder = $this->is_hf_builder_active();
 
 		// The Header panel is registered only once the modern header is on.
-		if ( get_option( 'sydney-update-header' ) ) {
+		if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 			$commands[] = $this->customize_command(
 				'header',
 				__( 'Go to: Sydney > Customize > Header', 'sydney' ),

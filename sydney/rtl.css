@@ -46,13 +46,13 @@ body {
 }
 #mainnav ul li::before {
 	float: right;
-	margin: 5px 0 0 5px;
+	margin: var(--sydney-space-1) 0 0 var(--sydney-space-1);
 }
 .btn-menu {
 	float: left;
 }
 #mainnav-mobi {
-	margin-top: 15px;
+	margin-top: var(--sydney-space-3);
 }
 #mainnav-mobi ul > li > a {
 	text-align: right;
@@ -76,7 +76,7 @@ body {
 }
 .header-item {
 	margin-right: 0;
-	margin-left: 25px;
+	margin-left: var(--sydney-space-5);
 }
 /* Offcanvas menu: RTL defaults to direction right, which free's stylesheet has no rule for */
 .offcanvas-direction-right .sydney-offcanvas-menu {
@@ -114,7 +114,7 @@ body {
 	}
 	.content-area .post-wrap {
 		padding-right: 0;
-		padding-left: 20px;
+		padding-left: var(--sydney-space-4);
 	}	
 }
 
@@ -122,8 +122,8 @@ body {
 .hentry .meta-post span {
     padding-left: 0;
     margin-right: 0;
-    padding-right: 20px;
-    margin-left: 18px;    
+    padding-right: var(--sydney-space-4);
+    margin-left: var(--sydney-space-4);    
 }
 .hentry .meta-post span:before {
 	right: 0;
@@ -150,11 +150,11 @@ body {
 }
 .posts-navigation .nav-previous {
 	padding-left: 0;
-	padding-right: 15px;
+	padding-right: var(--sydney-space-3);
 }
 .posts-navigation .nav-next {
 	padding-right: 0;
-	padding-left: 15px;
+	padding-left: var(--sydney-space-3);
 }
 .nav-previous .fa-long-arrow-left:before {
 	content: "\f178";
@@ -166,10 +166,18 @@ body {
 	left: auto;
 	right: 0;
 }
+/* Page numbers: the last one is the leftmost, so the gap moves to the left. */
+.nav-links .page-numbers {
+	margin-right: 0;
+	margin-left: var(--sydney-space-1);
+}
+.nav-links .page-numbers:last-child {
+	margin-left: 0;
+}
 /* 7. Comments */
 .comment-author .fn, .comment-metadata {
 	margin-left: 0;
-	margin-right: 80px;
+	margin-right: var(--sydney-space-16);
 }
 /* 8. Footer */
 .footer-widgets.widget-area {

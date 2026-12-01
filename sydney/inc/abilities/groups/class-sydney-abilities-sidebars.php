@@ -138,9 +138,10 @@ if ( ! class_exists( 'Sydney_Abilities_Sidebars' ) ) :
 		 *
 		 * Mirrors inc/customizer/options/layouts.php: "archive" plus every public
 		 * post type minus the excluded set. Kept data-driven so a site's custom
-		 * post types are exposed exactly as the Customizer exposes them.
+		 * post types are exposed exactly as the Customizer exposes them. The
+		 * archive reads its own defaults, every post type the shared ones.
 		 *
-		 * @return array Map of context key => { label, enabled_mod, position_mod }.
+		 * @return array Map of context key => { label, enabled_mod, position_mod, defaults }.
 		 */
 		protected function context_map() {
 			$sidebars_map = $this->get_sidebars_map();
@@ -150,6 +151,7 @@ if ( ! class_exists( 'Sydney_Abilities_Sidebars' ) ) :
 					'label'        => __( 'Blog / archive listings', 'sydney' ),
 					'enabled_mod'  => $sidebars_map['archive']['enabled_mod'],
 					'position_mod' => $sidebars_map['archive']['position_mod'],
+					'defaults'     => $sidebars_map['archive']['defaults'],
 				),
 			);
 
@@ -164,6 +166,7 @@ if ( ! class_exists( 'Sydney_Abilities_Sidebars' ) ) :
 					'label'        => isset( $post_type->label ) ? $post_type->label : $post_type->name,
 					'enabled_mod'  => 'sidebar_single_' . $post_type->name,
 					'position_mod' => 'sidebar_single_' . $post_type->name . '_position',
+					'defaults'     => $sidebars_map['defaults'],
 				);
 			}
 
@@ -177,16 +180,14 @@ if ( ! class_exists( 'Sydney_Abilities_Sidebars' ) ) :
 		 * @return array Response envelope.
 		 */
 		public function execute_get_sidebars( $args ) {
-			$map      = $this->get_sidebars_map();
-			$defaults = $map['defaults'];
 			$contexts = array();
 
 			foreach ( $this->context_map() as $key => $ctx ) {
-				$position_raw = (string) get_theme_mod( $ctx['position_mod'], $defaults['position'] );
+				$position_raw = (string) get_theme_mod( $ctx['position_mod'], $ctx['defaults']['position'] );
 
 				$contexts[ $key ] = array(
 					'label'    => $ctx['label'],
-					'enabled'  => (bool) get_theme_mod( $ctx['enabled_mod'], $defaults['enabled'] ),
+					'enabled'  => (bool) get_theme_mod( $ctx['enabled_mod'], $ctx['defaults']['enabled'] ),
 					'position' => 'sidebar-left' === $position_raw ? 'left' : 'right',
 				);
 			}

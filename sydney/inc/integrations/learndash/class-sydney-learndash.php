@@ -98,7 +98,7 @@ if ( !class_exists( 'Sydney_Learndash' ) ) :
 		 */
 		public function custom_css( $custom ) {
 
-			$custom .= "@media ( min-width: 991px ) {.sidebar-left.single-sfwd-topic .content-area,.sidebar-left.single-sfwd-quiz .content-area,.sidebar-left.single-sfwd-lessons .content-area,.sidebar-left.single-sfwd-courses .content-area {float:right;} .sidebar-left.single-sfwd-topic .post-wrap,.sidebar-left.single-sfwd-quiz .post-wrap,.sidebar-left.single-sfwd-lessons .post-wrap,.sidebar-left.single-sfwd-courses .post-wrap { padding-left: 50px;padding-right:0;} }"."\n";
+			$custom .= "@media ( min-width: 991px ) {.sidebar-left.single-sfwd-topic .content-area,.sidebar-left.single-sfwd-quiz .content-area,.sidebar-left.single-sfwd-lessons .content-area,.sidebar-left.single-sfwd-courses .content-area {float:right;} .sidebar-left.single-sfwd-topic .post-wrap,.sidebar-left.single-sfwd-quiz .post-wrap,.sidebar-left.single-sfwd-lessons .post-wrap,.sidebar-left.single-sfwd-courses .post-wrap { padding-left: var(--sydney-space-10);padding-right:0;} }"."\n";
 
 			return $custom;
 		}

@@ -431,7 +431,9 @@ $wp_customize->add_control( new Sydney_Text_Control( $wp_customize, 'mobile_head
 $wp_customize->add_setting(
     'global_offcanvas_menu_background',
     array(
-        'default'           => '',
+        // Only the header builder's drawer can follow the link: the header without
+        // it reads the drawer color with an empty default, which stays empty.
+        'default'           => ( ! sydney_is_legacy_design() && Sydney_Modules::is_module_active( 'hf-builder' ) ) ? 'global_color_6' : '',
         'sanitize_callback' => 'wp_kses_post',
         'transport'         => 'postMessage',
     )

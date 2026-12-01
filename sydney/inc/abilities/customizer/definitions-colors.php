@@ -7,7 +7,8 @@
  * its key, the sanitizer-selecting type, an agent-facing role hint, and the
  * default value. Defaults are literals (deriving at load time breaks under
  * WP_Mock stubs) but are pinned to sydney_get_global_color_defaults() by
- * AbilitiesDefinitionsCanonTest — drift fails CI.
+ * AbilitiesDefinitionsCanonTest — drift fails CI. New sites report the
+ * palette the design defaults list holds.
  *
  * @package Sydney
  */
@@ -16,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-return array(
+$sydney_colors_map = array(
 	'global_color_1'       => array(
 		'theme_mod' => 'global_color_1',
 		'type'      => 'color',
@@ -84,3 +85,11 @@ return array(
 		'default'   => '',
 	),
 );
+
+if ( ! sydney_is_legacy_design() ) {
+	foreach ( array_intersect_key( sydney_get_site_design_defaults(), $sydney_colors_map ) as $sydney_slot => $sydney_default ) {
+		$sydney_colors_map[ $sydney_slot ]['default'] = $sydney_default;
+	}
+}
+
+return $sydney_colors_map;

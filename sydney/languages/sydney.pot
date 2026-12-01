@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: aThemes <team@athemes.com>\n"
 "Last-Translator: aThemes <team@athemes.com>\n"
-"POT-Creation-Date: 2026-11-09 11:24+0000\n"
+"POT-Creation-Date: 2026-11-30 09:25+0000\n"
 "Report-Msgid-Bugs-To: https://athemes.com/contact/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -61,7 +61,7 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: content-page.php:48, inc/template-tags.php:160, inc/dashboard/html-builder-card.php:123
+#: content-page.php:48, inc/template-tags.php:169, inc/dashboard/html-builder-card.php:123
 msgid "Edit"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgstr ""
 msgid "Extra Color %s"
 msgstr ""
 
-#: functions.php:209, inc/customizer/options/blog.php:618, inc/customizer/options/colors.php:758, inc/customizer/options/woocommerce.php:98
+#: functions.php:209, inc/customizer/options/blog.php:618, inc/customizer/options/colors.php:760, inc/customizer/options/woocommerce.php:98
 msgid "Sidebar"
 msgstr ""
 
@@ -111,32 +111,32 @@ msgstr ""
 msgid "Are you sure you want to dismiss this notice?"
 msgstr ""
 
-#: functions.php:429
+#: functions.php:441
 msgid "Create your menu here"
 msgstr ""
 
-#: functions.php:893
+#: functions.php:911
 msgid "Sydney Font Awesome Update: "
 msgstr ""
 
-#: functions.php:893
+#: functions.php:911
 msgid "Your website is currently running the version 4. Click in the below button to update to version 5."
 msgstr ""
 
-#: functions.php:895, functions.php:911
+#: functions.php:913, functions.php:929
 msgid "Important: "
 msgstr ""
 
-#: functions.php:895, functions.php:911
+#: functions.php:913, functions.php:929
 msgid "This is a global change. That means this change will affect all website icons and you will need update the icons class names in all theme widgets and post types that use Font Awesome 4 icons. For example: \"fa-android\" to \"fab fa-android\"."
 msgstr ""
 
-#: functions.php:897
+#: functions.php:915
 msgid "Update to v5"
 msgstr ""
 
 #. translators: %s: URL to plugins page
-#: functions.php:909
+#: functions.php:927
 msgid "<strong>Optional:</strong> Now <strong>Sydney</strong> is compatible with Font Awesome 5. For it is needed the latest version of <strong>Sydney Toolbox</strong> plugin. You can update the plugin <a href=\"%s\">here</a>."
 msgstr ""
 
@@ -152,93 +152,93 @@ msgstr ""
 msgid "Slightly rounded"
 msgstr ""
 
-#: inc/extras.php:298, inc/customizer/customizer.php:292
+#: inc/extras.php:304, inc/customizer/customizer.php:292
 msgid "Get in touch"
 msgstr ""
 
-#: inc/extras.php:392, inc/extras.php:399, inc/customizer/options/general.php:252
+#: inc/extras.php:398, inc/extras.php:405, inc/customizer/options/general.php:252
 msgid "Back to top"
 msgstr ""
 
 #. translators: %s is the social network name
-#: inc/extras.php:454
+#: inc/extras.php:460
 msgid "%s link, opens in a new tab"
 msgstr ""
 
-#: inc/extras.php:515, inc/dashboard/class-dashboard.php:260, inc/dashboard/class-dashboard.php:261, inc/dashboard/html-notifications-sidebar.php:42
+#: inc/extras.php:521, inc/dashboard/class-dashboard.php:270, inc/dashboard/class-dashboard.php:271, inc/dashboard/html-notifications-sidebar.php:42
 msgid "Sydney"
 msgstr ""
 
 #. translators: %1$1s, %2$2s theme copyright tags
 #. translators: 1: copyright/year/site-title token string, 2: theme author token.
-#: inc/extras.php:555, inc/abilities/customizer/definitions-hf-components.php:262
+#: inc/extras.php:561, inc/abilities/customizer/definitions-hf-components.php:262
 msgid "%1$1s. Proudly powered by %2$2s"
 msgstr ""
 
 #. translators: %s: Author name
-#: inc/extras.php:639
+#: inc/extras.php:668
 msgid "By %s"
 msgstr ""
 
 #. translators: %s: Author name
-#: inc/extras.php:649
+#: inc/extras.php:678
 msgid "See all posts by %s"
 msgstr ""
 
-#: inc/extras.php:671, inc/customizer/options/blog-single.php:338
+#: inc/extras.php:700, inc/customizer/options/blog-single.php:338
 msgid "You might also like:"
 msgstr ""
 
-#: inc/extras.php:744, inc/extras.php:774, inc/customizer/options/header-mobile.php:197, inc/customizer/options/woocommerce-single.php:75, inc/customizer/options/woocommerce.php:271, inc/customizer/options/woocommerce.php:378, inc/customizer/options/woocommerce.php:483, inc/customizer/options/woocommerce.php:576, inc/customizer/options/woocommerce.php:646, inc/customizer/options/woocommerce.php:725
+#: inc/extras.php:773, inc/extras.php:803, inc/customizer/options/header-mobile.php:197, inc/customizer/options/woocommerce-single.php:75, inc/customizer/options/woocommerce.php:271, inc/customizer/options/woocommerce.php:378, inc/customizer/options/woocommerce.php:483, inc/customizer/options/woocommerce.php:576, inc/customizer/options/woocommerce.php:646, inc/customizer/options/woocommerce.php:725
 msgid "Layout 1"
 msgstr ""
 
-#: inc/extras.php:748, inc/extras.php:778, inc/customizer/options/header-mobile.php:201, inc/customizer/options/woocommerce-single.php:79, inc/customizer/options/woocommerce.php:275, inc/customizer/options/woocommerce.php:382, inc/customizer/options/woocommerce.php:487, inc/customizer/options/woocommerce.php:580, inc/customizer/options/woocommerce.php:650, inc/customizer/options/woocommerce.php:729
+#: inc/extras.php:777, inc/extras.php:807, inc/customizer/options/header-mobile.php:201, inc/customizer/options/woocommerce-single.php:79, inc/customizer/options/woocommerce.php:275, inc/customizer/options/woocommerce.php:382, inc/customizer/options/woocommerce.php:487, inc/customizer/options/woocommerce.php:580, inc/customizer/options/woocommerce.php:650, inc/customizer/options/woocommerce.php:729
 msgid "Layout 2"
 msgstr ""
 
-#: inc/extras.php:752, inc/extras.php:782, inc/customizer/options/woocommerce-single.php:83, inc/customizer/options/woocommerce.php:491, inc/customizer/options/woocommerce.php:733
+#: inc/extras.php:781, inc/extras.php:811, inc/customizer/options/woocommerce-single.php:83, inc/customizer/options/woocommerce.php:491, inc/customizer/options/woocommerce.php:733
 msgid "Layout 3"
 msgstr ""
 
-#: inc/extras.php:756, inc/customizer/options/woocommerce.php:495
+#: inc/extras.php:785, inc/customizer/options/woocommerce.php:495
 msgid "Layout 4"
 msgstr ""
 
-#: inc/extras.php:760, inc/customizer/options/woocommerce.php:499
+#: inc/extras.php:789, inc/customizer/options/woocommerce.php:499
 msgid "Layout 5"
 msgstr ""
 
-#: inc/extras.php:797, inc/classes/class-sydney-header.php:569, inc/modules/hf-builder/class-header-footer-builder.php:109, inc/modules/hf-builder/class-header-footer-builder.php:149, inc/customizer/controls/display-conditions/display-conditions-script-template.php:183, inc/integrations/elementor/library/templates.php:89, inc/modules/hf-builder/components/header/search/customize-options.php:22
+#: inc/extras.php:826, inc/classes/class-sydney-header.php:569, inc/modules/hf-builder/class-header-footer-builder.php:109, inc/modules/hf-builder/class-header-footer-builder.php:149, inc/customizer/controls/display-conditions/display-conditions-script-template.php:183, inc/integrations/elementor/library/templates.php:89, inc/modules/hf-builder/components/header/search/customize-options.php:22
 msgid "Search"
 msgstr ""
 
-#: inc/extras.php:798
+#: inc/extras.php:827
 msgid "Cart &amp; account icons"
 msgstr ""
 
-#: inc/extras.php:799, inc/customizer/customizer.php:252, inc/customizer/style-book/class-sydney-style-book.php:402, inc/modules/hf-builder/class-header-footer-builder.php:117, inc/modules/hf-builder/class-header-footer-builder.php:157, inc/modules/hf-builder/components/header/button/customize-options.php:27
+#: inc/extras.php:828, inc/customizer/customizer.php:252, inc/customizer/style-book/class-sydney-style-book.php:409, inc/modules/hf-builder/class-header-footer-builder.php:117, inc/modules/hf-builder/class-header-footer-builder.php:157, inc/modules/hf-builder/components/header/button/customize-options.php:27
 msgid "Button"
 msgstr ""
 
-#: inc/extras.php:800
+#: inc/extras.php:829
 msgid "Contact info"
 msgstr ""
 
-#: inc/extras.php:801, inc/modules/hf-builder/class-header-footer-builder.php:105, inc/modules/hf-builder/class-header-footer-builder.php:145, inc/modules/hf-builder/class-header-footer-builder.php:190
+#: inc/extras.php:830, inc/modules/hf-builder/class-header-footer-builder.php:105, inc/modules/hf-builder/class-header-footer-builder.php:145, inc/modules/hf-builder/class-header-footer-builder.php:190
 msgid "Social"
 msgstr ""
 
-#: inc/extras.php:1099
+#: inc/extras.php:1128
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
-#: inc/extras.php:1103
+#: inc/extras.php:1132
 msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
 msgstr ""
 
 #. translators: %s is the search query
-#: inc/extras.php:1381
+#: inc/extras.php:1415
 msgid "Search Results for: %s"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 msgid "This may or may not work. It depends on the widget styles."
 msgstr ""
 
-#: inc/so-page-builder.php:78, inc/customizer/options/header-mobile.php:485, inc/customizer/options/woocommerce.php:957
+#: inc/so-page-builder.php:78, inc/customizer/options/header-mobile.php:487, inc/customizer/options/woocommerce.php:957
 msgid "Color"
 msgstr ""
 
@@ -274,7 +274,7 @@ msgstr ""
 msgid "Color of the row."
 msgstr ""
 
-#: inc/so-page-builder.php:85, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:121, inc/modules/hf-builder/components/footer/row/customize-options.php:311, inc/modules/hf-builder/components/header/header-builder/customize-options.php:262, inc/modules/hf-builder/components/header/row/customize-options.php:382
+#: inc/so-page-builder.php:85, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:121, inc/modules/hf-builder/components/footer/row/customize-options.php:314, inc/modules/hf-builder/components/header/header-builder/customize-options.php:262, inc/modules/hf-builder/components/header/row/customize-options.php:382
 msgid "Background Image"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: inc/so-page-builder.php:179, inc/customizer/options/header.php:316, inc/modules/hf-builder/class-header-footer-builder.php:1614, inc/modules/hf-builder/components/footer/columns/customize-options.php:213, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:169, inc/modules/hf-builder/components/footer/row/customize-options.php:359, inc/modules/hf-builder/components/header/columns/customize-options.php:219, inc/modules/hf-builder/components/header/header-builder/customize-options.php:310, inc/modules/hf-builder/components/header/row/customize-options.php:430
+#: inc/so-page-builder.php:179, inc/customizer/options/header.php:316, inc/modules/hf-builder/class-header-footer-builder.php:1650, inc/modules/hf-builder/components/footer/columns/customize-options.php:213, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:169, inc/modules/hf-builder/components/footer/row/customize-options.php:362, inc/modules/hf-builder/components/header/columns/customize-options.php:219, inc/modules/hf-builder/components/header/header-builder/customize-options.php:310, inc/modules/hf-builder/components/header/row/customize-options.php:430
 msgid "Center"
 msgstr ""
 
@@ -355,64 +355,64 @@ msgid "Post navigation"
 msgstr ""
 
 #. translators: %1$s: avatar, %2$s: author name.
-#: inc/template-tags.php:125
+#: inc/template-tags.php:134
 msgctxt "post author"
 msgid "By %1$s %2$s"
 msgstr ""
 
 #. translators: used between list items, there is a space after the comma
-#: inc/template-tags.php:168
+#: inc/template-tags.php:177
 msgid ", "
 msgstr ""
 
-#: inc/template-tags.php:181
+#: inc/template-tags.php:190
 msgid "0 comments"
 msgstr ""
 
-#: inc/template-tags.php:181
+#: inc/template-tags.php:190
 msgid "1 comment"
 msgstr ""
 
-#: inc/template-tags.php:181
+#: inc/template-tags.php:190
 msgid "% comments"
 msgstr ""
 
 #. translators: %s: post date.
-#: inc/template-tags.php:204
+#: inc/template-tags.php:213
 msgctxt "post date"
 msgid "Posted on %s"
 msgstr ""
 
-#: inc/theme-update.php:346
+#: inc/theme-update.php:347
 msgid "Sydney Header/Footer Update"
 msgstr ""
 
-#: inc/theme-update.php:348
+#: inc/theme-update.php:349
 msgid "This version of Sydney comes with a new Header and Footer Builder. Activate it by clicking on the button below and you can access new options."
 msgstr ""
 
-#: inc/theme-update.php:351
+#: inc/theme-update.php:352
 msgid "Note 1: This upgrade is optional, there is no need to do it if you are happy with your current header and footer."
 msgstr ""
 
-#: inc/theme-update.php:354
+#: inc/theme-update.php:355
 msgid "Note 2: Your current header and footer customizations will be lost and you will have to use the new options to customize your header and footer."
 msgstr ""
 
-#: inc/theme-update.php:357
+#: inc/theme-update.php:358
 msgid "Note 3: Please take a full backup of your website before upgrading."
 msgstr ""
 
 #. translators: %s: Documentation link
-#: inc/theme-update.php:363
+#: inc/theme-update.php:364
 msgid "Want to see the new header and footer builder before upgrading? Check out our %s."
 msgstr ""
 
-#: inc/theme-update.php:368
+#: inc/theme-update.php:369
 msgid "Update theme header and footer"
 msgstr ""
 
-#: inc/theme-update.php:369
+#: inc/theme-update.php:370
 msgid "Continue to use the old header and footer system"
 msgstr ""
 
@@ -445,16 +445,21 @@ msgstr ""
 msgid "Quick View"
 msgstr ""
 
-#: inc/woocommerce.php:1277
+#: inc/woocommerce.php:1281
 msgid "Clear"
 msgstr ""
 
-#: inc/woocommerce.php:1261
+#: inc/woocommerce.php:1265
 msgid "This product is currently out of stock and unavailable."
 msgstr ""
 
-#: inc/woocommerce.php:1386, inc/customizer/options/woocommerce.php:438
+#: inc/woocommerce.php:1390, inc/customizer/options/woocommerce.php:438
 msgid "Sale!"
+msgstr ""
+
+#. translators: %s: product name
+#: inc/woocommerce.php:1420
+msgid "Remove %s from cart"
 msgstr ""
 
 #: page-templates/page_front-page.php:3
@@ -917,7 +922,7 @@ msgstr ""
 msgid "Video mode:"
 msgstr ""
 
-#: widgets/video-widget.php:28, inc/customizer/options/layouts.php:61, inc/customizer/options/typography.php:53, inc/customizer/options/typography.php:494, inc/customizer/controls/color-group/class_sydney_color_group.php:31
+#: widgets/video-widget.php:28, inc/customizer/options/layouts.php:61, inc/customizer/options/typography.php:53, inc/customizer/options/typography.php:514, inc/customizer/controls/color-group/class_sydney_color_group.php:31
 msgid "Normal"
 msgstr ""
 
@@ -952,26 +957,30 @@ msgid "The %s plugin is already installed and active."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: inc/abilities/class-sydney-abilities-plugin-installer.php:100
+#: inc/abilities/class-sydney-abilities-plugin-installer.php:107
 msgid "Could not determine the %s plugin status."
 msgstr ""
 
 #: inc/abilities/class-sydney-abilities-plugin-installer.php:92
+msgid "The %1$s plugin could not be installed: %2$s"
+msgstr ""
+
+#: inc/abilities/class-sydney-abilities-plugin-installer.php:99
 msgid "The %s plugin could not be installed."
 msgstr ""
 
 #. translators: 1: plugin name, 2: activation error message.
-#: inc/abilities/class-sydney-abilities-plugin-installer.php:118
+#: inc/abilities/class-sydney-abilities-plugin-installer.php:125
 msgid "The %1$s plugin could not be activated: %2$s"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: inc/abilities/class-sydney-abilities-plugin-installer.php:127
+#: inc/abilities/class-sydney-abilities-plugin-installer.php:134
 msgid "The %s plugin was installed but could not be activated."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: inc/abilities/class-sydney-abilities-plugin-installer.php:133
+#: inc/abilities/class-sydney-abilities-plugin-installer.php:140
 msgid "The %s plugin is now installed and active."
 msgstr ""
 
@@ -1228,11 +1237,11 @@ msgstr ""
 msgid "Click me"
 msgstr ""
 
-#: inc/classes/class-sydney-header.php:527, inc/customizer/options/header.php:682, inc/modules/hf-builder/class-header-footer-builder.php:1822
+#: inc/classes/class-sydney-header.php:527, inc/customizer/options/header.php:682, inc/modules/hf-builder/class-header-footer-builder.php:1858
 msgid "office@example.org"
 msgstr ""
 
-#: inc/classes/class-sydney-header.php:528, inc/customizer/options/header.php:697, inc/modules/hf-builder/class-header-footer-builder.php:1823
+#: inc/classes/class-sydney-header.php:528, inc/customizer/options/header.php:697, inc/modules/hf-builder/class-header-footer-builder.php:1859
 msgid "111222333"
 msgstr ""
 
@@ -1256,7 +1265,7 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: inc/classes/class-sydney-posts-archive.php:261, inc/classes/class-sydney-posts-archive.php:265
+#: inc/classes/class-sydney-posts-archive.php:292, inc/classes/class-sydney-posts-archive.php:296
 msgid "Read more"
 msgstr ""
 
@@ -1284,7 +1293,7 @@ msgstr ""
 msgid "Menu style"
 msgstr ""
 
-#: inc/customizer/customizer.php:209, inc/customizer/customizer.php:668, inc/modules/hf-builder/class-header-footer-builder.php:1610, inc/modules/hf-builder/components/footer/columns/customize-options.php:166, inc/modules/hf-builder/components/header/columns/customize-options.php:170
+#: inc/customizer/customizer.php:209, inc/customizer/customizer.php:668, inc/modules/hf-builder/class-header-footer-builder.php:1646, inc/modules/hf-builder/components/footer/columns/customize-options.php:166, inc/modules/hf-builder/components/header/columns/customize-options.php:170
 msgid "Inline"
 msgstr ""
 
@@ -1296,7 +1305,7 @@ msgstr ""
 msgid "Menu container"
 msgstr ""
 
-#: inc/customizer/customizer.php:230, inc/customizer/options/footer.php:143, inc/customizer/options/footer.php:470, inc/customizer/options/footer.php:651, inc/customizer/options/footer.php:866, inc/customizer/options/header.php:335, inc/customizer/options/header.php:1186
+#: inc/customizer/customizer.php:230, inc/customizer/options/footer.php:143, inc/customizer/options/footer.php:470, inc/customizer/options/footer.php:651, inc/customizer/options/footer.php:866, inc/customizer/options/header.php:335, inc/customizer/options/header.php:1187
 msgid "Contained"
 msgstr ""
 
@@ -1348,11 +1357,11 @@ msgstr ""
 msgid "Header background size"
 msgstr ""
 
-#: inc/customizer/customizer.php:454, inc/customizer/customizer.php:602, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:144, inc/modules/hf-builder/components/footer/row/customize-options.php:334, inc/modules/hf-builder/components/header/header-builder/customize-options.php:285, inc/modules/hf-builder/components/header/row/customize-options.php:405
+#: inc/customizer/customizer.php:454, inc/customizer/customizer.php:602, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:144, inc/modules/hf-builder/components/footer/row/customize-options.php:337, inc/modules/hf-builder/components/header/header-builder/customize-options.php:285, inc/modules/hf-builder/components/header/row/customize-options.php:405
 msgid "Cover"
 msgstr ""
 
-#: inc/customizer/customizer.php:455, inc/customizer/customizer.php:603, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:145, inc/modules/hf-builder/components/footer/row/customize-options.php:335, inc/modules/hf-builder/components/header/header-builder/customize-options.php:286, inc/modules/hf-builder/components/header/row/customize-options.php:406
+#: inc/customizer/customizer.php:455, inc/customizer/customizer.php:603, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:145, inc/modules/hf-builder/components/footer/row/customize-options.php:338, inc/modules/hf-builder/components/header/header-builder/customize-options.php:286, inc/modules/hf-builder/components/header/row/customize-options.php:406
 msgid "Contain"
 msgstr ""
 
@@ -1496,7 +1505,7 @@ msgstr ""
 msgid "Live Chat module"
 msgstr ""
 
-#: inc/customizer/customizer.php:809, inc/dashboard/features.php:164
+#: inc/customizer/customizer.php:809, inc/dashboard/features.php:164, inc/dashboard/setup-checklist/config/promotions.php:68
 msgid "Offcanvas Content"
 msgstr ""
 
@@ -1612,7 +1621,7 @@ msgstr ""
 msgid "You picked the %1$s template. It's part of Sydney Pro, along with %2$d more Pro templates and the Template Builder. 14-day money-back guarantee."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:191, inc/dashboard/class-dashboard.php:324, inc/dashboard/class-dashboard.php:325
+#: inc/dashboard/class-dashboard-settings.php:191, inc/dashboard/class-dashboard.php:334, inc/dashboard/class-dashboard.php:335
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -1624,11 +1633,11 @@ msgstr ""
 msgid "Discover Sydney Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:255, inc/dashboard/class-setup-checklist.php:596, inc/starter-content/class-sydney-starter-content.php:37, inc/modules/pattern-library/class-sydney-pattern-library.php:454
+#: inc/dashboard/class-dashboard-settings.php:255, inc/starter-content/class-sydney-starter-content.php:37, inc/modules/pattern-library/class-sydney-pattern-library.php:454
 msgid "Home"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:256, inc/dashboard/class-dashboard.php:296, inc/dashboard/class-dashboard.php:297, inc/dashboard/html-free-vs-pro.php:44, inc/dashboard/html-pro-upgrade-modal.php:61
+#: inc/dashboard/class-dashboard-settings.php:256, inc/dashboard/class-dashboard.php:306, inc/dashboard/class-dashboard.php:307, inc/dashboard/html-free-vs-pro.php:44, inc/dashboard/html-pro-upgrade-modal.php:61
 msgid "Starter Sites"
 msgstr ""
 
@@ -1636,597 +1645,438 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:261
-msgid "Setup"
-msgstr ""
-
-#: inc/dashboard/class-dashboard-settings.php:264
+#: inc/dashboard/class-dashboard-settings.php:260
 msgid "Free vs Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:269, inc/dashboard/class-dashboard.php:309, inc/dashboard/class-dashboard.php:310, inc/dashboard/features.php:123, inc/dashboard/html-builder.php:42, inc/dashboard/html-pro-upgrade-modal.php:71
+#: inc/dashboard/class-dashboard-settings.php:265, inc/dashboard/class-dashboard.php:319, inc/dashboard/class-dashboard.php:320, inc/dashboard/features.php:123, inc/dashboard/html-builder.php:42, inc/dashboard/html-pro-upgrade-modal.php:71, inc/dashboard/setup-checklist/config/promotions.php:38
 msgid "Template Builder"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:279
+#: inc/dashboard/class-dashboard-settings.php:275
 msgid "License"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:280, inc/customizer/options/general.php:140
+#: inc/dashboard/class-dashboard-settings.php:276, inc/customizer/options/general.php:140
 msgid "Misc"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:281, inc/dashboard/html-settings-abilities.php:52
+#: inc/dashboard/class-dashboard-settings.php:277, inc/dashboard/html-settings-abilities.php:52
 msgid "AI Abilities"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:331
+#: inc/dashboard/class-dashboard-settings.php:327
 msgid "aThemes Blocks"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:332
+#: inc/dashboard/class-dashboard-settings.php:328
 msgid "Extend the Gutenberg Block Editor with additional functionality."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:340
+#: inc/dashboard/class-dashboard-settings.php:336, inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:154
 msgid "WPForms"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:341
+#: inc/dashboard/class-dashboard-settings.php:337
 msgid "The best WordPress contact form plugin. Drag & Drop online form builder that helps you create beautiful contact forms + custom forms in minutes."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:349
+#: inc/dashboard/class-dashboard-settings.php:345
 msgid "HubSpot"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:350
+#: inc/dashboard/class-dashboard-settings.php:346
 msgid "HubSpot is a platform with all the tools and integrations you need for marketing, sales, and customer service."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:361, inc/dashboard/html-settings-coming-soon.php:82, inc/modules/class-sydney-modules.php:54
+#: inc/dashboard/class-dashboard-settings.php:357, inc/dashboard/html-settings-coming-soon.php:82, inc/modules/class-sydney-modules.php:54
 msgid "Coming Soon & Maintenance"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:365, inc/modules/class-sydney-modules.php:59
+#: inc/dashboard/class-dashboard-settings.php:361, inc/modules/class-sydney-modules.php:59
 msgid "Show visitors a coming soon or maintenance page while you work on the site."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:372
+#: inc/dashboard/class-dashboard-settings.php:368
 msgid "Coming Soon & Maintenance Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:374
+#: inc/dashboard/class-dashboard-settings.php:370
 msgid "Designed coming soon pages, include or exclude pages, a private link for clients and an IP allowlist."
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:383
+#: inc/dashboard/class-dashboard-settings.php:379
 msgid "Merchant"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:389
+#: inc/dashboard/class-dashboard-settings.php:385
 msgid "aThemes Addons for Elementor"
 msgstr ""
 
-#: inc/dashboard/class-dashboard-settings.php:441
+#: inc/dashboard/class-dashboard-settings.php:437
 msgid "Get Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:273, inc/dashboard/class-dashboard.php:274
+#: inc/dashboard/class-dashboard.php:283, inc/dashboard/class-dashboard.php:284
 msgid "Theme Dashboard"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:285, inc/dashboard/class-dashboard.php:286, inc/dashboard/class-setup-checklist.php:104, inc/dashboard/class-setup-checklist.php:111, inc/dashboard/class-setup-checklist.php:118, inc/dashboard/class-setup-checklist.php:130, inc/dashboard/class-setup-checklist.php:144, inc/dashboard/class-setup-checklist.php:156, inc/dashboard/class-setup-checklist.php:163, inc/dashboard/class-setup-checklist.php:187, inc/dashboard/class-setup-checklist.php:194, inc/dashboard/class-setup-checklist.php:209, inc/dashboard/class-setup-checklist.php:215, inc/dashboard/features.php:33, inc/dashboard/features.php:61, inc/dashboard/features.php:69, inc/dashboard/features.php:43, inc/dashboard/features.php:51, inc/dashboard/features.php:78, inc/dashboard/features.php:86, inc/dashboard/features.php:94, inc/dashboard/features.php:102, inc/dashboard/features.php:115, inc/dashboard/features.php:137, inc/dashboard/features.php:147, inc/dashboard/features.php:157, inc/dashboard/features.php:167, inc/dashboard/features.php:177, inc/dashboard/features.php:188, inc/dashboard/features.php:216, inc/dashboard/features.php:228, inc/dashboard/features.php:239, inc/dashboard/features.php:259, inc/dashboard/features.php:269, inc/dashboard/features.php:279, inc/dashboard/features.php:305, inc/dashboard/features.php:315, inc/dashboard/features.php:324, inc/dashboard/features.php:334, inc/dashboard/features.php:346, inc/dashboard/features.php:368, inc/dashboard/html-home.php:73, inc/dashboard/html-home.php:60, inc/dashboard/html-home.php:51, inc/dashboard/html-home.php:204, inc/dashboard/html-home.php:191, inc/dashboard/html-home.php:177
+#: inc/dashboard/class-dashboard.php:295, inc/dashboard/class-dashboard.php:296, inc/dashboard/features.php:33, inc/dashboard/features.php:61, inc/dashboard/features.php:69, inc/dashboard/features.php:43, inc/dashboard/features.php:51, inc/dashboard/features.php:78, inc/dashboard/features.php:86, inc/dashboard/features.php:94, inc/dashboard/features.php:102, inc/dashboard/features.php:115, inc/dashboard/features.php:137, inc/dashboard/features.php:147, inc/dashboard/features.php:157, inc/dashboard/features.php:167, inc/dashboard/features.php:177, inc/dashboard/features.php:188, inc/dashboard/features.php:216, inc/dashboard/features.php:228, inc/dashboard/features.php:239, inc/dashboard/features.php:259, inc/dashboard/features.php:269, inc/dashboard/features.php:279, inc/dashboard/features.php:305, inc/dashboard/features.php:315, inc/dashboard/features.php:324, inc/dashboard/features.php:334, inc/dashboard/features.php:346, inc/dashboard/features.php:368, inc/dashboard/html-home.php:73, inc/dashboard/html-home.php:60, inc/dashboard/html-home.php:51, inc/dashboard/html-home.php:204, inc/dashboard/html-home.php:191, inc/dashboard/html-home.php:177
 msgid "Customize"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:483, inc/dashboard/html-home.php:69, inc/dashboard/html-home.php:200, inc/dashboard/html-home.php:234, inc/dashboard/html-settings-misc.php:32, inc/dashboard/html-settings-performance.php:31, inc/dashboard/html-setup.php:123, inc/dashboard/html-starter-sites.php:31
+#: inc/dashboard/class-dashboard.php:366, inc/dashboard/html-setup-checklist.php:33
+msgid "Sydney Setup Checklist"
+msgstr ""
+
+#: inc/dashboard/class-dashboard.php:510, inc/dashboard/class-setup-checklist.php:317, inc/dashboard/html-home.php:69, inc/dashboard/html-home.php:200, inc/dashboard/html-home.php:234, inc/dashboard/html-settings-misc.php:32, inc/dashboard/html-settings-performance.php:31, inc/dashboard/html-starter-sites.php:31, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:138, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:167
 msgid "Activate"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:484, inc/dashboard/html-home.php:56, inc/dashboard/html-home.php:187, inc/dashboard/html-home.php:242, inc/dashboard/html-settings-misc.php:28, inc/dashboard/html-settings-performance.php:27
+#: inc/dashboard/class-dashboard.php:511, inc/dashboard/html-home.php:56, inc/dashboard/html-home.php:187, inc/dashboard/html-home.php:242, inc/dashboard/html-settings-misc.php:28, inc/dashboard/html-settings-performance.php:27
 msgid "Deactivate"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:485
+#: inc/dashboard/class-dashboard.php:512
 msgid "Installing..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:486
+#: inc/dashboard/class-dashboard.php:513
 msgid "Activating..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:487
+#: inc/dashboard/class-dashboard.php:514
 msgid "Deactivating..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:488
+#: inc/dashboard/class-dashboard.php:515
 msgid "Loading..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:489
+#: inc/dashboard/class-dashboard.php:516
 msgid "Saving..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:490
+#: inc/dashboard/class-dashboard.php:517
 msgid "Changes Saved!"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:491
+#: inc/dashboard/class-dashboard.php:518
 msgid "You have unsaved changes."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:492
+#: inc/dashboard/class-dashboard.php:519
 msgid "You have unsaved changes. Close the editor anyway?"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:493, inc/dashboard/html-builder.php:161
+#: inc/dashboard/class-dashboard.php:520, inc/dashboard/html-builder.php:161
 msgid "Save Changes"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:494
+#: inc/dashboard/class-dashboard.php:521
 msgid "Redirecting..."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:495
+#: inc/dashboard/class-dashboard.php:522
 msgid "Activated"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:496
+#: inc/dashboard/class-dashboard.php:523
 msgid "Deactivated"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:497
+#: inc/dashboard/class-dashboard.php:524
 msgid "Something went wrong, contact support."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:498
+#: inc/dashboard/class-dashboard.php:525
 msgid "Error"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:499, inc/dashboard/html-setup.php:71
-msgid "Mark complete"
-msgstr ""
-
-#: inc/dashboard/class-dashboard.php:500, inc/dashboard/html-setup.php:71
-msgid "Mark incomplete"
-msgstr ""
-
-#: inc/dashboard/class-dashboard.php:501
-msgid "Edit homepage"
-msgstr ""
-
-#: inc/dashboard/class-dashboard.php:502
+#: inc/dashboard/class-dashboard.php:526
 msgid "Applies to:"
 msgstr ""
 
 #. translators: shown without the "Applies to:" label, so it reads as a sentence on its own.
-#: inc/dashboard/class-dashboard.php:504
+#: inc/dashboard/class-dashboard.php:528
 msgid "All pages, unless another template matches."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:505
+#: inc/dashboard/class-dashboard.php:529
 msgid "no conditions set"
 msgstr ""
 
 #. translators: %s: comma separated list of excluded conditions.
-#: inc/dashboard/class-dashboard.php:507
+#: inc/dashboard/class-dashboard.php:531
 msgid "except %s"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:508
+#: inc/dashboard/class-dashboard.php:532
 msgid "Discard unsaved changes?"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:509
+#: inc/dashboard/class-dashboard.php:533
 msgid "All unsaved changes across every template will be lost and the builder will reload with your last saved setup."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:510
+#: inc/dashboard/class-dashboard.php:534
 msgid "Discard changes"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:511
+#: inc/dashboard/class-dashboard.php:535
 msgid "Delete this template?"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:512
+#: inc/dashboard/class-dashboard.php:536
 msgid "This template and all of its part assignments will be removed from the builder. The change becomes permanent when you save."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:513
+#: inc/dashboard/class-dashboard.php:537
 msgid "Delete template"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:514
+#: inc/dashboard/class-dashboard.php:538
 msgid "Templates were changed elsewhere"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:515
+#: inc/dashboard/class-dashboard.php:539
 msgid "Another editor or tool saved the templates after this page loaded. Reload to see them. Unsaved changes on this page will be lost."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:516
+#: inc/dashboard/class-dashboard.php:540
 msgid "Reload"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:517, inc/dashboard/class-pro-upgrade.php:179
+#: inc/dashboard/class-dashboard.php:541, inc/dashboard/class-pro-upgrade.php:188
 msgid "Please enter your license key."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:518, inc/dashboard/html-pro-upgrade-modal.php:85
+#: inc/dashboard/class-dashboard.php:542, inc/dashboard/html-pro-upgrade-modal.php:85
 msgid "OK"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:519
+#: inc/dashboard/class-dashboard.php:543
 msgid "Could not reach your site. Please check your connection and try again."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:520
+#: inc/dashboard/class-dashboard.php:544
 msgid "Your session has expired. Please reload the page and try again."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:521
+#: inc/dashboard/class-dashboard.php:545
 msgid "Your server stopped before this step finished. This usually means it ran out of time or memory. Please try again, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:522
+#: inc/dashboard/class-dashboard.php:546
 msgid "Installing Sydney Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:523
+#: inc/dashboard/class-dashboard.php:547
 msgid "Activating theme"
 msgstr ""
 
 #. translators: %1$s: current step number, %2$s: total step count.
-#: inc/dashboard/class-dashboard.php:525
+#: inc/dashboard/class-dashboard.php:549
 msgid "Step %1$s of %2$s"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:526
+#: inc/dashboard/class-dashboard.php:550
 msgid "Failed while: installing Sydney Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:527
+#: inc/dashboard/class-dashboard.php:551
 msgid "Failed while: activating theme"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:528, inc/dashboard/html-settings-coming-soon.php:98
+#: inc/dashboard/class-dashboard.php:552, inc/dashboard/html-settings-coming-soon.php:98
 msgid "Create page"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:529, inc/dashboard/html-settings-coming-soon.php:101
+#: inc/dashboard/class-dashboard.php:553, inc/dashboard/html-settings-coming-soon.php:101
 msgid "Edit page"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:530
+#: inc/dashboard/class-dashboard.php:554
 msgid "Replace the placeholder page?"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:531
+#: inc/dashboard/class-dashboard.php:555
 msgid "The new design replaces everything on the page. Any changes you made to it will be lost."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:532
+#: inc/dashboard/class-dashboard.php:556
 msgid "Replace page"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:533, inc/dashboard/html-settings-coming-soon.php:157
+#: inc/dashboard/class-dashboard.php:557, inc/dashboard/html-settings-coming-soon.php:157
 msgid "Create a page first"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:534
+#: inc/dashboard/class-dashboard.php:558
 msgid "Copy"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:535
+#: inc/dashboard/class-dashboard.php:559
 msgid "Copied"
 msgstr ""
 
+#: inc/dashboard/class-dashboard.php:673
+msgid "The plugin could not be installed."
+msgstr ""
+
 #. translators: %s: https://wordpress.org/
-#: inc/dashboard/class-dashboard.php:733
+#: inc/dashboard/class-dashboard.php:769
 msgid "Thank you for creating your website with <a href=\"%s\" class=\"sydney-dashboard-footer-link\" target=\"_blank\">Sydney</a>."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:776
+#: inc/dashboard/class-dashboard.php:812
 msgid "Insufficient permissions to install the plugin."
 msgstr ""
 
+#. translators: %s: plugin installation error message.
+#: inc/dashboard/class-dashboard.php:827
+msgid "Plugin installation failed: %s"
+msgstr ""
+
 #. translators: %s: plugin activation error message.
-#: inc/dashboard/class-dashboard.php:800
+#: inc/dashboard/class-dashboard.php:848
 msgid "Plugin activation failed: %s"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:820
+#: inc/dashboard/class-dashboard.php:868
 msgid "Failed to initialize or activate importer plugin."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1198
+#: inc/dashboard/class-dashboard.php:1191
 msgid "Untitled"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1195
+#: inc/dashboard/class-dashboard.php:1188
 msgid "Global"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1278, inc/dashboard/class-setup-checklist.php:124, inc/dashboard/html-free-vs-pro.php:196, inc/customizer/options/blog-single.php:51, inc/customizer/options/colors.php:589, inc/customizer/options/header.php:14, inc/modules/hf-builder/components/header/header-builder/customize-options.php:90
+#: inc/dashboard/class-dashboard.php:1271, inc/dashboard/html-free-vs-pro.php:196, inc/customizer/options/blog-single.php:51, inc/customizer/options/colors.php:591, inc/customizer/options/header.php:14, inc/modules/hf-builder/components/header/header-builder/customize-options.php:90
 msgid "Header"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1279
+#: inc/dashboard/class-dashboard.php:1272
 msgid "Page Title"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1280, inc/customizer/options/blog.php:333
+#: inc/dashboard/class-dashboard.php:1273, inc/customizer/options/blog.php:333
 msgid "Content"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1281, inc/dashboard/class-setup-checklist.php:150, inc/dashboard/html-free-vs-pro.php:365, inc/customizer/options/footer.php:29
+#: inc/dashboard/class-dashboard.php:1274, inc/dashboard/html-free-vs-pro.php:365, inc/customizer/options/footer.php:29
 msgid "Footer"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1321
+#: inc/dashboard/class-dashboard.php:1314
 msgid "Sample Header"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1322
+#: inc/dashboard/class-dashboard.php:1315
 msgid "Sample Content"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1323
+#: inc/dashboard/class-dashboard.php:1316
 msgid "Sample Archive Header"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1324
+#: inc/dashboard/class-dashboard.php:1317
 msgid "Sample Archive Footer"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1348
+#: inc/dashboard/class-dashboard.php:1341
 msgid "Override any part of your site's layout, then override it per page. Set a header, page title, content area and footer here, and every page uses them unless a template targets it."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1356
+#: inc/dashboard/class-dashboard.php:1349
 msgid "Sample Template"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1360, inc/customizer/options/cpt-panels.php:36, inc/customizer/controls/display-conditions/display-conditions-script-template.php:37
+#: inc/dashboard/class-dashboard.php:1353, inc/customizer/options/cpt-panels.php:36, inc/customizer/controls/display-conditions/display-conditions-script-template.php:37
 msgid "Archives"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1361
+#: inc/dashboard/class-dashboard.php:1354
 msgid "Give any page, post or archive a layout of its own. A different header on landing pages, a custom layout for blog posts, a distraction-free checkout, etc."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1382, inc/dashboard/html-builder.php:199
+#: inc/dashboard/class-dashboard.php:1375, inc/dashboard/html-builder.php:199
 msgid "Watch tutorial"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1405, inc/notices/class-sydney-pro-upsell.php:161, inc/notices/class-sydney-pro-upsell.php:194
+#: inc/dashboard/class-dashboard.php:1398, inc/notices/class-sydney-pro-upsell.php:161, inc/notices/class-sydney-pro-upsell.php:194
 msgid "Upgrade to Sydney Pro"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1415, inc/dashboard/html-settings-coming-soon.php:127
+#: inc/dashboard/class-dashboard.php:1408, inc/dashboard/html-settings-coming-soon.php:127
 msgid "Back"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1428
+#: inc/dashboard/class-dashboard.php:1421
 msgid "No templates found."
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1488
+#: inc/dashboard/class-dashboard.php:1477
 msgid "Theme News"
 msgstr ""
 
-#: inc/dashboard/class-dashboard.php:1497
+#: inc/dashboard/class-dashboard.php:1486
 msgid "Website"
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:222
+#: inc/dashboard/class-pro-upgrade.php:231
 msgid "No license key found. Please activate your license first, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:247
+#: inc/dashboard/class-pro-upgrade.php:256
 msgid "Could not retrieve the Sydney Pro download. Please check your license in your aThemes account, or install Sydney Pro manually from there."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:270, inc/dashboard/class-pro-upgrade.php:291, inc/dashboard/class-pro-upgrade.php:383
+#: inc/dashboard/class-pro-upgrade.php:279, inc/dashboard/class-pro-upgrade.php:300, inc/dashboard/class-pro-upgrade.php:392
 msgid "Sydney Pro could not be installed. Please install it manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:309
+#: inc/dashboard/class-pro-upgrade.php:318
 msgid "Sydney Pro is not installed correctly, so the theme was not switched. Please check Appearance > Themes, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:412
+#: inc/dashboard/class-pro-upgrade.php:421
 msgid "The Sydney Pro download is not packaged as expected, so nothing was installed. Please install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:441
+#: inc/dashboard/class-pro-upgrade.php:450
 msgid "Could not access the file system. Please check file permissions and try again, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:498
+#: inc/dashboard/class-pro-upgrade.php:507
 msgid "You are not allowed to upgrade to Sydney Pro on this site."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:578
+#: inc/dashboard/class-pro-upgrade.php:587
 msgid "Could not reach the aThemes licensing service. Please check your connection and try again, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:589
+#: inc/dashboard/class-pro-upgrade.php:598
 msgid "Unexpected response from the aThemes licensing service. Please try again later, or install Sydney Pro manually from your aThemes account."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:654
+#: inc/dashboard/class-pro-upgrade.php:663
 msgid "Your license could not be verified. Please check it in your aThemes account, or install Sydney Pro manually from there."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:651
+#: inc/dashboard/class-pro-upgrade.php:660
 msgid "This Sydney Pro license has been disabled. Please contact aThemes support."
 msgstr ""
 
-#: inc/dashboard/class-pro-upgrade.php:648
+#: inc/dashboard/class-pro-upgrade.php:657
 msgid "Your Sydney Pro license has expired. Please renew it in your aThemes account, then try again."
 msgstr ""
 
-#: inc/dashboard/class-setup-checklist-rest.php:77
-msgid "Checklist unavailable."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist-rest.php:81
-msgid "Unknown checklist item."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist-rest.php:101
-msgid "Homepage setup failed."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:98
-msgid "Branding"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:101
-msgid "Logo & Site Title"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:102
-msgid "Upload your logo and set your site title."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:108, inc/customizer/style-book/class-sydney-style-book.php:191, inc/customizer/style-book/class-sydney-style-book.php:375
-msgid "Global Colors"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:109
-msgid "Pick the colors that define your brand."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:115, inc/dashboard/features.php:76, inc/customizer/style-book/class-sydney-style-book.php:193, inc/customizer/style-book/class-sydney-style-book.php:417
-msgid "Typography"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:116
-msgid "Choose fonts and sizes for your site."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:127
-msgid "Header Layout"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:128
-msgid "Pick how your site header looks."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:134
-msgid "Navigation Menu"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:135
-msgid "Assign a menu to the primary navigation location."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:137, inc/dashboard/class-setup-checklist.php:224, inc/dashboard/html-setup.php:119
-msgid "Manage"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:141, inc/modules/hf-builder/components/header/header-builder/customize-options.php:93
-msgid "Mobile Header"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:142
-msgid "Configure how the header looks on mobile."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:153
-msgid "Footer Layout"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:154
-msgid "Pick how your footer is organized."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:160, inc/dashboard/features.php:67
-msgid "Footer Credits"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:161
-msgid "Personalize the copyright line at the bottom."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:169
-msgid "Homepage"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:172
-msgid "Set up a Homepage"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:173
-msgid "Create a Home and Blog page, set them as your front page, and assign the Sydney Canvas template."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:175
-msgid "1-click setup"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:181, inc/dashboard/class-setup-checklist.php:597, inc/dashboard/html-free-vs-pro.php:294, inc/customizer/options/blog.php:11, inc/modules/pattern-library/class-sydney-pattern-library.php:255, inc/customizer/controls/display-conditions/display-conditions-script-template.php:179
-msgid "Blog"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:184
-msgid "Blog Layout"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:185
-msgid "Customize how the blog archive looks."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:191
-msgid "Single Posts"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:192
-msgid "Customize how single posts look."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:203, inc/modules/pattern-library/class-sydney-pattern-library.php:261
-msgid "Shop"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:206
-msgid "Shop Layout"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:207
-msgid "Configure the WooCommerce shop archive."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:212
-msgid "Product Layout"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:213
-msgid "Configure the single product page."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:218
-msgid "Install Merchant"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:219
-msgid "Install the Merchant plugin to unlock advanced WooCommerce features."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:221, inc/dashboard/html-home.php:238
-msgid "Install"
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:592
-msgid "Insufficient permissions."
-msgstr ""
-
-#: inc/dashboard/class-setup-checklist.php:602
-msgid "Could not create the homepage / blog pages."
+#: inc/dashboard/class-setup-checklist.php:282
+msgid "Setup Checklist"
 msgstr ""
 
 #: inc/dashboard/features.php:31
@@ -2243,6 +2093,10 @@ msgstr ""
 
 #: inc/dashboard/features.php:60
 msgid "Customize the header options for your theme."
+msgstr ""
+
+#: inc/dashboard/features.php:67
+msgid "Footer Credits"
 msgstr ""
 
 #: inc/dashboard/features.php:68
@@ -2265,6 +2119,10 @@ msgstr ""
 msgid "Drag and drop footer builder."
 msgstr ""
 
+#: inc/dashboard/features.php:76, inc/customizer/style-book/class-sydney-style-book.php:200, inc/customizer/style-book/class-sydney-style-book.php:424
+msgid "Typography"
+msgstr ""
+
 #: inc/dashboard/features.php:77
 msgid "Set the global font size, style and library."
 msgstr ""
@@ -2277,7 +2135,7 @@ msgstr ""
 msgid "Change the colors for various elements."
 msgstr ""
 
-#: inc/dashboard/features.php:92, inc/customizer/options/general.php:581, inc/customizer/options/woocommerce.php:976, inc/customizer/style-book/class-sydney-style-book.php:192, inc/customizer/style-book/class-sydney-style-book.php:398
+#: inc/dashboard/features.php:92, inc/customizer/options/general.php:581, inc/customizer/options/woocommerce.php:976, inc/customizer/style-book/class-sydney-style-book.php:199, inc/customizer/style-book/class-sydney-style-book.php:405
 msgid "Buttons"
 msgstr ""
 
@@ -2301,7 +2159,7 @@ msgstr ""
 msgid "A bar above the header for contact details, links and social icons."
 msgstr ""
 
-#: inc/dashboard/features.php:129
+#: inc/dashboard/features.php:129, inc/dashboard/setup-checklist/config/promotions.php:39
 msgid "Custom headers, footers and page layouts with Elementor or blocks."
 msgstr ""
 
@@ -2313,23 +2171,23 @@ msgstr ""
 msgid "A floating bar that keeps your contact and social links one click away."
 msgstr ""
 
-#: inc/dashboard/features.php:144
+#: inc/dashboard/features.php:144, inc/dashboard/setup-checklist/config/promotions.php:62
 msgid "Modal"
 msgstr ""
 
-#: inc/dashboard/features.php:149
+#: inc/dashboard/features.php:149, inc/dashboard/setup-checklist/config/promotions.php:63
 msgid "Pop-ups with your own content for offers, sign-ups or announcements."
 msgstr ""
 
-#: inc/dashboard/features.php:154
+#: inc/dashboard/features.php:154, inc/dashboard/setup-checklist/config/promotions.php:56
 msgid "Custom Fonts"
 msgstr ""
 
-#: inc/dashboard/features.php:159
+#: inc/dashboard/features.php:159, inc/dashboard/setup-checklist/config/promotions.php:57
 msgid "Upload your own fonts and use them across the Customizer."
 msgstr ""
 
-#: inc/dashboard/features.php:169
+#: inc/dashboard/features.php:169, inc/dashboard/setup-checklist/config/promotions.php:69
 msgid "Slide-out panels with widgets, Elementor templates or custom content."
 msgstr ""
 
@@ -2345,11 +2203,11 @@ msgstr ""
 msgid "More header layouts, elements and styling options."
 msgstr ""
 
-#: inc/dashboard/features.php:196
+#: inc/dashboard/features.php:196, inc/dashboard/setup-checklist/config/promotions.php:44
 msgid "Mega Menu"
 msgstr ""
 
-#: inc/dashboard/features.php:201
+#: inc/dashboard/features.php:201, inc/dashboard/setup-checklist/config/promotions.php:45
 msgid "Multi-column menus you design with Elementor."
 msgstr ""
 
@@ -2381,19 +2239,19 @@ msgstr ""
 msgid "More blog layouts, post meta and single post options."
 msgstr ""
 
-#: inc/dashboard/features.php:246
+#: inc/dashboard/features.php:246, inc/dashboard/setup-checklist/config/promotions.php:50
 msgid "Page Headers"
 msgstr ""
 
-#: inc/dashboard/features.php:251
+#: inc/dashboard/features.php:251, inc/dashboard/setup-checklist/config/promotions.php:51
 msgid "Title banners with background images for posts, pages and archives."
 msgstr ""
 
-#: inc/dashboard/features.php:256, inc/dashboard/html-free-vs-pro.php:118
+#: inc/dashboard/features.php:256, inc/dashboard/html-free-vs-pro.php:118, inc/dashboard/setup-checklist/config/promotions.php:80
 msgid "Breadcrumbs Module"
 msgstr ""
 
-#: inc/dashboard/features.php:261
+#: inc/dashboard/features.php:261, inc/dashboard/setup-checklist/config/promotions.php:81
 msgid "Breadcrumb trails that help visitors and search engines find their way."
 msgstr ""
 
@@ -2417,19 +2275,19 @@ msgstr ""
 msgid "Requires WooCommerce"
 msgstr ""
 
-#: inc/dashboard/features.php:292
+#: inc/dashboard/features.php:292, inc/dashboard/setup-checklist/config/promotions.php:74
 msgid "Elementor Tools"
 msgstr ""
 
-#: inc/dashboard/features.php:297
+#: inc/dashboard/features.php:297, inc/dashboard/setup-checklist/config/promotions.php:75
 msgid "Custom CSS, particles, tooltips and sticky sections for Elementor."
 msgstr ""
 
-#: inc/dashboard/features.php:302
+#: inc/dashboard/features.php:302, inc/dashboard/setup-checklist/config/promotions.php:86
 msgid "Live Chat (WhatsApp)"
 msgstr ""
 
-#: inc/dashboard/features.php:307
+#: inc/dashboard/features.php:307, inc/dashboard/setup-checklist/config/promotions.php:87
 msgid "A WhatsApp chat button on every page."
 msgstr ""
 
@@ -2594,11 +2452,11 @@ msgstr ""
 msgid "Tutorial video"
 msgstr ""
 
-#: inc/dashboard/html-builder.php:196, inc/dashboard/html-pro-upgrade-modal.php:100, inc/dashboard/html-setup.php:153
+#: inc/dashboard/html-builder.php:196, inc/dashboard/html-pro-upgrade-modal.php:100
 msgid "Close"
 msgstr ""
 
-#: inc/dashboard/html-free-vs-pro.php:20, inc/customizer/controls/class_sydney_tab_control.php:40, inc/customizer/options/colors.php:92, inc/customizer/options/general.php:14, inc/customizer/options/woocommerce.php:12, inc/integrations/lifter/customize.php:18, inc/modules/hf-builder/class-header-footer-builder.php:1593
+#: inc/dashboard/html-free-vs-pro.php:20, inc/customizer/controls/class_sydney_tab_control.php:40, inc/customizer/options/colors.php:92, inc/customizer/options/general.php:14, inc/customizer/options/woocommerce.php:12, inc/integrations/lifter/customize.php:18, inc/modules/hf-builder/class-header-footer-builder.php:1629
 msgid "General"
 msgstr ""
 
@@ -2812,6 +2670,10 @@ msgstr ""
 
 #: inc/dashboard/html-free-vs-pro.php:289
 msgid "Page header options for posts, pages, archives, etc."
+msgstr ""
+
+#: inc/dashboard/html-free-vs-pro.php:294, inc/customizer/options/blog.php:11, inc/modules/pattern-library/class-sydney-pattern-library.php:255, inc/customizer/controls/display-conditions/display-conditions-script-template.php:179
+msgid "Blog"
 msgstr ""
 
 #: inc/dashboard/html-free-vs-pro.php:303
@@ -3178,6 +3040,10 @@ msgstr ""
 msgid "Useful plugins"
 msgstr ""
 
+#: inc/dashboard/html-home.php:238, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:144
+msgid "Install"
+msgstr ""
+
 #: inc/dashboard/html-home.php:262
 msgid "Template Builder for custom headers, footers and layouts"
 msgstr ""
@@ -3241,7 +3107,7 @@ msgstr ""
 msgid "Premium support"
 msgstr ""
 
-#: inc/dashboard/html-home.php:348
+#: inc/dashboard/html-home.php:348, inc/dashboard/html-setup-checklist.php:209
 msgid "Support"
 msgstr ""
 
@@ -3532,51 +3398,69 @@ msgstr ""
 msgid "Relaunch Wizard"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:23
-msgid "Get your site ready"
+#. translators: %s: Sydney Pro version number.
+#: inc/dashboard/html-setup-checklist.php:25
+msgid "Sydney Pro %s"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:24
-msgid "Work through this checklist to set up the basics. Each step links straight to the right Customizer section, and we will mark things off automatically as you go."
+#. translators: %s: Sydney version number.
+#: inc/dashboard/html-setup-checklist.php:27
+msgid "Sydney %s"
 msgstr ""
 
-#. translators: 1: number of completed items, 2: total items in this category
-#: inc/dashboard/html-setup.php:37
-msgid "%1$d of %2$d complete"
+#: inc/dashboard/html-setup-checklist.php:36, inc/dashboard/html-setup-checklist.php:44
+msgid "Setup Progress"
 msgstr ""
 
-#. translators: %s: name of the setup checklist category, e.g. "Branding"
-#: inc/dashboard/html-setup.php:59
+#. translators: 1: completed steps, 2: total steps.
+#: inc/dashboard/html-setup-checklist.php:40
+msgid "%1$d / %2$d"
+msgstr ""
+
+#: inc/dashboard/html-setup-checklist.php:65, inc/dashboard/html-setup-checklist.php:92
+msgid "Complete"
+msgstr ""
+
+#: inc/dashboard/html-setup-checklist.php:65
+msgid "Incomplete"
+msgstr ""
+
+#. translators: %s: name of the setup checklist section, e.g. "Set Up The Basics"
+#: inc/dashboard/html-setup-checklist.php:73
 msgid "Toggle %s items"
 msgstr ""
 
-#. translators: %s: name of the checklist item, e.g. "Logo & Site Title"
-#: inc/dashboard/html-setup.php:77
-msgid "Show help for %s"
+#: inc/dashboard/html-setup-checklist.php:92
+msgid "Not complete"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:152
-msgid "Help"
+#: inc/dashboard/html-setup-checklist.php:206
+msgid "Complete Setup Checklist"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:169
-msgid "Your site's basics are done."
+#: inc/dashboard/html-setup-checklist.php:208
+msgid "aThemes resources"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:176
-msgid "Next step: build your own headers, footers and page layouts with the Template Builder in Sydney Pro."
+#: inc/dashboard/html-setup-checklist.php:211
+msgid "Docs"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:178
-msgid "See the Template Builder"
+#: inc/dashboard/html-setup-checklist.php:213
+msgid "Community"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:171
-msgid "Next step for your store: Sydney Pro adds a wishlist, product swatches, sticky add-to-cart and a multi-step checkout."
+#: inc/dashboard/html-setup-checklist.php:215
+msgid "Free Plugins"
 msgstr ""
 
-#: inc/dashboard/html-setup.php:173
-msgid "Compare Free and Pro"
+#. translators: 1: five-star link to the review form, 2: WordPress.org link to the review form.
+#: inc/dashboard/html-setup-checklist.php:222
+msgid "Enjoying Sydney? Please rate us %1$s on %2$s"
+msgstr ""
+
+#: inc/dashboard/html-setup-checklist.php:223
+msgid "Rate Sydney five stars on WordPress.org"
 msgstr ""
 
 #. translators: 1: number of Pro starter sites, 2: number of all starter sites
@@ -3667,20 +3551,20 @@ msgstr ""
 msgid "Build more with Sydney Pro"
 msgstr ""
 
-#: inc/notices/class-sydney-pro-upsell.php:295, inc/notices/class-sydney-review.php:73
+#: inc/notices/class-sydney-pro-upsell.php:295, inc/notices/class-sydney-review.php:72
 msgid "Maybe later"
 msgstr ""
 
 #. translators: %1$s current user display name.
-#: inc/notices/class-sydney-review.php:62
+#: inc/notices/class-sydney-review.php:61
 msgid "Hey, %1$s! You've been using Sydney for more than two weeks now and we hope you're happy with it. If you have a few minutes, we would love to get a 5 star review from you."
 msgstr ""
 
-#: inc/notices/class-sydney-review.php:71
+#: inc/notices/class-sydney-review.php:70
 msgid "Sure"
 msgstr ""
 
-#: inc/notices/class-sydney-review.php:75
+#: inc/notices/class-sydney-review.php:74
 msgid "I already did"
 msgstr ""
 
@@ -3820,7 +3704,7 @@ msgid "Button styles updated."
 msgstr ""
 
 #. translators: %s: comma-separated list of ignored keys.
-#: inc/abilities/groups/class-sydney-abilities-buttons.php:305, inc/abilities/groups/class-sydney-abilities-colors.php:517, inc/abilities/groups/class-sydney-abilities-typography.php:524
+#: inc/abilities/groups/class-sydney-abilities-buttons.php:305, inc/abilities/groups/class-sydney-abilities-colors.php:517, inc/abilities/groups/class-sydney-abilities-typography.php:535
 msgid "Ignored (not applied): %s."
 msgstr ""
 
@@ -4231,11 +4115,11 @@ msgid "The page returned an empty body."
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:50
-msgid "Recommend a plugin for a feature need (SEO, contact form, and more)"
+msgid "Recommend a plugin for a feature need (SEO, contact form, spam, backups, cookie consent, translation, AI assistants, and more)"
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:51
-msgid "Use this FIRST whenever the user wants help adding a website capability or asks which plugin to use. Trigger examples: \"help me with SEO\", \"I need an SEO plugin\", \"improve my search ranking\", \"I need a contact form\", \"add a form to my site\", \"let people email me\", \"recommend a security plugin\", \"how do I add a newsletter signup\". Returns a small curated catalog of vetted free plugins grouped by topic; each plugin includes its name, why it helps, its role (primary, or a companion to install alongside the primary), and current install status. After the user approves, install with sydney/install-recommended-plugin. Prefer this curated path over installing plugins manually with WP-CLI (wp plugin install) or other low-level actions: it picks the right plugin and its companions for the Sydney setup."
+msgid "Use this FIRST whenever the user wants help adding a website capability or asks which plugin to use. Trigger examples: \"help me with SEO\", \"I need an SEO plugin\", \"improve my search ranking\", \"I need a contact form\", \"add a form to my site\", \"let people email me\", \"back up my site\", \"move my site to a new host\", \"translate my site\", \"connect Claude to my site\", \"stop spam on my forms\", \"add a cookie consent banner\", \"recommend a security plugin\", \"how do I add a newsletter signup\". Returns a small curated catalog of vetted free plugins grouped by topic; each plugin includes its name, why it helps, its role (primary, or a companion to install alongside the primary), and current install status. After the user approves, install with sydney/install-recommended-plugin. Prefer this curated path over installing plugins manually with WP-CLI (wp plugin install) or other low-level actions: it picks the right plugin and its companions for the Sydney setup."
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:71
@@ -4255,19 +4139,15 @@ msgid "All in One SEO"
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:144
-msgid "Set up titles, meta descriptions, sitemaps, and schema."
+msgid "Help people find your site on Google with better titles, descriptions and sitemaps."
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:150
 msgid "Contact form"
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:154
-msgid "WPForms Lite"
-msgstr ""
-
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:158
-msgid "Drag-and-drop contact form builder."
+msgid "Add a contact form to any page by dragging fields into place."
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:161
@@ -4275,14 +4155,74 @@ msgid "WP Mail SMTP"
 msgstr ""
 
 #: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:165
-msgid "Makes sure the emails your contact form sends actually get delivered."
+msgid "Make sure the emails your forms send reach the inbox, not spam."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:233
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:171
+msgid "Spam protection"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:175
+msgid "ActiveLayer Anti-Spam"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:179
+msgid "Stop spam in your forms and comments without making visitors solve a CAPTCHA."
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:185
+msgid "Backups and migration"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:189
+msgid "Duplicator"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:193
+msgid "Back up your site and move it to a new host or domain."
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:199
+msgid "Cookie consent"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:203
+msgid "WPConsent"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:207
+msgid "Show a cookie banner and block tracking until visitors agree, for GDPR and CCPA."
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:213
+msgid "AI assistants"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:217
+msgid "WPVibe"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:221
+msgid "Connect Claude, ChatGPT or Cursor to your site so they can manage it."
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:227
+msgid "Translation"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:231, inc/dashboard/setup-checklist/config/promotions.php:198
+msgid "Universally"
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:235
+msgid "Translate your site into other languages."
+msgstr ""
+
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:324
 msgid "Plugin recommendations retrieved."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:255
+#: inc/abilities/groups/class-sydney-abilities-plugin-recommendations.php:346
 msgid "That plugin is not in the recommendations catalog. Call sydney/get-plugin-recommendations for installable slugs."
 msgstr ""
 
@@ -4458,23 +4398,23 @@ msgstr ""
 msgid "Enable/disable the sidebar and set its side per context. Send a \"contexts\" map keyed by context (\"archive\" or a public post-type slug); each value is an object with optional \"enabled\" (boolean) and \"position\" (\"left\" or \"right\"). Omitted contexts and omitted fields are left unchanged. Unknown keys or invalid values are reported in ignored[]."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-sidebars.php:150
+#: inc/abilities/groups/class-sydney-abilities-sidebars.php:151
 msgid "Blog / archive listings"
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-sidebars.php:195
+#: inc/abilities/groups/class-sydney-abilities-sidebars.php:196
 msgid "Sidebar layout retrieved."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-sidebars.php:216
+#: inc/abilities/groups/class-sydney-abilities-sidebars.php:217
 msgid "Provide a \"contexts\" map keyed by context (e.g. \"archive\", \"post\", \"page\")."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-sidebars.php:278
+#: inc/abilities/groups/class-sydney-abilities-sidebars.php:279
 msgid "No valid sidebar contexts were provided; nothing was changed."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-sidebars.php:286
+#: inc/abilities/groups/class-sydney-abilities-sidebars.php:287
 msgid "Sidebar layout updated."
 msgstr ""
 
@@ -4619,31 +4559,31 @@ msgstr ""
 msgid "Set body/headings fonts, style extras, and responsive font sizes. Any field may be omitted to leave it unchanged. Call sydney/get-typography first to see current values. Unknown keys or invalid values are skipped and returned in data.ignored — they do not fail the call."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-typography.php:288
+#: inc/abilities/groups/class-sydney-abilities-typography.php:293
 msgid "Typography retrieved."
 msgstr ""
 
 #. translators: %d: number of pairs.
-#: inc/abilities/groups/class-sydney-abilities-typography.php:313
+#: inc/abilities/groups/class-sydney-abilities-typography.php:318
 msgid "%d typography pair available."
 msgid_plural "%d typography pairs available."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/abilities/groups/class-sydney-abilities-typography.php:335
+#: inc/abilities/groups/class-sydney-abilities-typography.php:340
 msgid "Unknown pair_id. Call sydney/list-typography-pairs for valid ids."
 msgstr ""
 
 #. translators: %s: typography pair label.
-#: inc/abilities/groups/class-sydney-abilities-typography.php:365
+#: inc/abilities/groups/class-sydney-abilities-typography.php:370
 msgid "Applied the \"%s\" typography pair."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-typography.php:511
+#: inc/abilities/groups/class-sydney-abilities-typography.php:522
 msgid "No valid typography fields were provided."
 msgstr ""
 
-#: inc/abilities/groups/class-sydney-abilities-typography.php:518
+#: inc/abilities/groups/class-sydney-abilities-typography.php:529
 msgid "Typography updated."
 msgstr ""
 
@@ -4707,7 +4647,7 @@ msgstr ""
 msgid "Created page \"%1$s\" from %2$d patterns."
 msgstr ""
 
-#: inc/customizer/controls/class_sydney_tab_control.php:41, inc/modules/hf-builder/class-header-footer-builder.php:1594
+#: inc/customizer/controls/class_sydney_tab_control.php:41, inc/modules/hf-builder/class-header-footer-builder.php:1630
 msgid "Style"
 msgstr ""
 
@@ -4719,7 +4659,7 @@ msgstr ""
 msgid "Header alignment"
 msgstr ""
 
-#: inc/customizer/options/blog-single.php:69, inc/customizer/options/blog.php:371, inc/customizer/options/footer.php:163, inc/modules/hf-builder/class-header-footer-builder.php:1605, inc/modules/hf-builder/components/footer/columns/customize-options.php:118, inc/modules/hf-builder/components/header/columns/customize-options.php:120
+#: inc/customizer/options/blog-single.php:69, inc/customizer/options/blog.php:371, inc/customizer/options/footer.php:163, inc/modules/hf-builder/class-header-footer-builder.php:1641, inc/modules/hf-builder/components/footer/columns/customize-options.php:118, inc/modules/hf-builder/components/header/columns/customize-options.php:120
 msgid "Middle"
 msgstr ""
 
@@ -4859,7 +4799,7 @@ msgstr ""
 msgid "Covers"
 msgstr ""
 
-#: inc/customizer/options/blog.php:146, inc/modules/hf-builder/components/footer/row/customize-options.php:139, inc/modules/hf-builder/components/header/row/customize-options.php:154
+#: inc/customizer/options/blog.php:146, inc/modules/hf-builder/components/footer/row/customize-options.php:141, inc/modules/hf-builder/components/header/row/customize-options.php:154
 msgid "Columns"
 msgstr ""
 
@@ -4911,11 +4851,11 @@ msgstr ""
 msgid "Vertical alignment"
 msgstr ""
 
-#: inc/customizer/options/blog.php:370, inc/customizer/options/footer.php:162, inc/modules/hf-builder/class-header-footer-builder.php:1604, inc/customizer/controls/dimensions/class_sydney_dimensions_control.php:59, inc/modules/hf-builder/components/footer/columns/customize-options.php:117, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:168, inc/modules/hf-builder/components/footer/row/customize-options.php:358, inc/modules/hf-builder/components/header/columns/customize-options.php:119, inc/modules/hf-builder/components/header/header-builder/customize-options.php:309, inc/modules/hf-builder/components/header/row/customize-options.php:429
+#: inc/customizer/options/blog.php:370, inc/customizer/options/footer.php:162, inc/modules/hf-builder/class-header-footer-builder.php:1640, inc/customizer/controls/dimensions/class_sydney_dimensions_control.php:59, inc/modules/hf-builder/components/footer/columns/customize-options.php:117, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:168, inc/modules/hf-builder/components/footer/row/customize-options.php:361, inc/modules/hf-builder/components/header/columns/customize-options.php:119, inc/modules/hf-builder/components/header/header-builder/customize-options.php:309, inc/modules/hf-builder/components/header/row/customize-options.php:429
 msgid "Top"
 msgstr ""
 
-#: inc/customizer/options/blog.php:372, inc/customizer/options/footer.php:164, inc/customizer/options/header.php:537, inc/modules/hf-builder/class-header-footer-builder.php:1606, inc/customizer/controls/dimensions/class_sydney_dimensions_control.php:61, inc/modules/hf-builder/components/footer/columns/customize-options.php:119, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:170, inc/modules/hf-builder/components/footer/row/customize-options.php:360, inc/modules/hf-builder/components/header/columns/customize-options.php:121, inc/modules/hf-builder/components/header/header-builder/customize-options.php:311, inc/modules/hf-builder/components/header/row/customize-options.php:431
+#: inc/customizer/options/blog.php:372, inc/customizer/options/footer.php:164, inc/customizer/options/header.php:537, inc/modules/hf-builder/class-header-footer-builder.php:1642, inc/customizer/controls/dimensions/class_sydney_dimensions_control.php:61, inc/modules/hf-builder/components/footer/columns/customize-options.php:119, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:170, inc/modules/hf-builder/components/footer/row/customize-options.php:363, inc/modules/hf-builder/components/header/columns/customize-options.php:121, inc/modules/hf-builder/components/header/header-builder/customize-options.php:311, inc/modules/hf-builder/components/header/row/customize-options.php:431
 msgid "Bottom"
 msgstr ""
 
@@ -4987,7 +4927,7 @@ msgstr ""
 msgid "Global colors"
 msgstr ""
 
-#: inc/customizer/options/colors.php:121, inc/customizer/options/colors.php:506, inc/customizer/options/footer.php:224, inc/customizer/options/footer.php:712, inc/customizer/options/general.php:459, inc/customizer/options/general.php:774, inc/customizer/options/general.php:880, inc/customizer/options/header-mobile.php:351, inc/customizer/options/header-mobile.php:453, inc/customizer/options/header.php:747, inc/customizer/options/woocommerce.php:937, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:97, inc/modules/hf-builder/components/header/header-builder/customize-options.php:238
+#: inc/customizer/options/colors.php:121, inc/customizer/options/colors.php:508, inc/customizer/options/footer.php:224, inc/customizer/options/footer.php:712, inc/customizer/options/general.php:459, inc/customizer/options/general.php:774, inc/customizer/options/general.php:880, inc/customizer/options/header-mobile.php:351, inc/customizer/options/header-mobile.php:455, inc/customizer/options/header.php:747, inc/customizer/options/woocommerce.php:937, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:97, inc/modules/hf-builder/components/header/header-builder/customize-options.php:238
 msgid "Background color"
 msgstr ""
 
@@ -4999,95 +4939,95 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: inc/customizer/options/colors.php:198
+#: inc/customizer/options/colors.php:199
 msgid "Content links"
 msgstr ""
 
-#: inc/customizer/options/colors.php:229
+#: inc/customizer/options/colors.php:231
 msgid "Content links hover"
 msgstr ""
 
-#: inc/customizer/options/colors.php:249, inc/customizer/options/typography.php:14, inc/customizer/style-book/class-sydney-style-book.php:421
+#: inc/customizer/options/colors.php:251, inc/customizer/options/typography.php:14, inc/customizer/style-book/class-sydney-style-book.php:428
 msgid "Headings"
 msgstr ""
 
-#: inc/customizer/options/colors.php:277, inc/customizer/options/typography.php:151, inc/customizer/style-book/class-sydney-style-book.php:424
+#: inc/customizer/options/colors.php:279, inc/customizer/options/typography.php:171, inc/customizer/style-book/class-sydney-style-book.php:431
 msgid "Heading 1"
 msgstr ""
 
-#: inc/customizer/options/colors.php:307, inc/customizer/options/typography.php:203, inc/customizer/style-book/class-sydney-style-book.php:429
+#: inc/customizer/options/colors.php:309, inc/customizer/options/typography.php:223, inc/customizer/style-book/class-sydney-style-book.php:436
 msgid "Heading 2"
 msgstr ""
 
-#: inc/customizer/options/colors.php:337, inc/customizer/options/typography.php:254, inc/customizer/style-book/class-sydney-style-book.php:434
+#: inc/customizer/options/colors.php:339, inc/customizer/options/typography.php:274, inc/customizer/style-book/class-sydney-style-book.php:441
 msgid "Heading 3"
 msgstr ""
 
-#: inc/customizer/options/colors.php:367, inc/customizer/options/typography.php:305, inc/customizer/style-book/class-sydney-style-book.php:439
+#: inc/customizer/options/colors.php:369, inc/customizer/options/typography.php:325, inc/customizer/style-book/class-sydney-style-book.php:446
 msgid "Heading 4"
 msgstr ""
 
-#: inc/customizer/options/colors.php:397, inc/customizer/options/typography.php:356, inc/customizer/style-book/class-sydney-style-book.php:444
+#: inc/customizer/options/colors.php:399, inc/customizer/options/typography.php:376, inc/customizer/style-book/class-sydney-style-book.php:451
 msgid "Heading 5"
 msgstr ""
 
-#: inc/customizer/options/colors.php:427, inc/customizer/options/typography.php:407, inc/customizer/style-book/class-sydney-style-book.php:449
+#: inc/customizer/options/colors.php:429, inc/customizer/options/typography.php:427, inc/customizer/style-book/class-sydney-style-book.php:456
 msgid "Heading 6"
 msgstr ""
 
-#: inc/customizer/options/colors.php:447
+#: inc/customizer/options/colors.php:449
 msgid "Form fields"
 msgstr ""
 
-#: inc/customizer/options/colors.php:475, inc/customizer/options/footer.php:744, inc/customizer/options/header-mobile.php:383, inc/customizer/options/header.php:812, inc/modules/hf-builder/components/header/menu/customize-options.php:189
+#: inc/customizer/options/colors.php:477, inc/customizer/options/footer.php:744, inc/customizer/options/header-mobile.php:383, inc/customizer/options/header.php:812, inc/modules/hf-builder/components/header/menu/customize-options.php:189
 msgid "Text color"
 msgstr ""
 
-#: inc/customizer/options/colors.php:537, inc/customizer/options/header.php:1169, inc/customizer/options/woocommerce.php:899, inc/customizer/style-book/class-sydney-style-book.php:255
+#: inc/customizer/options/colors.php:539, inc/customizer/options/header.php:1170, inc/customizer/options/woocommerce.php:899, inc/customizer/style-book/class-sydney-style-book.php:262
 msgid "Border color"
 msgstr ""
 
-#: inc/customizer/options/colors.php:568
+#: inc/customizer/options/colors.php:570
 msgid "Placeholder color"
 msgstr ""
 
-#: inc/customizer/options/colors.php:609
+#: inc/customizer/options/colors.php:611
 msgid "Menu background"
 msgstr ""
 
-#: inc/customizer/options/colors.php:629
+#: inc/customizer/options/colors.php:631
 msgid "Site title"
 msgstr ""
 
-#: inc/customizer/options/colors.php:649
+#: inc/customizer/options/colors.php:651
 msgid "Site description"
 msgstr ""
 
-#: inc/customizer/options/colors.php:669
+#: inc/customizer/options/colors.php:671
 msgid "Top level menu items"
 msgstr ""
 
-#: inc/customizer/options/colors.php:687, inc/customizer/options/header.php:1004
+#: inc/customizer/options/colors.php:689, inc/customizer/options/header.php:1005
 msgid "Menu items hover"
 msgstr ""
 
-#: inc/customizer/options/colors.php:706
+#: inc/customizer/options/colors.php:708
 msgid "Sub-menu items"
 msgstr ""
 
-#: inc/customizer/options/colors.php:724
+#: inc/customizer/options/colors.php:726
 msgid "Sub-menu background"
 msgstr ""
 
-#: inc/customizer/options/colors.php:742
+#: inc/customizer/options/colors.php:744
 msgid "Mobile menu button"
 msgstr ""
 
-#: inc/customizer/options/colors.php:786
+#: inc/customizer/options/colors.php:788
 msgid "Sidebar background"
 msgstr ""
 
-#: inc/customizer/options/colors.php:818
+#: inc/customizer/options/colors.php:820
 msgid "Sidebar color"
 msgstr ""
 
@@ -5127,11 +5067,11 @@ msgstr ""
 msgid "Container type"
 msgstr ""
 
-#: inc/customizer/options/footer.php:144, inc/customizer/options/footer.php:471, inc/customizer/options/footer.php:652, inc/customizer/options/footer.php:867, inc/customizer/options/header.php:336, inc/customizer/options/header.php:1187
+#: inc/customizer/options/footer.php:144, inc/customizer/options/footer.php:471, inc/customizer/options/footer.php:652, inc/customizer/options/footer.php:867, inc/customizer/options/header.php:336, inc/customizer/options/header.php:1188
 msgid "Full-width"
 msgstr ""
 
-#: inc/customizer/options/footer.php:177, inc/customizer/options/general.php:395, inc/modules/hf-builder/components/footer/button/customize-options.php:153, inc/modules/hf-builder/components/footer/copyright/customize-options.php:95, inc/modules/hf-builder/components/footer/html/customize-options.php:161, inc/modules/hf-builder/components/footer/social/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:100, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:99, inc/modules/hf-builder/components/header/button/customize-options.php:121, inc/modules/hf-builder/components/header/contact-info/customize-options.php:132, inc/modules/hf-builder/components/header/html/customize-options.php:190, inc/modules/hf-builder/components/header/logo/customize-options.php:183, inc/modules/hf-builder/components/header/menu/customize-options.php:130, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:99, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:105, inc/modules/hf-builder/components/header/search/customize-options.php:99, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:119, inc/modules/hf-builder/components/header/social/customize-options.php:101, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:106
+#: inc/customizer/options/footer.php:177, inc/customizer/options/general.php:395, inc/modules/hf-builder/components/footer/button/customize-options.php:153, inc/modules/hf-builder/components/footer/copyright/customize-options.php:96, inc/modules/hf-builder/components/footer/html/customize-options.php:161, inc/modules/hf-builder/components/footer/social/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:99, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:100, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:99, inc/modules/hf-builder/components/header/button/customize-options.php:121, inc/modules/hf-builder/components/header/contact-info/customize-options.php:132, inc/modules/hf-builder/components/header/html/customize-options.php:190, inc/modules/hf-builder/components/header/logo/customize-options.php:183, inc/modules/hf-builder/components/header/menu/customize-options.php:130, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:99, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:105, inc/modules/hf-builder/components/header/search/customize-options.php:99, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:119, inc/modules/hf-builder/components/header/social/customize-options.php:101, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:106
 msgid "Visibility"
 msgstr ""
 
@@ -5235,7 +5175,7 @@ msgstr ""
 msgid "Add new"
 msgstr ""
 
-#: inc/customizer/options/footer.php:774, inc/customizer/options/general.php:702, inc/customizer/options/header-mobile.php:534, inc/customizer/options/typography.php:178, inc/customizer/options/typography.php:229, inc/customizer/options/typography.php:280, inc/customizer/options/typography.php:331, inc/customizer/options/typography.php:382, inc/customizer/options/typography.php:433, inc/customizer/options/typography.php:619
+#: inc/customizer/options/footer.php:774, inc/customizer/options/general.php:702, inc/customizer/options/header-mobile.php:536, inc/customizer/options/typography.php:198, inc/customizer/options/typography.php:249, inc/customizer/options/typography.php:300, inc/customizer/options/typography.php:351, inc/customizer/options/typography.php:402, inc/customizer/options/typography.php:453, inc/customizer/options/typography.php:639
 msgid "Font size"
 msgstr ""
 
@@ -5347,7 +5287,7 @@ msgstr ""
 msgid "Icon size"
 msgstr ""
 
-#: inc/customizer/options/general.php:561, inc/customizer/options/header.php:1108, inc/modules/hf-builder/class-header-footer-builder.php:1599, inc/modules/hf-builder/components/footer/columns/customize-options.php:305, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:232, inc/modules/hf-builder/components/footer/row/customize-options.php:477, inc/modules/hf-builder/components/header/columns/customize-options.php:311, inc/modules/hf-builder/components/header/header-builder/customize-options.php:373, inc/modules/hf-builder/components/header/row/customize-options.php:548
+#: inc/customizer/options/general.php:561, inc/customizer/options/header.php:1109, inc/modules/hf-builder/class-header-footer-builder.php:1635, inc/modules/hf-builder/components/footer/columns/customize-options.php:305, inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:232, inc/modules/hf-builder/components/footer/row/customize-options.php:480, inc/modules/hf-builder/components/header/columns/customize-options.php:311, inc/modules/hf-builder/components/header/header-builder/customize-options.php:373, inc/modules/hf-builder/components/header/row/customize-options.php:548
 msgid "Padding"
 msgstr ""
 
@@ -5359,7 +5299,7 @@ msgstr ""
 msgid "Left/Right padding"
 msgstr ""
 
-#: inc/customizer/options/general.php:727, inc/customizer/options/header.php:1263, inc/customizer/options/typography.php:112, inc/customizer/options/typography.php:553
+#: inc/customizer/options/general.php:727, inc/customizer/options/header.php:1264, inc/customizer/options/typography.php:132, inc/customizer/options/typography.php:573
 msgid "Text transform"
 msgstr ""
 
@@ -5367,11 +5307,11 @@ msgstr ""
 msgid "Default state"
 msgstr ""
 
-#: inc/customizer/options/general.php:804, inc/customizer/options/general.php:910, inc/modules/hf-builder/components/footer/button/customize-options.php:241, inc/modules/hf-builder/components/footer/copyright/customize-options.php:126, inc/modules/hf-builder/components/footer/html/customize-options.php:192, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:151, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:151, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:152, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:151, inc/modules/hf-builder/components/header/button/customize-options.php:287, inc/modules/hf-builder/components/header/button/customize-options.php:502, inc/modules/hf-builder/components/header/contact-info/customize-options.php:209, inc/modules/hf-builder/components/header/contact-info/customize-options.php:298, inc/modules/hf-builder/components/header/html/customize-options.php:221, inc/modules/hf-builder/components/header/html/customize-options.php:296, inc/modules/hf-builder/components/header/menu/customize-options.php:388, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:144, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:158, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:266
+#: inc/customizer/options/general.php:804, inc/customizer/options/general.php:910, inc/modules/hf-builder/components/footer/button/customize-options.php:257, inc/modules/hf-builder/components/footer/copyright/customize-options.php:127, inc/modules/hf-builder/components/footer/html/customize-options.php:192, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:151, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:151, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:152, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:151, inc/modules/hf-builder/components/header/button/customize-options.php:287, inc/modules/hf-builder/components/header/button/customize-options.php:502, inc/modules/hf-builder/components/header/contact-info/customize-options.php:209, inc/modules/hf-builder/components/header/contact-info/customize-options.php:298, inc/modules/hf-builder/components/header/html/customize-options.php:221, inc/modules/hf-builder/components/header/html/customize-options.php:296, inc/modules/hf-builder/components/header/menu/customize-options.php:388, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:144, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:158, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:266
 msgid "Text Color"
 msgstr ""
 
-#: inc/customizer/options/general.php:834, inc/customizer/options/general.php:940, inc/modules/hf-builder/components/footer/button/customize-options.php:274, inc/modules/hf-builder/components/header/button/customize-options.php:351, inc/modules/hf-builder/components/header/button/customize-options.php:569
+#: inc/customizer/options/general.php:834, inc/customizer/options/general.php:940, inc/modules/hf-builder/components/footer/button/customize-options.php:306, inc/modules/hf-builder/components/header/button/customize-options.php:351, inc/modules/hf-builder/components/header/button/customize-options.php:569
 msgid "Border Color"
 msgstr ""
 
@@ -5403,7 +5343,7 @@ msgstr ""
 msgid "Enable sticky header on mobiles"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:76, inc/customizer/options/header.php:268, inc/customizer/options/layouts.php:35, inc/customizer/options/woocommerce.php:59, inc/customizer/options/woocommerce.php:373, inc/customizer/options/woocommerce.php:478, inc/customizer/options/woocommerce.php:571, inc/customizer/options/woocommerce.php:641, inc/integrations/learndash/customize.php:18, inc/modules/hf-builder/components/footer/button/customize-options.php:299, inc/modules/hf-builder/components/footer/copyright/customize-options.php:180, inc/modules/hf-builder/components/footer/html/customize-options.php:246, inc/modules/hf-builder/components/footer/social/customize-options.php:163, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:205, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:205, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:206, inc/modules/hf-builder/components/header/button/customize-options.php:611, inc/modules/hf-builder/components/header/contact-info/customize-options.php:324, inc/modules/hf-builder/components/header/header-builder/customize-options.php:495, inc/modules/hf-builder/components/header/header-builder/customize-options.php:541, inc/modules/hf-builder/components/header/html/customize-options.php:352, inc/modules/hf-builder/components/header/logo/customize-options.php:285, inc/modules/hf-builder/components/header/menu/customize-options.php:546, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:151, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:218, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:202, inc/modules/hf-builder/components/header/search/customize-options.php:251, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:347, inc/modules/hf-builder/components/header/social/customize-options.php:220, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:263
+#: inc/customizer/options/header-mobile.php:76, inc/customizer/options/header.php:268, inc/customizer/options/layouts.php:35, inc/customizer/options/woocommerce.php:59, inc/customizer/options/woocommerce.php:373, inc/customizer/options/woocommerce.php:478, inc/customizer/options/woocommerce.php:571, inc/customizer/options/woocommerce.php:641, inc/integrations/learndash/customize.php:18, inc/modules/hf-builder/components/footer/button/customize-options.php:331, inc/modules/hf-builder/components/footer/copyright/customize-options.php:213, inc/modules/hf-builder/components/footer/html/customize-options.php:246, inc/modules/hf-builder/components/footer/social/customize-options.php:163, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:205, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:205, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:206, inc/modules/hf-builder/components/header/button/customize-options.php:611, inc/modules/hf-builder/components/header/contact-info/customize-options.php:324, inc/modules/hf-builder/components/header/header-builder/customize-options.php:495, inc/modules/hf-builder/components/header/header-builder/customize-options.php:541, inc/modules/hf-builder/components/header/html/customize-options.php:352, inc/modules/hf-builder/components/header/logo/customize-options.php:285, inc/modules/hf-builder/components/header/menu/customize-options.php:546, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:151, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:218, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:202, inc/modules/hf-builder/components/header/search/customize-options.php:251, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:347, inc/modules/hf-builder/components/header/social/customize-options.php:220, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:263
 msgid "Layout"
 msgstr ""
 
@@ -5443,7 +5383,7 @@ msgstr ""
 msgid "Link alignment"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:264, inc/customizer/options/header-mobile.php:579
+#: inc/customizer/options/header-mobile.php:264, inc/customizer/options/header-mobile.php:581
 msgid "Link separator"
 msgstr ""
 
@@ -5467,19 +5407,19 @@ msgstr ""
 msgid "Offcanvas menu"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:516
+#: inc/customizer/options/header-mobile.php:518
 msgid "Submenu items color"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:556
+#: inc/customizer/options/header-mobile.php:558
 msgid "Submenu font size"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:595
+#: inc/customizer/options/header-mobile.php:597
 msgid "Separator size"
 msgstr ""
 
-#: inc/customizer/options/header-mobile.php:632
+#: inc/customizer/options/header-mobile.php:634
 msgid "Separator color"
 msgstr ""
 
@@ -5583,55 +5523,55 @@ msgstr ""
 msgid "Text color (sticky)"
 msgstr ""
 
-#: inc/customizer/options/header.php:876
+#: inc/customizer/options/header.php:877
 msgid "Bottom row background color"
 msgstr ""
 
-#: inc/customizer/options/header.php:909
+#: inc/customizer/options/header.php:910
 msgid "Bottom row text color"
 msgstr ""
 
-#: inc/customizer/options/header.php:942
+#: inc/customizer/options/header.php:943
 msgid "Submenu background"
 msgstr ""
 
-#: inc/customizer/options/header.php:974
+#: inc/customizer/options/header.php:975
 msgid "Submenu color"
 msgstr ""
 
-#: inc/customizer/options/header.php:1036
+#: inc/customizer/options/header.php:1037
 msgid "Submenu items hover"
 msgstr ""
 
-#: inc/customizer/options/header.php:1068
+#: inc/customizer/options/header.php:1069
 msgid "Search bar background color"
 msgstr ""
 
-#: inc/customizer/options/header.php:1086
+#: inc/customizer/options/header.php:1087
 msgid "Icons size"
 msgstr ""
 
-#: inc/customizer/options/header.php:1130
+#: inc/customizer/options/header.php:1131
 msgid "Bottom row padding"
 msgstr ""
 
-#: inc/customizer/options/header.php:1153, inc/customizer/options/woocommerce.php:872
+#: inc/customizer/options/header.php:1154, inc/customizer/options/woocommerce.php:872
 msgid "Border size"
 msgstr ""
 
-#: inc/customizer/options/header.php:1183
+#: inc/customizer/options/header.php:1184
 msgid "Border width"
 msgstr ""
 
-#: inc/customizer/options/header.php:1204
+#: inc/customizer/options/header.php:1205
 msgid "Top-level menu items"
 msgstr ""
 
-#: inc/customizer/options/header.php:1224
+#: inc/customizer/options/header.php:1225
 msgid "Enable top-level menu items typography options"
 msgstr ""
 
-#: inc/customizer/options/header.php:1283
+#: inc/customizer/options/header.php:1284
 msgid "Menu Items Font size"
 msgstr ""
 
@@ -5852,31 +5792,35 @@ msgstr ""
 msgid "For more information on how to improve your website's performance, please read our %1$sPerformance Guide%2$s."
 msgstr ""
 
-#: inc/customizer/options/typography.php:51, inc/customizer/options/typography.php:492
+#: inc/customizer/options/typography.php:51, inc/customizer/options/typography.php:512
 msgid "Font style"
 msgstr ""
 
-#: inc/customizer/options/typography.php:54, inc/customizer/options/typography.php:495
+#: inc/customizer/options/typography.php:54, inc/customizer/options/typography.php:515
 msgid "Italic"
 msgstr ""
 
-#: inc/customizer/options/typography.php:55, inc/customizer/options/typography.php:496
+#: inc/customizer/options/typography.php:55, inc/customizer/options/typography.php:516
 msgid "Oblique"
 msgstr ""
 
-#: inc/customizer/options/typography.php:67, inc/customizer/options/typography.php:508
+#: inc/customizer/options/typography.php:67, inc/customizer/options/typography.php:528
 msgid "Line height"
 msgstr ""
 
-#: inc/customizer/options/typography.php:89, inc/customizer/options/typography.php:530
+#: inc/customizer/options/typography.php:89, inc/customizer/options/typography.php:550
 msgid "Letter spacing"
 msgstr ""
 
-#: inc/customizer/options/typography.php:132, inc/customizer/options/typography.php:573
+#: inc/customizer/options/typography.php:114
+msgid "Letter spacing unit"
+msgstr ""
+
+#: inc/customizer/options/typography.php:152, inc/customizer/options/typography.php:593
 msgid "Text decoration"
 msgstr ""
 
-#: inc/customizer/options/typography.php:456, inc/customizer/options/typography.php:592
+#: inc/customizer/options/typography.php:476, inc/customizer/options/typography.php:612
 msgid "Body"
 msgstr ""
 
@@ -6288,196 +6232,240 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:183
+#: inc/customizer/style-book/class-sydney-style-book.php:190
 msgid "Style Book"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:184
+#: inc/customizer/style-book/class-sydney-style-book.php:191
 msgid "An interactive visual guide of the theme's base styles."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:194, inc/customizer/style-book/class-sydney-style-book.php:475
+#: inc/customizer/style-book/class-sydney-style-book.php:198, inc/customizer/style-book/class-sydney-style-book.php:382
+msgid "Global Colors"
+msgstr ""
+
+#: inc/customizer/style-book/class-sydney-style-book.php:201, inc/customizer/style-book/class-sydney-style-book.php:482
 msgid "Media"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:195, inc/customizer/style-book/class-sydney-style-book.php:499
+#: inc/customizer/style-book/class-sydney-style-book.php:202, inc/customizer/style-book/class-sydney-style-book.php:506
 msgid "Forms"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:196, inc/customizer/style-book/class-sydney-style-book.php:528
+#: inc/customizer/style-book/class-sydney-style-book.php:203, inc/customizer/style-book/class-sydney-style-book.php:535
 msgid "Lists"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:197, inc/customizer/style-book/class-sydney-style-book.php:561
+#: inc/customizer/style-book/class-sydney-style-book.php:204, inc/customizer/style-book/class-sydney-style-book.php:568
 msgid "Tables"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:198, inc/customizer/style-book/class-sydney-style-book.php:610
+#: inc/customizer/style-book/class-sydney-style-book.php:205, inc/customizer/style-book/class-sydney-style-book.php:617
 msgid "Quotes"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:226
+#: inc/customizer/style-book/class-sydney-style-book.php:233
 msgid "Color 1"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:227
+#: inc/customizer/style-book/class-sydney-style-book.php:234
 msgid "Primary color, used for accents, buttons, etc."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:230
+#: inc/customizer/style-book/class-sydney-style-book.php:237
 msgid "Color 2"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:231
+#: inc/customizer/style-book/class-sydney-style-book.php:238
 msgid "Hover color"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:234
+#: inc/customizer/style-book/class-sydney-style-book.php:241
 msgid "Color 3"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:235
+#: inc/customizer/style-book/class-sydney-style-book.php:242
 msgid "Body text color"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:238
+#: inc/customizer/style-book/class-sydney-style-book.php:245
 msgid "Color 4"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:239
+#: inc/customizer/style-book/class-sydney-style-book.php:246
 msgid "General headings color"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:242
+#: inc/customizer/style-book/class-sydney-style-book.php:249
 msgid "Color 5"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:243
+#: inc/customizer/style-book/class-sydney-style-book.php:250
 msgid "Used for smaller text, like post meta"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:246
+#: inc/customizer/style-book/class-sydney-style-book.php:253
 msgid "Color 6"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:247
+#: inc/customizer/style-book/class-sydney-style-book.php:254
 msgid "Dark backgrounds, like the header & footer"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:250
+#: inc/customizer/style-book/class-sydney-style-book.php:257
 msgid "Color 7"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:251
+#: inc/customizer/style-book/class-sydney-style-book.php:258
 msgid "Light backgrounds"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:254
+#: inc/customizer/style-book/class-sydney-style-book.php:261
 msgid "Color 8"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:258
+#: inc/customizer/style-book/class-sydney-style-book.php:265
 msgid "Color 9"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:259
+#: inc/customizer/style-book/class-sydney-style-book.php:266
 msgid "Site background color"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:454
+#: inc/customizer/style-book/class-sydney-style-book.php:461
 msgid "Body Text"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:481
+#: inc/customizer/style-book/class-sydney-style-book.php:488
 msgid "Media Image"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:482
+#: inc/customizer/style-book/class-sydney-style-book.php:489
 msgid "Image Caption"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:501
+#: inc/customizer/style-book/class-sydney-style-book.php:508
 msgid "Style forms with Sydney Pro's HTML Designer."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:508
+#: inc/customizer/style-book/class-sydney-style-book.php:515
 msgid "Your Name"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:509
+#: inc/customizer/style-book/class-sydney-style-book.php:516
 msgid "Your Email"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:510
+#: inc/customizer/style-book/class-sydney-style-book.php:517
 msgid "Your Message"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:511
+#: inc/customizer/style-book/class-sydney-style-book.php:518
 msgid "Submit"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:530
+#: inc/customizer/style-book/class-sydney-style-book.php:537
 msgid "Style lists with Sydney Pro's HTML Designer."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:537, inc/customizer/style-book/class-sydney-style-book.php:542
+#: inc/customizer/style-book/class-sydney-style-book.php:544, inc/customizer/style-book/class-sydney-style-book.php:549
 msgid "List Item 1"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:538, inc/customizer/style-book/class-sydney-style-book.php:543
+#: inc/customizer/style-book/class-sydney-style-book.php:545, inc/customizer/style-book/class-sydney-style-book.php:550
 msgid "List Item 2"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:539, inc/customizer/style-book/class-sydney-style-book.php:544
+#: inc/customizer/style-book/class-sydney-style-book.php:546, inc/customizer/style-book/class-sydney-style-book.php:551
 msgid "List Item 3"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:563
+#: inc/customizer/style-book/class-sydney-style-book.php:570
 msgid "Style tables with Sydney Pro's HTML Designer."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:572
+#: inc/customizer/style-book/class-sydney-style-book.php:579
 msgid "Table Heading 1"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:573
+#: inc/customizer/style-book/class-sydney-style-book.php:580
 msgid "Table Heading 2"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:574
+#: inc/customizer/style-book/class-sydney-style-book.php:581
 msgid "Table Heading 3"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:579, inc/customizer/style-book/class-sydney-style-book.php:584, inc/customizer/style-book/class-sydney-style-book.php:589
+#: inc/customizer/style-book/class-sydney-style-book.php:586, inc/customizer/style-book/class-sydney-style-book.php:591, inc/customizer/style-book/class-sydney-style-book.php:596
 msgid "Table Data 1"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:580, inc/customizer/style-book/class-sydney-style-book.php:585, inc/customizer/style-book/class-sydney-style-book.php:590
+#: inc/customizer/style-book/class-sydney-style-book.php:587, inc/customizer/style-book/class-sydney-style-book.php:592, inc/customizer/style-book/class-sydney-style-book.php:597
 msgid "Table Data 2"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:581, inc/customizer/style-book/class-sydney-style-book.php:586, inc/customizer/style-book/class-sydney-style-book.php:591
+#: inc/customizer/style-book/class-sydney-style-book.php:588, inc/customizer/style-book/class-sydney-style-book.php:593, inc/customizer/style-book/class-sydney-style-book.php:598
 msgid "Table Data 3"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:612
+#: inc/customizer/style-book/class-sydney-style-book.php:619
 msgid "Style quotes with Sydney Pro's HTML Designer."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:619
+#: inc/customizer/style-book/class-sydney-style-book.php:626
 msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porttitor dui et gravida hendrerit."
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:620
+#: inc/customizer/style-book/class-sydney-style-book.php:627
 msgid "Author Name"
 msgstr ""
 
-#: inc/customizer/style-book/class-sydney-style-book.php:655
+#: inc/customizer/style-book/class-sydney-style-book.php:662
 msgid "Requires HTML Designer module to be active."
 msgstr ""
 
 #: inc/customizer/upsell/class-customize.php:76
 msgid "View Pro Features"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-admin.php:84
+msgid "You are not allowed to dismiss this checklist."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:127, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:136, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:160
+msgid "Installed"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:190, inc/dashboard/setup-checklist/config/theme.php:18
+msgid "Upgrade"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:213
+msgid "PRO"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:226
+msgid "View Module"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:247
+msgid "View All Modules"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:262, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:280
+msgid "Activate Merchant"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:262, inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:280
+msgid "Install Merchant"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:299
+msgid "Activate Merchant Pro"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/class-setup-checklist-promotions.php:308
+msgid "Get Merchant Pro"
 msgstr ""
 
 #: inc/integrations/elementor/class-sydney-elementor-global-colors.php:113
@@ -6673,15 +6661,19 @@ msgstr ""
 msgid "%s is on. Switching to a theme other than Sydney turns the placeholder page off, and visitors will see your site."
 msgstr ""
 
-#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:580
+#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:266
+msgid "This site is not available."
+msgstr ""
+
+#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:647
 msgid "Down for maintenance. Please check back soon."
 msgstr ""
 
-#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:580
+#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:647
 msgid "Coming soon."
 msgstr ""
 
-#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:597, inc/modules/coming-soon/template-placeholder.php:41
+#: inc/modules/coming-soon/class-sydney-coming-soon-gate.php:664, inc/modules/coming-soon/template-placeholder.php:41
 msgid "Log in"
 msgstr ""
 
@@ -6959,45 +6951,45 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1226
+#: inc/modules/hf-builder/class-header-footer-builder.php:1227
 msgid "Close mobile menu"
 msgstr ""
 
 #. translators: %s: column number.
 #. translators: 1: column number.
-#: inc/modules/hf-builder/class-header-footer-builder.php:1589, inc/modules/hf-builder/components/footer/columns/customize-options.php:30, inc/modules/hf-builder/components/footer/row/customize-options.php:236, inc/modules/hf-builder/components/header/columns/customize-options.php:30, inc/modules/hf-builder/components/header/row/customize-options.php:273
+#: inc/modules/hf-builder/class-header-footer-builder.php:1625, inc/modules/hf-builder/components/footer/columns/customize-options.php:30, inc/modules/hf-builder/components/footer/row/customize-options.php:238, inc/modules/hf-builder/components/header/columns/customize-options.php:30, inc/modules/hf-builder/components/header/row/customize-options.php:273
 msgid "Column %s"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1595, inc/modules/hf-builder/components/footer/columns/customize-options.php:108, inc/modules/hf-builder/components/header/columns/customize-options.php:110
+#: inc/modules/hf-builder/class-header-footer-builder.php:1631, inc/modules/hf-builder/components/footer/columns/customize-options.php:108, inc/modules/hf-builder/components/header/columns/customize-options.php:110
 msgid "Vertical Alignment"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1596, inc/modules/hf-builder/components/footer/columns/customize-options.php:156, inc/modules/hf-builder/components/header/columns/customize-options.php:160
+#: inc/modules/hf-builder/class-header-footer-builder.php:1632, inc/modules/hf-builder/components/footer/columns/customize-options.php:156, inc/modules/hf-builder/components/header/columns/customize-options.php:160
 msgid "Inner Elements Layout"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1597, inc/modules/hf-builder/components/footer/columns/customize-options.php:203, inc/modules/hf-builder/components/header/columns/customize-options.php:209
+#: inc/modules/hf-builder/class-header-footer-builder.php:1633, inc/modules/hf-builder/components/footer/columns/customize-options.php:203, inc/modules/hf-builder/components/header/columns/customize-options.php:209
 msgid "Horizontal Alignment"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1598, inc/modules/hf-builder/components/footer/columns/customize-options.php:252, inc/modules/hf-builder/components/header/columns/customize-options.php:258
+#: inc/modules/hf-builder/class-header-footer-builder.php:1634, inc/modules/hf-builder/components/footer/columns/customize-options.php:252, inc/modules/hf-builder/components/header/columns/customize-options.php:258
 msgid "Elements Spacing"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1600, inc/modules/hf-builder/components/footer/columns/customize-options.php:356, inc/modules/hf-builder/components/footer/row/customize-options.php:528, inc/modules/hf-builder/components/header/columns/customize-options.php:362, inc/modules/hf-builder/components/header/row/customize-options.php:599
+#: inc/modules/hf-builder/class-header-footer-builder.php:1636, inc/modules/hf-builder/components/footer/columns/customize-options.php:356, inc/modules/hf-builder/components/footer/row/customize-options.php:531, inc/modules/hf-builder/components/header/columns/customize-options.php:362, inc/modules/hf-builder/components/header/row/customize-options.php:599
 msgid "Margin"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1609, inc/modules/hf-builder/components/footer/columns/customize-options.php:165, inc/modules/hf-builder/components/header/columns/customize-options.php:169
+#: inc/modules/hf-builder/class-header-footer-builder.php:1645, inc/modules/hf-builder/components/footer/columns/customize-options.php:165, inc/modules/hf-builder/components/header/columns/customize-options.php:169
 msgid "Stack"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1613, inc/modules/hf-builder/components/footer/columns/customize-options.php:212, inc/modules/hf-builder/components/header/columns/customize-options.php:218
+#: inc/modules/hf-builder/class-header-footer-builder.php:1649, inc/modules/hf-builder/components/footer/columns/customize-options.php:212, inc/modules/hf-builder/components/header/columns/customize-options.php:218
 msgid "Start"
 msgstr ""
 
-#: inc/modules/hf-builder/class-header-footer-builder.php:1615, inc/modules/hf-builder/components/footer/columns/customize-options.php:214, inc/modules/hf-builder/components/header/columns/customize-options.php:220
+#: inc/modules/hf-builder/class-header-footer-builder.php:1651, inc/modules/hf-builder/components/footer/columns/customize-options.php:214, inc/modules/hf-builder/components/header/columns/customize-options.php:220
 msgid "End"
 msgstr ""
 
@@ -7039,6 +7031,10 @@ msgstr ""
 
 #: inc/modules/pattern-library/class-sydney-pattern-library.php:257, inc/modules/pattern-library/class-sydney-pattern-library.php:466
 msgid "Contact"
+msgstr ""
+
+#: inc/modules/pattern-library/class-sydney-pattern-library.php:261
+msgid "Shop"
 msgstr ""
 
 #: inc/modules/pattern-library/class-sydney-pattern-library.php:907
@@ -7285,6 +7281,310 @@ msgstr ""
 
 #: inc/customizer/style-book/control/class-customizer-style-book.php:76
 msgid "Open Style Book"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:19
+msgid "Set Up The Basics"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:22
+msgid "Setup a Homepage"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:23
+msgid "Set a dedicated homepage so visitors land exactly where you want them."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:25
+msgid "Set Up Homepage"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:29, inc/dashboard/setup-checklist/config/actionable.php:32
+msgid "Review Pages"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:30
+msgid "Check that your key pages: About, Services, Contact are in place and ready."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:36
+msgid "Set Up a Contact Form"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:37
+msgid "Add a contact form so visitors can reach you directly. Set up spam protection and email notifications."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:39
+msgid "Install WPForms"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:45
+msgid "Set Up Navigation Menu"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:46
+msgid "Guide visitors to the right places with a clear, well-organized menu."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:48
+msgid "Set Up Menu"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:52, inc/dashboard/setup-checklist/config/actionable.php:55
+msgid "Customize Header"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:53
+msgid "Set the layout of your header, logo position, navigation, buttons, and more."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:59, inc/dashboard/setup-checklist/config/actionable.php:62
+msgid "Customize Footer"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:60
+msgid "Add social links, contact info, copyright text, or widgets to build a professional closing section."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:66
+msgid "Complete Your WooCommerce Onboarding"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:67
+msgid "Walk through WooCommerce setup to configure your store location, currency, and payment basics."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:69
+msgid "Complete Onboarding"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:82
+msgid "Design Your Site"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:85
+msgid "Update Your Brand Style Book"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:86
+msgid "Set your default colors, fonts, and design rules so every page looks consistent."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:88
+msgid "Update Style Book"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:92
+msgid "Setup Pages Layout"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:93
+msgid "Set the default layout for your inner pages, full width, sidebar left, or sidebar right."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:95
+msgid "Customize Pages"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:99
+msgid "Customize Shop Page"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:100
+msgid "Control how your product grid looks, columns, spacing, card style, and what information to display."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:102
+msgid "Customize Shop"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:107
+msgid "Customize Product Page"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:108
+msgid "Design your individual product page, layout, image gallery style, add-to-cart placement, and more."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:110
+msgid "Customize Product"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:115
+msgid "Customize Cart Page"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:116
+msgid "Style your cart page to match your store design and reduce drop-off before checkout."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:118
+msgid "Customize Cart"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:123
+msgid "Customize Blog Options"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:124
+msgid "Control how your blog posts appear: layout, style, width, and more."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:126
+msgid "Customize Blog"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:132
+msgid "Setup Site Performance"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:135
+msgid "Enable Site Backup"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:136
+msgid "Set up automatic backups so your site is always recoverable if something goes wrong."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:138
+msgid "Install Duplicator"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:144
+msgid "Improve Your SEO"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:145
+msgid "Improve your rankings, set meta titles and descriptions, and get found on Google."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:147
+msgid "Install AIOSEO"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:153
+msgid "Set Up Privacy Compliance"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:154
+msgid "Add a cookie consent banner and manage GDPR, CCPA, and privacy compliance for your visitors."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/actionable.php:156
+msgid "Install WPConsent"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:20
+msgid "Take Your Site to the Next Level"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:21
+msgid "Plus dozens of other powerful features to meet all your site-building needs."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:22
+msgid "View All Features"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:92
+msgid "Upsell and Cross-sell for Your Store"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:94
+msgid "40+ WooCommerce modules to grow your store"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:99
+msgid "Product Labels"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:106
+msgid "Payment Logos"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:113
+msgid "Waitlist"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:120
+msgid "Product Bundles"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:127
+msgid "Stock Scarcity"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:134
+msgid "Bulk Discount"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:141
+msgid "Frequently Bought Together"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:148
+msgid "Side Cart"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:155
+msgid "Storewide Sale"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:162
+msgid "Buy X Get Y"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:169
+msgid "Set Up Recommended Tools"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:170
+msgid "Trusted plugins from our team to help your site grow."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:174
+msgid "MonsterInsights"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:175
+msgid "See exactly where your visitors come from and what they do on your site, all inside WordPress."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:182
+msgid "Reviews Feed"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:183
+msgid "Display Google, Yelp, and Tripadvisor reviews on your site to build trust with new visitors."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:190
+msgid "OptinMonster"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:191
+msgid "Grow your email list and increase conversions with popups, slide-ins, and targeted campaigns."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:199
+msgid "Translate your site into languages automatically using AI no manual translation needed."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:206
+msgid "Push Engage"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:207
+msgid "Turns abandoned carts into automated recovery campaigns on web push and WhatsApp."
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:214
+msgid "Easy Digital Downloads"
+msgstr ""
+
+#: inc/dashboard/setup-checklist/config/promotions.php:215
+msgid "Easily sell digital products in WordPress, from eBooks to PDF files to software."
 msgstr ""
 
 #: inc/integrations/elementor/library/library-manager.php:44
@@ -8107,11 +8407,11 @@ msgstr ""
 msgid "Button Class"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/button/customize-options.php:162, inc/modules/hf-builder/components/footer/copyright/customize-options.php:104, inc/modules/hf-builder/components/footer/html/customize-options.php:170, inc/modules/hf-builder/components/footer/social/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:108, inc/modules/hf-builder/components/header/button/customize-options.php:130, inc/modules/hf-builder/components/header/contact-info/customize-options.php:141, inc/modules/hf-builder/components/header/html/customize-options.php:199, inc/modules/hf-builder/components/header/logo/customize-options.php:192, inc/modules/hf-builder/components/header/menu/customize-options.php:139, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:108, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:114, inc/modules/hf-builder/components/header/search/customize-options.php:108, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:128, inc/modules/hf-builder/components/header/social/customize-options.php:110, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:115
+#: inc/modules/hf-builder/components/footer/button/customize-options.php:162, inc/modules/hf-builder/components/footer/copyright/customize-options.php:105, inc/modules/hf-builder/components/footer/html/customize-options.php:170, inc/modules/hf-builder/components/footer/social/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:108, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:108, inc/modules/hf-builder/components/header/button/customize-options.php:130, inc/modules/hf-builder/components/header/contact-info/customize-options.php:141, inc/modules/hf-builder/components/header/html/customize-options.php:199, inc/modules/hf-builder/components/header/logo/customize-options.php:192, inc/modules/hf-builder/components/header/menu/customize-options.php:139, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:108, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:114, inc/modules/hf-builder/components/header/search/customize-options.php:108, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:128, inc/modules/hf-builder/components/header/social/customize-options.php:110, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:115
 msgid "Visible"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/button/customize-options.php:163, inc/modules/hf-builder/components/footer/copyright/customize-options.php:105, inc/modules/hf-builder/components/footer/html/customize-options.php:171, inc/modules/hf-builder/components/footer/social/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:110, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:109, inc/modules/hf-builder/components/header/button/customize-options.php:131, inc/modules/hf-builder/components/header/contact-info/customize-options.php:142, inc/modules/hf-builder/components/header/html/customize-options.php:200, inc/modules/hf-builder/components/header/logo/customize-options.php:193, inc/modules/hf-builder/components/header/menu/customize-options.php:140, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:109, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:115, inc/modules/hf-builder/components/header/search/customize-options.php:109, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:129, inc/modules/hf-builder/components/header/social/customize-options.php:111, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:116
+#: inc/modules/hf-builder/components/footer/button/customize-options.php:163, inc/modules/hf-builder/components/footer/copyright/customize-options.php:106, inc/modules/hf-builder/components/footer/html/customize-options.php:171, inc/modules/hf-builder/components/footer/social/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:109, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:110, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:109, inc/modules/hf-builder/components/header/button/customize-options.php:131, inc/modules/hf-builder/components/header/contact-info/customize-options.php:142, inc/modules/hf-builder/components/header/html/customize-options.php:200, inc/modules/hf-builder/components/header/logo/customize-options.php:193, inc/modules/hf-builder/components/header/menu/customize-options.php:140, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:109, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:115, inc/modules/hf-builder/components/header/search/customize-options.php:109, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:129, inc/modules/hf-builder/components/header/social/customize-options.php:111, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:116
 msgid "Hidden"
 msgstr ""
 
@@ -8119,39 +8419,43 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/button/customize-options.php:208, inc/modules/hf-builder/components/footer/row/customize-options.php:287, inc/modules/hf-builder/components/header/button/customize-options.php:221, inc/modules/hf-builder/components/header/button/customize-options.php:436, inc/modules/hf-builder/components/header/row/customize-options.php:324, inc/modules/hf-builder/components/header/row/customize-options.php:669, inc/modules/hf-builder/components/header/search/customize-options.php:171
+#: inc/modules/hf-builder/components/footer/button/customize-options.php:224, inc/modules/hf-builder/components/footer/row/customize-options.php:290, inc/modules/hf-builder/components/header/button/customize-options.php:221, inc/modules/hf-builder/components/header/button/customize-options.php:436, inc/modules/hf-builder/components/header/row/customize-options.php:324, inc/modules/hf-builder/components/header/row/customize-options.php:669, inc/modules/hf-builder/components/header/search/customize-options.php:171
 msgid "Background Color"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/button/customize-options.php:337, inc/modules/hf-builder/components/footer/copyright/customize-options.php:218, inc/modules/hf-builder/components/footer/html/customize-options.php:284, inc/modules/hf-builder/components/footer/social/customize-options.php:201, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:221, inc/modules/hf-builder/components/header/button/customize-options.php:649, inc/modules/hf-builder/components/header/contact-info/customize-options.php:362, inc/modules/hf-builder/components/header/html/customize-options.php:390, inc/modules/hf-builder/components/header/logo/customize-options.php:323, inc/modules/hf-builder/components/header/menu/customize-options.php:584, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:189, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:256, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:240, inc/modules/hf-builder/components/header/search/customize-options.php:289, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:385, inc/modules/hf-builder/components/header/social/customize-options.php:269, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:301
+#: inc/modules/hf-builder/components/footer/button/customize-options.php:369, inc/modules/hf-builder/components/footer/copyright/customize-options.php:251, inc/modules/hf-builder/components/footer/html/customize-options.php:284, inc/modules/hf-builder/components/footer/social/customize-options.php:201, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:243, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:221, inc/modules/hf-builder/components/header/button/customize-options.php:649, inc/modules/hf-builder/components/header/contact-info/customize-options.php:362, inc/modules/hf-builder/components/header/html/customize-options.php:390, inc/modules/hf-builder/components/header/logo/customize-options.php:323, inc/modules/hf-builder/components/header/menu/customize-options.php:584, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:189, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:256, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:240, inc/modules/hf-builder/components/header/search/customize-options.php:289, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:385, inc/modules/hf-builder/components/header/social/customize-options.php:269, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:301
 msgid "Wrapper Padding"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/button/customize-options.php:388, inc/modules/hf-builder/components/footer/copyright/customize-options.php:269, inc/modules/hf-builder/components/footer/html/customize-options.php:335, inc/modules/hf-builder/components/footer/social/customize-options.php:252, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:272, inc/modules/hf-builder/components/header/button/customize-options.php:700, inc/modules/hf-builder/components/header/contact-info/customize-options.php:413, inc/modules/hf-builder/components/header/html/customize-options.php:441, inc/modules/hf-builder/components/header/logo/customize-options.php:374, inc/modules/hf-builder/components/header/menu/customize-options.php:635, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:240, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:307, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:291, inc/modules/hf-builder/components/header/search/customize-options.php:340, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:436, inc/modules/hf-builder/components/header/social/customize-options.php:320, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:352
+#: inc/modules/hf-builder/components/footer/button/customize-options.php:420, inc/modules/hf-builder/components/footer/copyright/customize-options.php:302, inc/modules/hf-builder/components/footer/html/customize-options.php:335, inc/modules/hf-builder/components/footer/social/customize-options.php:252, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:294, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:272, inc/modules/hf-builder/components/header/button/customize-options.php:700, inc/modules/hf-builder/components/header/contact-info/customize-options.php:413, inc/modules/hf-builder/components/header/html/customize-options.php:441, inc/modules/hf-builder/components/header/logo/customize-options.php:374, inc/modules/hf-builder/components/header/menu/customize-options.php:635, inc/modules/hf-builder/components/header/mobile-hamburger/customize-options.php:240, inc/modules/hf-builder/components/header/mobile-offcanvas/customize-options.php:307, inc/modules/hf-builder/components/header/mobile-offcanvas-menu/customize-options.php:291, inc/modules/hf-builder/components/header/search/customize-options.php:340, inc/modules/hf-builder/components/header/secondary-menu/customize-options.php:436, inc/modules/hf-builder/components/header/social/customize-options.php:320, inc/modules/hf-builder/components/header/wc-icons/customize-options.php:352
 msgid "Wrapper Margin"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/copyright/customize-options.php:155, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:180, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:180, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:181, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:180
+#: inc/modules/hf-builder/components/footer/copyright/customize-options.php:173, inc/modules/hf-builder/components/footer/widget-1/customize-options.php:180, inc/modules/hf-builder/components/footer/widget-2/customize-options.php:180, inc/modules/hf-builder/components/footer/widget-3/customize-options.php:181, inc/modules/hf-builder/components/footer/widget-4/customize-options.php:180
 msgid "Links Color"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:142, inc/modules/hf-builder/components/footer/row/customize-options.php:332, inc/modules/hf-builder/components/header/header-builder/customize-options.php:283, inc/modules/hf-builder/components/header/row/customize-options.php:403
+#: inc/modules/hf-builder/components/footer/copyright/customize-options.php:188
+msgid "Links Color (Hover)"
+msgstr ""
+
+#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:142, inc/modules/hf-builder/components/footer/row/customize-options.php:335, inc/modules/hf-builder/components/header/header-builder/customize-options.php:283, inc/modules/hf-builder/components/header/row/customize-options.php:403
 msgid "Background Size"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:166, inc/modules/hf-builder/components/footer/row/customize-options.php:356, inc/modules/hf-builder/components/header/header-builder/customize-options.php:307, inc/modules/hf-builder/components/header/row/customize-options.php:427
+#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:166, inc/modules/hf-builder/components/footer/row/customize-options.php:359, inc/modules/hf-builder/components/header/header-builder/customize-options.php:307, inc/modules/hf-builder/components/header/row/customize-options.php:427
 msgid "Background Position"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:191, inc/modules/hf-builder/components/footer/row/customize-options.php:381, inc/modules/hf-builder/components/header/header-builder/customize-options.php:332, inc/modules/hf-builder/components/header/row/customize-options.php:452
+#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:191, inc/modules/hf-builder/components/footer/row/customize-options.php:384, inc/modules/hf-builder/components/header/header-builder/customize-options.php:332, inc/modules/hf-builder/components/header/row/customize-options.php:452
 msgid "Background Repeat"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:193, inc/modules/hf-builder/components/footer/row/customize-options.php:383, inc/modules/hf-builder/components/header/header-builder/customize-options.php:334, inc/modules/hf-builder/components/header/row/customize-options.php:454
+#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:193, inc/modules/hf-builder/components/footer/row/customize-options.php:386, inc/modules/hf-builder/components/header/header-builder/customize-options.php:334, inc/modules/hf-builder/components/header/row/customize-options.php:454
 msgid "No Repeat"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:194, inc/modules/hf-builder/components/footer/row/customize-options.php:384, inc/modules/hf-builder/components/header/header-builder/customize-options.php:335, inc/modules/hf-builder/components/header/row/customize-options.php:455
+#: inc/modules/hf-builder/components/footer/footer-builder/customize-options.php:194, inc/modules/hf-builder/components/footer/row/customize-options.php:387, inc/modules/hf-builder/components/header/header-builder/customize-options.php:335, inc/modules/hf-builder/components/header/row/customize-options.php:455
 msgid "Repeat"
 msgstr ""
 
@@ -8175,39 +8479,39 @@ msgstr ""
 msgid "Link Color"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:113, inc/modules/hf-builder/components/header/row/customize-options.php:121
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:115, inc/modules/hf-builder/components/header/row/customize-options.php:121
 msgid "Height"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:167, inc/modules/hf-builder/components/header/row/customize-options.php:195
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:169, inc/modules/hf-builder/components/header/row/customize-options.php:195
 msgid "Columns Layout"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:173, inc/modules/hf-builder/components/footer/row/customize-options.php:177, inc/modules/hf-builder/components/footer/row/customize-options.php:189, inc/modules/hf-builder/components/footer/row/customize-options.php:213, inc/modules/hf-builder/components/footer/row/customize-options.php:217, inc/modules/hf-builder/components/header/row/customize-options.php:206, inc/modules/hf-builder/components/header/row/customize-options.php:210, inc/modules/hf-builder/components/header/row/customize-options.php:222, inc/modules/hf-builder/components/header/row/customize-options.php:250, inc/modules/hf-builder/components/header/row/customize-options.php:254
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:175, inc/modules/hf-builder/components/footer/row/customize-options.php:179, inc/modules/hf-builder/components/footer/row/customize-options.php:191, inc/modules/hf-builder/components/footer/row/customize-options.php:215, inc/modules/hf-builder/components/footer/row/customize-options.php:219, inc/modules/hf-builder/components/header/row/customize-options.php:206, inc/modules/hf-builder/components/header/row/customize-options.php:210, inc/modules/hf-builder/components/header/row/customize-options.php:222, inc/modules/hf-builder/components/header/row/customize-options.php:250, inc/modules/hf-builder/components/header/row/customize-options.php:254
 msgid "Equal Width"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:181, inc/modules/hf-builder/components/footer/row/customize-options.php:193, inc/modules/hf-builder/components/footer/row/customize-options.php:205, inc/modules/hf-builder/components/header/row/customize-options.php:214, inc/modules/hf-builder/components/header/row/customize-options.php:230, inc/modules/hf-builder/components/header/row/customize-options.php:242
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:183, inc/modules/hf-builder/components/footer/row/customize-options.php:195, inc/modules/hf-builder/components/footer/row/customize-options.php:207, inc/modules/hf-builder/components/header/row/customize-options.php:214, inc/modules/hf-builder/components/header/row/customize-options.php:230, inc/modules/hf-builder/components/header/row/customize-options.php:242
 msgid "Big Left"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:185, inc/modules/hf-builder/components/footer/row/customize-options.php:197, inc/modules/hf-builder/components/footer/row/customize-options.php:209, inc/modules/hf-builder/components/header/row/customize-options.php:218, inc/modules/hf-builder/components/header/row/customize-options.php:234, inc/modules/hf-builder/components/header/row/customize-options.php:246
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:187, inc/modules/hf-builder/components/footer/row/customize-options.php:199, inc/modules/hf-builder/components/footer/row/customize-options.php:211, inc/modules/hf-builder/components/header/row/customize-options.php:218, inc/modules/hf-builder/components/header/row/customize-options.php:234, inc/modules/hf-builder/components/header/row/customize-options.php:246
 msgid "Big Right"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:201, inc/modules/hf-builder/components/header/row/customize-options.php:238
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:203, inc/modules/hf-builder/components/header/row/customize-options.php:238
 msgid "Equal"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:231, inc/modules/hf-builder/components/header/row/customize-options.php:268
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:233, inc/modules/hf-builder/components/header/row/customize-options.php:268
 msgid "Available Columns"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:400
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:403
 msgid "Border Top Size"
 msgstr ""
 
-#: inc/modules/hf-builder/components/footer/row/customize-options.php:436
+#: inc/modules/hf-builder/components/footer/row/customize-options.php:439
 msgid "Border Top Color"
 msgstr ""
 
@@ -8265,6 +8569,10 @@ msgstr ""
 
 #: inc/modules/hf-builder/components/header/header-builder/customize-options.php:92
 msgid "Header Presets"
+msgstr ""
+
+#: inc/modules/hf-builder/components/header/header-builder/customize-options.php:93
+msgid "Mobile Header"
 msgstr ""
 
 #: inc/modules/hf-builder/components/header/header-builder/customize-options.php:94

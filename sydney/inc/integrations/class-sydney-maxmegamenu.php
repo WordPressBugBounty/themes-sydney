@@ -52,6 +52,9 @@ if ( !class_exists( 'Sydney_MaxMegaMenu' ) ) :
 		 * Sydney's custom theme for MMM
 		 */
 		function custom_theme( $themes ) {
+			// New sites: Global Color 6.
+			$mobile_background = sydney_is_legacy_design() ? 'rgb(0, 16, 46)' : 'rgb(16, 20, 28)';
+
 			$themes["sydney_theme"] = array(
 				'title' => 'Sydney',
 				'container_background_from' => 'rgba(0, 0, 0, 0)',
@@ -99,8 +102,8 @@ if ( !class_exists( 'Sydney_MaxMegaMenu' ) ) :
 				'mobile_menu_padding_bottom' => '20px',
 				'mobile_menu_overlay' => 'on',
 				'mobile_menu_force_width' => 'on',
-				'mobile_background_from' => 'rgb(0, 16, 46)',
-				'mobile_background_to' => 'rgb(0, 16, 46)',
+				'mobile_background_from' => $mobile_background,
+				'mobile_background_to' => $mobile_background,
 				'mobile_menu_item_link_font_size' => '14px',
 				'mobile_menu_item_link_color' => '#ffffff',
 				'mobile_menu_item_link_text_align' => 'left',

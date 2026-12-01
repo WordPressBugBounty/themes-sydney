@@ -70,7 +70,11 @@ function sydney_body_classes( $classes ) {
 	$is_woo_page            = class_exists( 'Woocommerce' ) && is_woocommerce();
 	$is_archive_or_post     = ! is_singular() || is_singular( 'post' );
 
-	if ( ( !is_singular() && !$sidebar_archives ) || ( is_singular( 'post' ) && !$sidebar_single_post ) ) {
+	//New sites start with the archive toggle off, so they leave Woo pages out:
+	//the shop sidebar comes from WooCommerce, not from that toggle.
+	$archive_toggle_off     = !is_singular() && !$sidebar_archives && ( sydney_is_legacy_design() || ! $is_woo_page );
+
+	if ( $archive_toggle_off || ( is_singular( 'post' ) && !$sidebar_single_post ) ) {
 		$classes[] = 'no-sidebar';
 	} elseif ( $is_archive_or_post && ! $is_woo_page && '' === sydney_get_active_sidebar_id() ) {
 		//Woo pages are left out: their layout classes come from the Woo branch of
@@ -146,6 +150,7 @@ function sydney_page_content_classes() {
 		$archive_check          = sydney_wc_archive_check();
 		$shop_single_sidebar    = get_theme_mod( 'swc_sidebar_products', 0 );  
 		$archive_sidebar        = get_theme_mod( 'shop_archive_sidebar', 'sidebar-left' );
+		$cols                   = '';
 	
 		if ( is_product() ) {
 			if ( $shop_single_sidebar ) {
@@ -200,7 +205,8 @@ function sydney_page_content_classes() {
 	} elseif ( is_singular() ) {
 
 		$post_type = get_post_type();
-		$enable = get_theme_mod( 'sidebar_single_' . $post_type, 1 );
+		//New sites start with no sidebar on every post type, also types with no Customizer control
+		$enable = get_theme_mod( 'sidebar_single_' . $post_type, sydney_is_legacy_design() ? 1 : 0 );
 
 		if ( !$enable ) {
 			return 'no-sidebar';
@@ -286,7 +292,7 @@ add_action( 'sydney_get_sidebar', 'sydney_get_sidebar' );
  */
 function sydney_add_header_menu_button( $items, $args ) {
 
-    if ( get_option( 'sydney-update-header' ) ) {
+    if ( get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
         return $items;
     }   
 
@@ -589,9 +595,32 @@ function sydney_masonry_data() {
 }
 
 /**
+ * Whether a sidebar sits beside the content area, read from the class the
+ * content area gets: the sidebar toggles, an empty widget area, the post meta
+ * and the LMS settings give it a full-width class. The narrow layout and the
+ * per post type toggle hide the sidebar through sydney_show_sidebar.
+ *
+ * @return bool
+ */
+function sydney_content_area_has_sidebar() {
+	if ( false === apply_filters( 'sydney_show_sidebar', true ) ) {
+		return false;
+	}
+
+	$classes = explode( ' ', apply_filters( 'sydney_content_area_class', 'col-md-9' ) );
+
+	return array() === array_intersect( $classes, array( 'no-sidebar', 'col-md-12', 'fullwidth' ) );
+}
+
+/**
  * Sidebar position
  */
 function sydney_sidebar_position() {
+
+	//New sites print no position class when no sidebar shows
+	if ( ! sydney_is_legacy_design() && ! sydney_content_area_has_sidebar() ) {
+		return '';
+	}
 
 	$class = '';
 
@@ -810,7 +839,7 @@ if ( ! function_exists( 'sydney_header_elements' ) ) {
  */
 function sydney_add_submenu_icons( $item_output, $item, $depth, $args ) {
 
-	if ( false === get_option( 'sydney-update-header' ) ) {
+	if ( false === get_option( 'sydney-update-header', ! sydney_is_legacy_design() ) ) {
 		return $item_output;
 	}
 	
@@ -1138,8 +1167,8 @@ function sydney_single_container_layout() {
 		} );
 	}
 
-	//Handle the sidebar
-	$enable_sidebar = get_theme_mod( 'sidebar_single_' . $post_type, 1 );
+	//Handle the sidebar. New sites start with no sidebar on every post type.
+	$enable_sidebar = get_theme_mod( 'sidebar_single_' . $post_type, sydney_is_legacy_design() ? 1 : 0 );
 	if ( !$enable_sidebar || 'narrow' === $layout ) {
 		add_filter( 'sydney_show_sidebar', '__return_false' );
 	}
@@ -1250,6 +1279,11 @@ function sydney_get_global_color_defaults() {
 		'global_color_8' => '#dbdbdb',
 		'global_color_9' => '#ffffff',
 	);
+
+	// New sites start on the palette the design defaults list holds.
+	if ( ! sydney_is_legacy_design() ) {
+		$defaults = array_merge( $defaults, array_intersect_key( sydney_get_site_design_defaults(), $defaults ) );
+	}
 
 	return apply_filters( 'sydney_global_color_defaults', $defaults );
 }

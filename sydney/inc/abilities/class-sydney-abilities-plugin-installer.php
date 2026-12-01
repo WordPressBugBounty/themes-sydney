@@ -86,6 +86,13 @@ if ( ! class_exists( 'Sydney_Abilities_Plugin_Installer' ) ) :
 			// Not installed — install first.
 			if ( 'not_installed' === $status ) {
 				$installed = $dashboard->install_plugin( $slug );
+				if ( is_wp_error( $installed ) ) {
+					return Sydney_Abilities_Response::error(
+						/* translators: 1: plugin name, 2: installation error message. */
+						sprintf( __( 'The %1$s plugin could not be installed: %2$s', 'sydney' ), $label, html_entity_decode( wp_strip_all_tags( $installed->get_error_message() ), ENT_QUOTES, 'UTF-8' ) )
+					);
+				}
+
 				if ( ! $installed ) {
 					return Sydney_Abilities_Response::error(
 						/* translators: %s: plugin name. */

@@ -84,7 +84,7 @@ class Sydney_Pro_Upgrade {
 		add_action( 'wp_ajax_sydney_pro_upgrade_install', array( $this, 'ajax_install' ) );
 		add_action( 'wp_ajax_sydney_pro_upgrade_switch', array( $this, 'ajax_switch' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
-		add_action( 'switch_theme', array( $this, 'record_switch' ), 10, 3 );
+		add_action( 'switch_theme', array( $this, 'record_switch' ), 9, 3 );
 	}
 
 	/**
@@ -101,6 +101,15 @@ class Sydney_Pro_Upgrade {
 	public function record_switch( $new_name, $new_theme, $old_theme ) {
 		if ( 'sydney' !== $old_theme->get_template() || self::THEME_SLUG !== $new_theme->get_template() ) {
 			return;
+		}
+
+		// Keep the earliest free start date for Pro's usage tracking. A stored
+		// date is the first tracking send, which can come long after activation.
+		// 1 marks a site whose free start date is unknown.
+		$free_start = (int) get_option( 'sydney_theme_installed_time' );
+		$stored     = (int) get_option( 'sydney_installed_date' );
+		if ( $free_start > 1 && ( ! $stored || $free_start < $stored ) ) {
+			update_option( 'sydney_installed_date', $free_start );
 		}
 
 		update_option( self::UPGRADE_DATE_OPTION, time(), false );

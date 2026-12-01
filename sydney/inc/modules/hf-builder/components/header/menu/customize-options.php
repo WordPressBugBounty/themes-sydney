@@ -197,11 +197,11 @@ $wp_customize->add_control(
 	)
 );
 
-// Text Color Hover Global
+// Text Color Hover Global. New sites link it to Global Color 1.
 $wp_customize->add_setting(
     'global_shfb_main_header_color_hover',
     array(
-        'default'           => '',
+        'default'           => sydney_is_legacy_design() ? '' : 'global_color_1',
         'sanitize_callback' => 'wp_kses_post',
         'transport'         => 'postMessage'
     )

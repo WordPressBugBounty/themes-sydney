@@ -105,7 +105,7 @@ function sydney_templates_display_conditions( $option ) {
 		$conditions = ( is_string( $conditions ) ) ? json_decode( $conditions, true ) : $conditions;
 		$conditions = ( is_array( $conditions ) ) ? $conditions : array();
 
-		if ( sydney_get_display_conditions( $conditions, false ) || ( isset( $template['id'] ) && 'global' === $template['id'] ) ) {
+		if ( sydney_get_display_conditions( $conditions, false, '[]', true ) || ( isset( $template['id'] ) && 'global' === $template['id'] ) ) {
 			$result = array(
 				'header'        => $template['header'] ?? '',
 				'page_title'    => $template['page_title'] ?? '',
@@ -531,30 +531,160 @@ function sydney_get_display_conditions_registry() {
 }
 
 /**
+ * The condition ids that narrow the other includes instead of adding to them.
+ *
+ * Under v2 semantics an include is either a target ("where": Entire Site, a
+ * post type, an archive) or a modifier ("when" or "who": a Date Range, a login
+ * state, a capability, a language). Targets are ORed together, while every
+ * modifier group must hold on top of them: includes of one group are ORed, and
+ * sydney_display_conditions_who_ids() says which ids share the "who" group.
+ * User role conditions are modifiers too, but their ids are dynamic
+ * (`user_role_<role>`), so the engine classifies them by prefix and they are
+ * not listed here.
+ *
+ * @return array Condition ids.
+ */
+function sydney_display_conditions_modifier_ids() {
+
+	/**
+	 * Filter the condition ids that act as modifiers under v2 semantics.
+	 *
+	 * Add a condition id here when it answers "when" or "who" rather than
+	 * "where", so that it narrows the target includes instead of being ORed
+	 * with them.
+	 *
+	 * @param array $modifier_ids Condition ids.
+	 */
+	return (array) apply_filters( 'sydney_display_conditions_modifier_ids', array( 'schedule', 'logged-in', 'logged-out', 'user-can', 'language' ) );
+}
+
+/**
+ * Condition ids that answer "who is the visitor" beside the role conditions.
+ * Together with every user_role_* id they form one modifier group, ORed inside.
+ *
+ * @return array Condition ids.
+ */
+function sydney_display_conditions_who_ids() {
+	return array( 'logged-in', 'logged-out', 'user-can' );
+}
+
+/**
+ * Whether a modifier row was saved without the value it needs: a capability or
+ * language row with nothing picked, or a Date Range with no bound or a bound
+ * that is not `Y-m-d\TH:i`. Such a row narrows nothing.
+ *
+ * @param string $condition Condition id.
+ * @param array  $rule      Rule.
+ * @return bool
+ */
+function sydney_display_conditions_modifier_is_blank( $condition, $rule ) {
+
+	if ( in_array( $condition, array( 'user-can', 'language' ), true ) ) {
+		return ( ! isset( $rule['id'] ) || ! is_scalar( $rule['id'] ) || '' === trim( (string) $rule['id'] ) );
+	}
+
+	if ( 'schedule' === $condition ) {
+
+		$has_bound = false;
+
+		foreach ( array( 'start', 'end' ) as $key ) {
+
+			$bound = ( isset( $rule[ $key ] ) && is_scalar( $rule[ $key ] ) ) ? trim( (string) $rule[ $key ] ) : '';
+
+			if ( '' === $bound ) {
+				continue;
+			}
+
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $bound ) ) {
+				return true;
+			}
+
+			$has_bound = true;
+		}
+
+		return ! $has_bound;
+	}
+
+	return false;
+}
+
+/**
+ * Whether a rule is an include that narrows the target includes of a Template
+ * Builder template under v2 semantics. Mirrors the engine's own skips: a
+ * condition nothing can answer and a half-saved modifier row narrow nothing.
+ *
+ * @param mixed $rule Rule.
+ * @return bool
+ */
+function sydney_display_conditions_is_modifier( $rule ) {
+
+	if ( ! is_array( $rule ) || ! isset( $rule['type'], $rule['condition'] ) || 'include' !== $rule['type'] ) {
+		return false;
+	}
+
+	$condition = (string) $rule['condition'];
+
+	if ( 0 === strpos( $condition, 'user_role_' ) ) {
+		return true;
+	}
+
+	if ( ! in_array( $condition, sydney_display_conditions_modifier_ids(), true ) ) {
+		return false;
+	}
+
+	$registry = sydney_get_display_conditions_registry();
+
+	if ( ! isset( $registry[ $condition ] ) || ! is_callable( $registry[ $condition ] ) ) {
+		return false;
+	}
+
+	return ! sydney_display_conditions_modifier_is_blank( $condition, $rule );
+}
+
+/**
  * Display Conditions
  *
  * v2 semantics evaluate the whole rule set as one boolean instead of letting the
  * last matching rule overwrite the ones before it:
  *
- *     result = ( has_resolvable_includes ? any_include_matched : $default ) && ! any_exclude_matched
+ *     targets = has_target_includes ? any_target_include_matched : ( has_modifier_includes ? true : $default )
+ *     result  = targets && every_modifier_group_matched && ! any_exclude_matched
  *
- * Includes therefore behave like an OR list and excludes veto the outcome. A rule
- * set that resolves to nothing - every row half-saved, or naming a condition no
- * longer in the registry - still returns the default untouched.
+ * Only a caller passing $narrow splits includes into targets and modifiers,
+ * and only the Template Builder does. Every other caller (modal, off-canvas,
+ * live chat, Coming Soon, custom sidebars, the transparent header) treats every
+ * include as a target, so the saved rule sets of those consumers keep the
+ * meaning they had before modifiers existed.
  *
- * Two outcomes differ from the pre-4.x last-match-wins loop:
+ * Includes are split by sydney_display_conditions_modifier_ids(). Target
+ * includes ("where") behave like an OR list. Modifier includes ("when" or "who")
+ * narrow the targets: each modifier group must match, where the "who" group
+ * holds login state, capability and every user role condition together, and
+ * every other modifier id (Date Range, language) is its own group. Includes of
+ * the same group are ORed, so Logged Out + a role, two roles or two languages
+ * still mean "either". A modifier row saved without its value narrows nothing
+ * (sydney_display_conditions_modifier_is_blank()). Excludes veto the outcome. A
+ * rule set that resolves to
+ * nothing - every row half-saved, or naming a condition no longer in the
+ * registry - still returns the default untouched.
+ *
+ * Three outcomes differ from the pre-4.x last-match-wins loop:
  *
  * 1. An exclude no longer loses to a matching include placed after it. A matching
  *    exclude now vetoes the result whatever its position in the set.
  * 2. On a default-true consumer, a rule set that only holds includes and matches
  *    none of them now returns false. It used to fall through to the default and
  *    show up everywhere the includes did not name.
+ * 3. With $narrow, a modifier include (Date Range, role, login state,
+ *    capability, language) narrows a target include. Entire Site plus a Date
+ *    Range outside its window now returns false, where the legacy loop returned
+ *    true.
  *
  * Return 'legacy' from `sydney_display_conditions_semantics` to get the old loop
  * back verbatim.
  *
- * The result is memoized per request, keyed by the resolved rule set, the default
- * and the semantics. Callers passing a theme mod name and callers passing the
+ * The result is memoized per request, keyed by the resolved rule set, the default,
+ * $narrow and the semantics. Callers passing a theme mod name and callers passing the
  * decoded rule array therefore share one cache entry.
  *
  * BEHAVIOUR NOTE: because the memo stores the post-filter value, the
@@ -564,7 +694,7 @@ function sydney_get_display_conditions_registry() {
  * callback that counts invocations or reacts to unrelated state will see fewer
  * calls. Return false from `sydney_display_conditions_use_cache` to opt out.
  */
-function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_default = '[]' ) {
+function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_default = '[]', $narrow = false ) {
 
 	$rules  = array();
 	$result = $default;
@@ -612,7 +742,7 @@ function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_defa
 
 		// The key only has to be a stable hash of the inputs, and the semantics
 		// are one of them.
-		$cache_key = md5( (string) wp_json_encode( array( $rules, $default, $semantics ) ) );
+		$cache_key = md5( (string) wp_json_encode( array( $rules, $default, $semantics, (bool) $narrow ) ) );
 
 		if ( array_key_exists( $cache_key, $cache['results'] ) ) {
 			return $cache['results'][ $cache_key ];
@@ -668,10 +798,15 @@ function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_defa
 
 		} else {
 
-			$resolved    = false;
-			$has_include = false;
-			$include_hit = false;
-			$exclude_hit = false;
+			$resolved           = false;
+			$has_target_include = false;
+			$target_hit         = false;
+			$exclude_hit        = false;
+
+			// Modifier include group => whether any include of that group matched.
+			$modifier_hits = array();
+			$modifier_ids  = sydney_display_conditions_modifier_ids();
+			$who_ids       = sydney_display_conditions_who_ids();
 
 			// Roles are read at most once per evaluation, however many role rules
 			// the set holds. null means "not read yet", an array means read.
@@ -704,6 +839,11 @@ function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_defa
 					continue;
 				}
 
+				// A half-saved modifier row stays inert instead of vetoing the set.
+				if ( $narrow && 'include' === $type && sydney_display_conditions_modifier_is_blank( $condition, $rule ) ) {
+					continue;
+				}
+
 				$resolved = true;
 				$matches  = false;
 
@@ -725,10 +865,20 @@ function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_defa
 
 				if ( $type === 'include' ) {
 
-					$has_include = true;
+					if ( $narrow && ( $is_role || in_array( $condition, $modifier_ids, true ) ) ) {
 
-					if ( $matches ) {
-						$include_hit = true;
+						$group = ( $is_role || in_array( $condition, $who_ids, true ) ) ? 'who' : $condition;
+
+						$modifier_hits[ $group ] = ! empty( $modifier_hits[ $group ] ) || $matches;
+
+					} else {
+
+						$has_target_include = true;
+
+						if ( $matches ) {
+							$target_hit = true;
+						}
+
 					}
 
 				} elseif ( $matches ) {
@@ -739,9 +889,12 @@ function sydney_get_display_conditions( $maybe_rules, $default = true, $mod_defa
 
 			// With no include to satisfy, the default carries the first half of the
 			// formula: a set of excludes that match nothing leaves the caller's
-			// default alone rather than forcing a true.
+			// default alone rather than forcing a true. Modifiers with no target
+			// beside them apply to the entire site, so a Date Range on its own
+			// still shows inside its window on a default-false consumer.
 			if ( $resolved ) {
-				$result = ( $has_include ? $include_hit : $default ) && ! $exclude_hit;
+				$target_part = $has_target_include ? $target_hit : ( empty( $modifier_hits ) ? $default : true );
+				$result      = $target_part && ! in_array( false, $modifier_hits, true ) && ! $exclude_hit;
 			}
 
 		}

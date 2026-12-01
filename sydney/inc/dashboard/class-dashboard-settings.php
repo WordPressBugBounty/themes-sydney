@@ -257,10 +257,6 @@ function sydney_dashboard_settings()
 		'settings'       => esc_html__('Settings', 'sydney'),
 	);
 
-	if ( class_exists( 'Sydney_Setup_Checklist' ) && Sydney_Setup_Checklist::instance()->should_show_tab() ) {
-		$settings['tabs']['setup'] = esc_html__( 'Setup', 'sydney' );
-	}
-
 	$settings['tabs']['free-vs-pro'] = esc_html__('Free vs Pro', 'sydney');
 
 	if ( sydney_dashboard_has_builder_tab() ) {

@@ -12,6 +12,14 @@ if (window.NodeList && !NodeList.prototype.forEach) {
 var sydney = sydney || {};
 
 /**
+ * Whether the viewport is at or below the breakpoint where the desktop and mobile headers swap.
+ */
+sydney.isMobile = function() {
+	var bp = ( typeof sydneyData !== 'undefined' && sydneyData.mobileBreakpoint !== undefined ) ? parseInt( sydneyData.mobileBreakpoint, 10 ) : 1024;
+	return window.matchMedia( '(max-width: ' + bp + 'px)' ).matches;
+};
+
+/**
  * Handles toggling the navigation menu for small screens and enables TAB key
  * navigation support for dropdown menus.
  */
@@ -416,6 +424,10 @@ sydney.stickyMenu = {
 			return;
 		}
 
+		// Headers the theme marked to stick natively, kept for the re-check on resize
+		this.nativeHeaders = document.querySelectorAll( '.shfb.sticky-native' );
+		this.checkNativeSticky();
+
 		// Handle header builder sticky headers
 		this.handleStickyScroll();
 
@@ -425,8 +437,79 @@ sydney.stickyMenu = {
 
 		// Handle viewport changes (desktop <-> mobile)
 		window.addEventListener( 'resize', function() {
+			this.checkNativeSticky();
 			this.handleStickyScroll();
 		}.bind( this ) );
+	},
+
+	/**
+	 * Keep native sticky only where the header can stick. An ancestor whose
+	 * overflow makes it a scroll container stops position: sticky, and so does
+	 * a stylesheet older than the class. Either way the class goes and the
+	 * fixed row takes over. Otherwise sticky-native-ok keeps the row in the
+	 * flow: only this script adds it, so an older cached one keeps the fixed
+	 * row. A hidden header is checked once it shows.
+	 */
+	checkNativeSticky: function() {
+		this.nativeHeaders.forEach( function( header ) {
+			header.classList.add( 'sticky-native' );
+			header.classList.remove( 'sticky-native-ok' );
+
+			let style = window.getComputedStyle( header );
+
+			if ( 'none' === style.display ) {
+				return;
+			}
+
+			if ( 'sticky' !== style.position || this.hasScrollingAncestor( header ) ) {
+				header.classList.remove( 'sticky-native' );
+				return;
+			}
+
+			header.classList.add( 'sticky-native-ok' );
+		}.bind( this ) );
+	},
+
+	/**
+	 * Whether a header that sticks natively is stuck: scrolled to its sticky
+	 * offset, which may differ from the fixed row's, for example under the
+	 * admin bar or below content printed before the header.
+	 */
+	isNativeStuck: function( header ) {
+		return window.pageYOffset > 0 && header.getBoundingClientRect().top <= parseFloat( window.getComputedStyle( header ).top );
+	},
+
+	/**
+	 * Whether an ancestor of the header, up to the body, scrolls its content.
+	 * The body's overflow scrolls the page itself unless the html element has
+	 * an overflow of its own.
+	 */
+	hasScrollingAncestor: function( header ) {
+		let html        = document.documentElement;
+		let htmlVisible = this.isOverflowVisible( html );
+
+		for ( let el = header.parentElement; el && el !== html; el = el.parentElement ) {
+			if ( el === document.body && htmlVisible ) {
+				continue;
+			}
+
+			if ( ! this.isOverflowVisible( el ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	},
+
+	/**
+	 * Whether an element's overflow leaves sticky positioning working.
+	 */
+	isOverflowVisible: function( el ) {
+		let style = window.getComputedStyle( el );
+
+		return [ style.overflowX, style.overflowY ].every( function( value ) {
+			return 'visible' === value || 'clip' === value;
+		} );
 	},
 
 	/**
@@ -475,7 +558,7 @@ sydney.stickyMenu = {
 	 * Handle sticky scroll for header builder
 	 */
 	handleStickyScroll: function() {
-		let isMobile = window.matchMedia( '(max-width: 1024px)' ).matches;
+		let isMobile = sydney.isMobile();
 		let stickyHeaders = isMobile 
 			? document.querySelectorAll( '.shfb-mobile .shfb-sticky-header' )
 			: document.querySelectorAll( '.shfb-desktop .shfb-sticky-header' );
@@ -529,9 +612,8 @@ sydney.stickyMenu = {
 		
 		var adminBar = document.getElementsByClassName( 'admin-bar' )[0];
 		if ( typeof( adminBar ) != 'undefined' && adminBar != null ) {
-			// Mobile admin bar is 46px, desktop is 32px
-			let isMobile = window.matchMedia( '(max-width: 1024px)' ).matches;
-			elDist = elDist + ( isMobile ? 46 : 32 );
+			// Core's admin bar is 46px at 782px and below, 32px above, whatever the header breakpoint
+			elDist = elDist + ( window.matchMedia( '(max-width: 782px)' ).matches ? 46 : 32 );
 		}
 
 		// Scroll direction logic (adapted from legacy)
@@ -593,7 +675,7 @@ sydney.stickyMenu = {
 	 */
 	updateBodyPaddingForScrollTop: function( stickyHeaders ) {
 		// Get all active sticky header elements (for the current viewport)
-		let isMobile = window.matchMedia( '(max-width: 1024px)' ).matches;
+		let isMobile = sydney.isMobile();
 		let activeStickySelector = isMobile 
 			? '.shfb-mobile .shfb-sticky-header.sticky-active'
 			: '.shfb-desktop .shfb-sticky-header.sticky-active';
@@ -606,7 +688,7 @@ sydney.stickyMenu = {
 		} );
 
 		// Set body padding-top (same logic as applySticky method)
-		var isTransparent = document.body.classList.contains( 'transparent-header' ) && !( document.body.classList.contains( 'no-transparent-header-mobile' ) && window.matchMedia( '(max-width: 1024px)' ).matches );
+		var isTransparent = document.body.classList.contains( 'transparent-header' ) && !( document.body.classList.contains( 'no-transparent-header-mobile' ) && sydney.isMobile() );
 		if ( totalHeight > 0 && !isTransparent ) {
 			document.body.style.paddingTop = totalHeight + 'px';
 		}
@@ -634,13 +716,16 @@ sydney.stickyMenu = {
 			elDist = elDist + 32;
 		}
 
-		if ( vertDist > elDist ) {
+		// A header that sticks natively keeps its row in the flow.
+		var nativeHeader = sticky.closest( '.shfb.sticky-native-ok' );
+
+		if ( nativeHeader ? this.isNativeStuck( nativeHeader ) : vertDist > elDist ) {
 			sticky.classList.add( 'sticky-active' );
 			body.classList.add( 'sticky-active' );
 			body.classList.add( 'sticky-header-active' );
 
 			// Get all active sticky header elements (for the current viewport)
-			let isMobile = window.matchMedia( '(max-width: 1024px)' ).matches;
+			let isMobile = sydney.isMobile();
 			let activeStickySelector = isMobile 
 				? '.shfb-mobile .shfb-sticky-header.sticky-active'
 				: '.shfb-desktop .shfb-sticky-header.sticky-active';
@@ -653,8 +738,10 @@ sydney.stickyMenu = {
 			} );
 
 			// Set body padding-top
-			var isTransparent = document.body.classList.contains( 'transparent-header' ) && !( document.body.classList.contains( 'no-transparent-header-mobile' ) && window.matchMedia( '(max-width: 1024px)' ).matches );
-			if ( totalHeight > 0 && !isTransparent ) {
+			var isTransparent = document.body.classList.contains( 'transparent-header' ) && !( document.body.classList.contains( 'no-transparent-header-mobile' ) && sydney.isMobile() );
+			if ( nativeHeader ) {
+				document.body.style.paddingTop = '0px';
+			} else if ( totalHeight > 0 && !isTransparent ) {
 				document.body.style.paddingTop = totalHeight + 'px';
 			}
 		} else {
@@ -676,28 +763,38 @@ sydney.headerSearch = {
 
 		var self            = this;
 		var button 		    = document.querySelectorAll( '.header-search' );
-		var form 			= window.matchMedia('(max-width: 1024px)').matches ? document.querySelector( '#masthead-mobile .header-search-form' ) : document.querySelector( '#masthead .header-search-form' );
+		var form 			= self.getForm();
 
-		if ( button.length === 0 ) {
+		if ( button.length === 0 || ! form ) {
 			return;
 		}
 
-		if (document.body.classList.contains('has-shfb-builder')) {
-			form = window.matchMedia('(max-width: 1024px)').matches ? document.querySelector('.shfb-mobile .header-search-form') : document.querySelector('.shfb-desktop .header-search-form');
-		}
+		// Crossing the mobile breakpoint (window resize, tablet rotation) swaps the visible header:
+		// close the search left open in the header being hidden and follow the visible header's form
+		window.addEventListener( 'resize', function() {
+			var current = self.getForm();
 
-		// Initial positioning
-		this.updateSearchFormPosition(form);
+			if ( ! current || current === form ) {
+				return;
+			}
 
-		// Update position on scroll for sticky headers
-		if (document.body.classList.contains('has-shfb-builder') && document.body.classList.contains('transparent-header')) {
-			window.addEventListener('scroll', () => {
-				this.updateSearchFormPosition(form);
-			});
+			if ( form.classList.contains( 'active' ) ) {
+				form.classList.remove( 'active' );
+				self.backButtonsToDefaultState( button );
+			}
+
+			form = current;
+		} );
+
+		// Keep the open form flush with the bottom of a sticky header while the page scrolls or resizes
+		if ( document.querySelector( '.shfb.has-sticky-header .header-search-form' ) ) {
+			window.addEventListener( 'scroll', () => {
+				this.updateSearchFormPosition( form );
+			} );
+			window.addEventListener( 'resize', () => {
+				this.updateSearchFormPosition( form );
+			} );
 		}
-		
-		var searchInput 	= form.getElementsByClassName('search-field')[0];
-		var searchBtn 	    = form.getElementsByClassName('search-submit')[0];
 
 		for ( var buttonEl of button ) {
 			buttonEl.addEventListener( 'click', function(e){
@@ -711,6 +808,7 @@ sydney.headerSearch = {
 				}
 
 				form.classList.toggle( 'active' );
+				self.updateSearchFormPosition( form );
 				e.target.closest( '.header-search' ).getElementsByClassName( 'icon-search' )[0].classList.toggle( 'active' );
 				e.target.closest( '.header-search' ).getElementsByClassName( 'icon-cancel' )[0].classList.toggle( 'active' );
 				e.target.closest( '.header-search' ).classList.add( 'active' );
@@ -722,47 +820,88 @@ sydney.headerSearch = {
 						document.getElementsByClassName( 'mobile-menu-close' )[0].click();
 					}
 
-					searchInput.focus();
+					var searchInput = form.getElementsByClassName( 'search-field' )[0];
+
+					if ( searchInput ) {
+						searchInput.focus();
+					}
 				}
 
 				if( e.target.closest( '.sydney-offcanvas-menu' ) !== null ) {
 					e.target.closest( '.sydney-offcanvas-menu' ).classList.remove( 'toggled' );
 				}
-			} );	
-		}	
+			} );
+		}
 
-		searchBtn.addEventListener('keydown', function(e) {
-			var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
+		// Bound on every form's submit button, since the form in use follows the visible header
+		for ( var searchBtn of document.querySelectorAll( '.header-search-form .search-submit' ) ) {
+			searchBtn.addEventListener('keydown', function(e) {
+				var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
 
-			if (!isTabPressed) { 
-				return; 
-			}
-			form.classList.remove( 'active' );
+				if (!isTabPressed) {
+					return;
+				}
+				form.classList.remove( 'active' );
 
-			// Back buttons to default state
-			self.backButtonsToDefaultState( button );
-			button.focus();
-		});
+				// Back buttons to default state
+				self.backButtonsToDefaultState( button );
+				self.focusVisibleButton( button );
+			});
+		}
 
 		return this;
 	},
 
-	updateSearchFormPosition: function(form) {
-		if (document.body.classList.contains('has-shfb-builder') && document.body.classList.contains('transparent-header')) {
-			var shfbHeader = window.matchMedia('(max-width: 1024px)').matches ? document.querySelector('.shfb-mobile') : document.querySelector('.shfb-desktop');
-			
-			if (shfbHeader && form) {
-				const stickyActive = shfbHeader.querySelector('.sticky-active');
-				if (stickyActive) {
-					let stickyHeight = stickyActive.offsetHeight;
-					const stickyTop = parseInt(window.getComputedStyle(stickyActive).top) || 0;
-					
-					stickyHeight += stickyTop;
-					
-					form.style.top = stickyHeight + 'px';
-				}
+	getForm: function() {
+		var mobile = sydney.isMobile();
+
+		if ( document.body.classList.contains( 'has-shfb-builder' ) ) {
+			return document.querySelector( mobile ? '.shfb-mobile .header-search-form' : '.shfb-desktop .header-search-form' );
+		}
+
+		return document.querySelector( mobile ? '#masthead-mobile .header-search-form' : '#masthead .header-search-form' );
+	},
+
+	focusVisibleButton: function( button ) {
+		for ( var btn of button ) {
+			if ( btn.getClientRects().length > 0 ) {
+				btn.focus();
+				return;
 			}
 		}
+	},
+
+	updateSearchFormPosition: function( form ) {
+		// Only the dropdown form is moved. The always-visible form belongs to its header row.
+		if ( ! form || ! form.classList.contains( 'active' ) || form.classList.contains( 'header-search-form-always-visible' ) ) {
+			return;
+		}
+
+		var header = form.closest( '.shfb.has-sticky-header' );
+
+		if ( ! header ) {
+			return;
+		}
+
+		// The header's bottom edge is the lowest bottom of its visible rows.
+		var bottom = null;
+
+		for ( var row of header.querySelectorAll( '.shfb-row-wrapper' ) ) {
+			var rect = row.getBoundingClientRect();
+
+			if ( rect.height > 0 && ( bottom === null || rect.bottom > bottom ) ) {
+				bottom = rect.bottom;
+			}
+		}
+
+		if ( bottom === null ) {
+			return;
+		}
+
+		// Offset from the form's current box, so a transformed containing block still lines up.
+		var currentTop = parseFloat( window.getComputedStyle( form ).top ) || 0;
+
+		form.style.top = ( currentTop + bottom - form.getBoundingClientRect().top ) + 'px';
 	},
 
 	backButtonsToDefaultState: function( button ) {
@@ -788,7 +927,7 @@ sydney.mobileMenu = {
 
 	menu: function() {
 
-        if ( window.matchMedia( "(max-width: 1024px)" ).matches ) {
+        if ( sydney.isMobile() ) {
             const mobileMenu = document.getElementsByClassName( 'mainnav' )[0];   
 			
 			if ( typeof( mobileMenu ) == 'undefined' || mobileMenu == null ) {
@@ -802,7 +941,7 @@ sydney.mobileMenu = {
             mobileMenu.classList.add( 'syd-hidden' );
 
             var itemsWithChildren = mobileMenu.querySelectorAll( '.menu-item-has-children' );
-            const svgSubmenu = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z"/></svg>';
+            const svgSubmenu = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 22 22"><path d="M17.293 15.707L12 10.414L6.707 15.707Q6.414 16 6 16Q5.586 16 5.293 15.707Q5 15.414 5 15Q5 14.586 5.293 14.293L11.293 8.293Q11.586 8 12 8Q12.414 8 12.707 8.293L18.707 14.293Q19 14.586 19 15Q19 15.414 18.707 15.707Q18.414 16 18 16Q17.586 16 17.293 15.707Z"/></svg>';
 
 			itemsWithChildren.forEach(
 				function(currentValue, currentIndex, listObj) {

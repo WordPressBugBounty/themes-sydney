@@ -9,8 +9,10 @@
 // @codingStandardsIgnoreStart WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 /**
- * All Controls 
+ * All Controls
  */
+$color_links = Sydney_Custom_CSS::get_default_color_links();
+
 foreach( $this->footer_rows as $row ) {
     $wp_customize->add_setting(
         'sydney_footer_row__' . $row['id'],
@@ -263,6 +265,7 @@ foreach( $this->footer_rows as $row ) {
      */
 
     // Background.
+    $background = 'sydney_footer_row__' . $row['id'] . '_background_color';
     $wp_customize->add_setting(
         'sydney_footer_row__' . $row['id'] . '_background_color',
         array(
@@ -272,9 +275,9 @@ foreach( $this->footer_rows as $row ) {
         )
     );
     $wp_customize->add_setting(
-        'global_sydney_footer_row__' . $row['id'] . '_background_color',
+        'global_' . $background,
         array(
-            'default'           => '',
+            'default'           => isset( $color_links[ $background ] ) ? $color_links[ $background ] : '',
             'sanitize_callback' => 'wp_kses_post',
             'transport'         => 'postMessage'
         )

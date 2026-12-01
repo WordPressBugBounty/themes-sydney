@@ -854,7 +854,8 @@ $wp_customize->add_control(
 $wp_customize->add_setting(
     'global_main_header_bottom_background',
     array(
-        'default'           => '',
+        // New sites: the stylesheet already colors the row with Global Color 6.
+        'default'           => sydney_is_legacy_design() ? '' : 'global_color_6',
         'sanitize_callback' => 'wp_kses_post',
         'transport'         => 'postMessage',
     )

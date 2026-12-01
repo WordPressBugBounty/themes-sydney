@@ -144,7 +144,7 @@ function sydney_row_styles_output($attr, $style) {
 	if(!empty($style['padding'])) {
 		$attr['style'] .= 'padding: ' . esc_attr($style['padding']) . ' 0; ';
 	} else {
-		$attr['style'] .= 'padding: 100px 0; ';
+		$attr['style'] .= 'padding: var(--sydney-space-20) 0; ';
 	}
 
 	if( !empty( $style['mobile_padding'] ) ) {

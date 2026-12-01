@@ -1019,8 +1019,164 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 				return map;
 			}
 
-			//What a card's display conditions add up to, in words. Lists what is
-			//configured rather than asserting how overlapping rules resolve.
+			//Whether an include narrows the others ("when" or "who") instead of adding
+			//a place to them. Role ids are dynamic, so they go by prefix. Free prints
+			//no modifier list, so there every include stays a place. Only Template
+			//Builder cards narrow: the Coming Soon rules on this page keep every
+			//include a place. A condition missing from the registry is skipped by
+			//the engine, so it narrows nothing.
+			function dc_is_modifier( condition, $scope ) {
+				var ids = window.sydneyDCModifiers;
+
+				if ( !ids || !$scope.closest('.template-item').length ) {
+					return false;
+				}
+
+				condition = String( condition || '' );
+
+				if ( typeof dc_condition_labels()[ condition ] === 'undefined' ) {
+					return false;
+				}
+
+				return condition.indexOf('user_role_') === 0 || $.inArray( condition, ids ) !== -1;
+			}
+
+			//Mirrors sydney_display_conditions_modifier_is_blank(): a Date Range with
+			//no bound, or with a bound that is not Y-m-dTH:i, narrows nothing.
+			function dc_schedule_is_blank( start, end ) {
+				var bounds = $.grep( [ start, end ], function( bound ) {
+					return $.trim( String( bound || '' ) ) !== '';
+				});
+
+				if ( !bounds.length ) {
+					return true;
+				}
+
+				return $.grep( bounds, function( bound ) {
+					return !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test( $.trim( String( bound ) ) );
+				}).length > 0;
+			}
+
+			//Modifiers of one group answer the same question, so they read "or":
+			//login state, capability and roles are one "who" group, every other
+			//modifier is its own. Groups are joined with a comma.
+			function dc_modifier_text( modifiers ) {
+				var hint   = window.sydneyDCHint || {};
+				var who    = window.sydneyDCWho || [];
+				var order  = [];
+				var groups = {};
+
+				$.each( modifiers, function( i, item ) {
+					var group = ( item.condition.indexOf('user_role_') === 0 || $.inArray( item.condition, who ) !== -1 ) ? 'who' : item.condition;
+
+					if ( !groups[ group ] ) {
+						groups[ group ] = [];
+						order.push( group );
+					}
+
+					groups[ group ].push( item.name );
+				});
+
+				return $.map( order, function( group ) {
+					return groups[ group ].join( ' ' + ( hint.or || 'or' ) + ' ' );
+				}).join(', ');
+			}
+
+			//The sentence under the modal's rows, rebuilt from them: where the part
+			//shows, what narrows that, and what is left out. Empty with no rows, or
+			//without the strings Pro prints.
+			function dc_modal_hint( $modal ) {
+				var $hint = $modal.find('.sydney-display-conditions-modal-hint');
+				var hint  = window.sydneyDCHint;
+
+				if ( !$hint.length ) {
+					return;
+				}
+
+				var targets   = [];
+				var modifiers = [];
+				var excludes  = [];
+
+				//A bound left without a time is saved with the default one.
+				var bound = function( $item, name, default_time ) {
+					var date = $item.find('input[name="' + name + '"]').val() || '';
+					var time = $item.find('input[name="' + name + '_time"]').val() || '';
+
+					return date ? date + ' ' + ( time || default_time ) : '…';
+				};
+
+				$modal.find('.sydney-display-conditions-modal-content-list-item').not('.hidden').each(function() {
+					var $item     = $(this);
+					var condition = $item.find('select[name="condition"]').val();
+
+					if ( !condition ) {
+						return;
+					}
+
+					//A capability or language include with nothing picked never matches.
+					if ( !$item.find('select[name="id"]').val() && $.inArray( condition, [ 'user-can', 'language' ] ) !== -1 && $item.find('select[name="type"]').val() !== 'exclude' ) {
+						return;
+					}
+
+					var is_modifier = $item.find('select[name="type"]').val() !== 'exclude' && dc_is_modifier( condition, $modal );
+
+					//The engine skips a template's Date Range include with no date set.
+					if ( is_modifier && condition === 'schedule' && !$item.find('input[name="start"]').val() && !$item.find('input[name="end"]').val() ) {
+						return;
+					}
+
+					var name = $.trim( $item.find('select[name="id"] option:selected').text() ) || $.trim( $item.find('select[name="condition"] option:selected').text() );
+
+					if ( condition === 'schedule' ) {
+						name += ' (' + bound( $item, 'start', '00:00' ) + ' – ' + bound( $item, 'end', '23:59' ) + ')';
+					}
+
+					if ( $item.find('select[name="type"]').val() === 'exclude' ) {
+						excludes.push( name );
+					} else if ( is_modifier ) {
+						modifiers.push( { condition: condition, name: name } );
+					} else {
+						targets.push( name );
+					}
+				});
+
+				if ( !hint || ( !targets.length && !modifiers.length && !excludes.length ) ) {
+					$hint.text('');
+
+					return;
+				}
+
+				var place = targets.length ? targets.join(', ') : hint.everywhere;
+				var pattern;
+				var args;
+
+				//Excludes alone show nowhere on some consumers and everywhere else on
+				//others, so they get the rule itself, not a place.
+				if ( !targets.length && !modifiers.length ) {
+					pattern = hint.exclude_only;
+					args    = [];
+				} else if ( modifiers.length && excludes.length ) {
+					pattern = hint.shown_on_when_except;
+					args    = [ place, dc_modifier_text( modifiers ), excludes.join(', ') ];
+				} else if ( modifiers.length ) {
+					pattern = hint.shown_on_when;
+					args    = [ place, dc_modifier_text( modifiers ) ];
+				} else if ( excludes.length ) {
+					pattern = hint.shown_on_except;
+					args    = [ place, excludes.join(', ') ];
+				} else {
+					pattern = hint.shown_on;
+					args    = [ place ];
+				}
+
+				//One pass over %s and %1$s, so a placeholder inside a title stays literal.
+				$hint.text( pattern.replace( /%(?:(\d)\$)?s/g, function( match, n ) {
+					return args[ n ? n - 1 : 0 ];
+				}) );
+			}
+
+			//What a card's display conditions add up to, in words: the places, what
+			//narrows them, then what is left out.
 			function refresh_applies_to() {
 				var $builder = $('#template-builder');
 
@@ -1046,10 +1202,12 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 						value = i18n.applies_global;
 					} else {
 						var $control = $card.find('.sydney-display-conditions-control').first();
-						var labels   = ( $control.data('condition-settings') || {} ).labels || {};
-						var include  = [];
-						var exclude  = [];
-						var parsed   = [];
+						var labels    = ( $control.data('condition-settings') || {} ).labels || {};
+						var hint      = window.sydneyDCHint || {};
+						var targets   = [];
+						var modifiers = [];
+						var exclude   = [];
+						var parsed    = [];
 
 						try {
 							parsed = JSON.parse( $card.find('.sydney-display-conditions-textarea').val() || '[]' );
@@ -1057,8 +1215,24 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 							parsed = [];
 						}
 
+						var bound = function( value ) {
+							return value ? String( value ).replace( 'T', ' ' ) : '…';
+						};
+
 						$.each(parsed, function(i, rule) {
 							if ( !rule || !rule.condition ) {
+								return;
+							}
+
+							//A capability or language include with nothing picked never matches.
+							if ( rule.type !== 'exclude' && $.inArray( rule.condition, [ 'user-can', 'language' ] ) !== -1 && ( !rule.id || !String( rule.id ).trim() ) ) {
+								return;
+							}
+
+							var is_modifier = rule.type !== 'exclude' && dc_is_modifier( rule.condition, $control );
+
+							//The engine skips a template's Date Range include with no usable bound.
+							if ( is_modifier && rule.condition === 'schedule' && dc_schedule_is_blank( rule.start, rule.end ) ) {
 								return;
 							}
 
@@ -1076,19 +1250,41 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 								name = generic[ rule.condition ] || rule.condition;
 							}
 
-							( rule.type === 'exclude' ? exclude : include ).push( name );
+							//Date Range shows its bounds, so a rule that lost them reads differently.
+							if ( rule.condition === 'schedule' ) {
+								name += ' (' + bound( rule.start ) + ' – ' + bound( rule.end ) + ')';
+							}
+
+							if ( rule.type === 'exclude' ) {
+								exclude.push( name );
+							} else if ( is_modifier ) {
+								modifiers.push( { condition: rule.condition, name: name } );
+							} else {
+								targets.push( name );
+							}
 						});
 
-						if ( !include.length && !exclude.length ) {
+						if ( !targets.length && !modifiers.length && !exclude.length ) {
 							value = i18n.applies_none;
 						} else {
-							value = include.join(', ');
+							var parts = [];
+
+							//Modifiers on their own narrow the entire site.
+							if ( targets.length ) {
+								parts.push( targets.join(', ') );
+							} else if ( modifiers.length ) {
+								parts.push( hint.everywhere );
+							}
+
+							if ( modifiers.length ) {
+								parts.push( hint.only_when.replace('%s', function() { return dc_modifier_text( modifiers ); }) );
+							}
 
 							if ( exclude.length ) {
-								var except = i18n.applies_except.replace('%s', exclude.join(', '));
-
-								value = value ? value + ' · ' + except : except;
+								parts.push( i18n.applies_except.replace('%s', function() { return exclude.join(', '); }) );
 							}
+
+							value = parts.join(' · ');
 						}
 					}
 
@@ -1287,12 +1483,16 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 			  //was rendered with. Global has no name input, so it keeps its title.
 			  $modalTitle.text($name.length ? ($name.val() || settings.default_title || '') : (settings.title || ''));
 			}
+
+			dc_modal_hint($modal);
 		  });
 		  $(document).on('click', '.sydney-display-conditions-modal', function (event) {
-			event.preventDefault();
 			var $modal = $(this);
 		
+			//Only the backdrop: cancelling every click that bubbles here would also
+			//cancel a label focusing its input and the date fields' pickers.
 			if ($(event.target).is($modal)) {
+			  event.preventDefault();
 			  $( '.sydney-display-conditions-modal' ).removeClass('open');
 			}
 		  });
@@ -1306,11 +1506,26 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 			$item.removeClass('hidden');
 			$list.append($item);
 			$(document).trigger('sydney-display-conditions-select2-initalize', $item);
+			dc_modal_hint($modal);
 		  });
 		  $(document).on('click', '.sydney-display-conditions-modal-remove', function (event) {
 			event.preventDefault();
 			var $item = $(this).closest('.sydney-display-conditions-modal-content-list-item');
+			var $modal = $item.closest('.sydney-display-conditions-modal');
 			$item.remove();
+			dc_modal_hint($modal);
+		  });
+		  //Every row edit - type, condition, object, dates - reaches here as a change.
+		  $(document).on('change', '.sydney-display-conditions-modal select, .sydney-display-conditions-modal input', function () {
+			dc_modal_hint($(this).closest('.sydney-display-conditions-modal'));
+		  });
+		  //Clearing a date removes that bound, so its time goes with it: a saved bound's
+		  //prefilled time would otherwise block the save as a time with no date. A
+		  //half-typed date reports badInput and keeps its time.
+		  $(document).on('input change', '.sydney-display-conditions-schedule input[type="date"]', function () {
+			if (!this.value && !(this.validity && this.validity.badInput)) {
+			  $(this).siblings('input[type="time"]').val('');
+			}
 		  });
 		  $(document).on('click', '.sydney-display-conditions-modal-save', function (event) {
 			event.preventDefault();
@@ -1320,6 +1535,38 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 			var $modal = $control.find('.sydney-display-conditions-modal');
 			var $textarea = $control.find('.sydney-display-conditions-textarea');
 			var $items = $modal.find('.sydney-display-conditions-modal-content-list-item').not('.hidden');
+			var $invalid = null;
+
+			//A date with no time covers the whole day: a start opens at 00:00, an end
+			//closes at 23:59. A bound that cannot be saved - a field the browser could
+			//not read, or a time with no date - comes back as { bad: input }.
+			var scheduleBound = function ($item, name, defaultTime) {
+			  var $date = $item.find('input[name="' + name + '"]');
+			  var $time = $item.find('input[name="' + name + '_time"]');
+			  var date = $date.val() || '';
+			  var time = $time.val() || '';
+			  var $unreadable = $date.add($time).filter(function () {
+				return this.validity && this.validity.badInput;
+			  });
+
+			  if ($unreadable.length) {
+				return { bad: $unreadable.first() };
+			  }
+
+			  if (!date && time) {
+				return { bad: $date };
+			  }
+
+			  var value = date ? date + 'T' + (time || defaultTime) : '';
+
+			  if (value && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) {
+			    return { bad: $date };
+			  }
+
+			  return { value: value };
+			};
+
+			$modal.find('.sydney-display-conditions-schedule input').removeAttr('required aria-invalid');
 			$items.each(function () {
 			  var $item = $(this);
 			  var condition = $item.find('select[name="condition"]').val();
@@ -1330,14 +1577,36 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 
 			  //Date Range carries its own bounds instead of an object id.
 			  if (condition === 'schedule') {
-				rule.start = $item.find('input[name="start"]').val() || '';
-				rule.end = $item.find('input[name="end"]').val() || '';
+				var start = scheduleBound($item, 'start', '00:00');
+				var end = scheduleBound($item, 'end', '23:59');
+
+				//The server drops a row with no usable bound, so it never leaves the modal.
+				if (start.bad || end.bad || (!start.value && !end.value)) {
+				  if (!$invalid) {
+					$invalid = start.bad || end.bad || $item.find('input[name="start"]');
+				  }
+
+				  return;
+				}
+
+				rule.start = start.value;
+				rule.end = end.value;
 			  } else {
 				rule.id = $item.find('select[name="id"]').val();
 			  }
 
 			  data.push(rule);
 			});
+
+			//The Save link is also a modal toggle, whose handler already closed it.
+			if ($invalid) {
+			  $modal.addClass('open');
+			  $invalid.attr({ required: 'required', 'aria-invalid': 'true' });
+			  $invalid[0].reportValidity();
+
+			  return;
+			}
+
 			$textarea.val(JSON.stringify(data)).trigger('change');
 		});
 
@@ -2323,135 +2592,67 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 			});
 		}
 
-		// Setup Checklist — manual toggle via the status button (the circle/check)
-		$(document).on('click', '.sydney-setup-checklist-item-status', function (e) {
-			e.preventDefault();
+		// Setup Checklist — collapse/expand a section from its header. The
+		// state is kept for the browser tab's session, keyed by section.
+		const checklistStorageKey = function (category) {
+			return 'sydneySetupChecklist:' + category;
+		};
 
-			var $button = $(this);
-			if ($button.is('[disabled]')) {
+		const setChecklistSectionCollapsed = function ($section, collapsed) {
+			$section.toggleClass('is-collapsed', collapsed);
+			$section.find('.sydney-setup-checklist-category-toggle').attr('aria-expanded', collapsed ? 'false' : 'true');
+		};
+
+		$(document).on('click', '.sydney-setup-checklist-category-header', function () {
+			const $section  = $(this).closest('.sydney-setup-checklist-category');
+			const collapsed = !$section.hasClass('is-collapsed');
+
+			setChecklistSectionCollapsed($section, collapsed);
+
+			try {
+				window.sessionStorage.setItem(checklistStorageKey($section.data('category')), JSON.stringify({
+					isCollapsed: collapsed,
+					isComplete: $section.hasClass('is-complete')
+				}));
+			} catch (err) {
+				// Storage unavailable: the state lasts until the page reloads.
+			}
+		});
+
+		// Restore each section's stored state. A section whose completion
+		// changed since it was stored drops the entry, so the server's
+		// collapsed-when-complete default wins.
+		$('.sydney-setup-checklist-category').each(function () {
+			const $section = $(this);
+			const key      = checklistStorageKey($section.data('category'));
+			let stored     = null;
+
+			try {
+				stored = JSON.parse(window.sessionStorage.getItem(key));
+			} catch (err) {
 				return;
 			}
-			var $row      = $button.closest('.sydney-setup-checklist-item');
-			var slug      = $row.data('item-slug');
-			var nextState = $button.data('complete') === 1 || $button.data('complete') === '1';
-			var wasDone   = $row.hasClass('is-done');
 
-			// Optimistic UI: flip state immediately, revert on failure.
-			applyState(nextState);
-			$button.addClass('is-loading');
-
-			$.post(window.sydney_dashboard.ajax_url, {
-				action:   'sydney_setup_checklist_toggle',
-				nonce:    window.sydney_dashboard.nonce,
-				slug:     slug,
-				complete: nextState ? 'true' : 'false'
-			}, function (response) {
-				$button.removeClass('is-loading');
-
-				if (!response.success) {
-					applyState(wasDone);
-					return;
-				}
-
-				// Reconcile against server truth, then announce.
-				applyState(!!response.data.is_done);
-
-				var itemTitle = $row.find('.sydney-setup-checklist-item-title').text();
-				$('.sydney-setup-checklist-live').text(
-					itemTitle + ': ' + (response.data.is_done ? window.sydney_dashboard.i18n.mark_incomplete : window.sydney_dashboard.i18n.mark_complete)
-				);
-
-				if (response.data.all_done) {
-					showSetupComplete();
-				}
-			}).fail(function () {
-				$button.removeClass('is-loading');
-				applyState(wasDone);
-			});
-
-			function applyState(done) {
-				if (done) {
-					$row.addClass('is-done');
-					$button
-						.data('complete', '0')
-						.attr('aria-pressed', 'true')
-						.attr('aria-label', window.sydney_dashboard.i18n.mark_incomplete);
-				} else {
-					$row.removeClass('is-done');
-					$button
-						.data('complete', '1')
-						.attr('aria-pressed', 'false')
-						.attr('aria-label', window.sydney_dashboard.i18n.mark_complete);
-				}
-				updateCategoryDoneState($row.closest('.sydney-setup-checklist-category'));
-			}
-		});
-
-		// Setup Checklist — 1-click homepage
-		$(document).on('click', '.sydney-setup-homepage-button', function (e) {
-			e.preventDefault();
-
-			var $button = $(this);
-			var caption = $button.html();
-			$button.html(window.sydney_dashboard.i18n.saving).attr('disabled', 'disabled');
-
-			$.post(window.sydney_dashboard.ajax_url, {
-				action: 'sydney_setup_homepage',
-				nonce:  window.sydney_dashboard.nonce
-			}, function (response) {
-				if (!response.success) {
-					$button.html(caption).removeAttr('disabled');
-					return;
-				}
-
-				var $row = $button.closest('.sydney-setup-checklist-item');
-				$row.addClass('is-done');
-				$button
-					.html(window.sydney_dashboard.i18n.edit_homepage)
-					.removeAttr('disabled')
-					.attr('href', response.data.home_edit_url)
-					.removeClass('sydney-setup-homepage-button');
-				updateCategoryDoneState($row.closest('.sydney-setup-checklist-category'));
-
-				if (response.data.all_done) {
-					showSetupComplete();
-				}
-			}).fail(function () {
-				$button.html(caption).removeAttr('disabled');
-			});
-		});
-
-		// Setup Checklist — swap the finished checklist for the completion card.
-		function showSetupComplete() {
-			$('.sydney-setup-checklist').hide();
-			$('.sydney-setup-complete').prop('hidden', false).find('h2').trigger('focus');
-		}
-
-		// Setup Checklist — collapse/expand a fully-done section
-		$(document).on('click', '.sydney-setup-checklist-category-toggle', function (e) {
-			e.preventDefault();
-			var $btn      = $(this);
-			var $section  = $btn.closest('.sydney-setup-checklist-category');
-			var collapsed = $section.toggleClass('is-collapsed').hasClass('is-collapsed');
-			$btn.attr('aria-expanded', collapsed ? 'false' : 'true');
-		});
-
-		// Setup Checklist — clicking anywhere on a collapsed section header expands it.
-		$(document).on('click', '.sydney-setup-checklist-category.is-collapsed .sydney-setup-checklist-category-header', function (e) {
-			if ($(e.target).closest('.sydney-setup-checklist-category-toggle').length) {
+			if (!stored) {
 				return;
 			}
-			var $section = $(this).closest('.sydney-setup-checklist-category');
-			$section.removeClass('is-collapsed');
-			$section.find('.sydney-setup-checklist-category-toggle').attr('aria-expanded', 'true');
+
+			if (stored.isComplete !== $section.hasClass('is-complete')) {
+				try {
+					window.sessionStorage.removeItem(key);
+				} catch (err) {
+					// Nothing to clean up without storage.
+				}
+				return;
+			}
+
+			setChecklistSectionCollapsed($section, !!stored.isCollapsed);
 		});
 
 		// Once-per-page-load ping that flips the "checklist actually used"
-		// flag on the server. Server-side flows (manual toggle, 1-click
-		// homepage) already mark themselves used directly — this exists for
-		// the JS-only events (help open, action link click, plugin install).
-		var checklistMarkedUsed = false;
-		function markChecklistUsed() {
+		// flag on the server.
+		let checklistMarkedUsed = false;
+		const markChecklistUsed = function () {
 			if (checklistMarkedUsed) {
 				return;
 			}
@@ -2460,107 +2661,14 @@ y=function(){x();return l()},H=function(){G=!0;f.off("touchmove",l);f.off("scrol
 				action: 'sydney_setup_checklist_mark_used',
 				nonce:  window.sydney_dashboard.nonce
 			});
-		}
+		};
 
-		// Any action link (Customize / Manage / Install Merchant CTA) inside
-		// a checklist row counts as engagement.
-		$(document).on('click', '.sydney-setup-checklist-item-actions a', function () {
+		// Any action inside a checklist row (Customize, Set Up Menu, Install
+		// WPForms, ...) and any plugin install from a promo card counts as
+		// engagement.
+		$(document).on('click', '.sydney-setup-checklist-item-actions a, .sydney-setup-checklist-promo .sydney-dashboard-plugin-ajax-button', function () {
 			markChecklistUsed();
 		});
-
-		// Setup Checklist — help image dialog. Clicking a help icon opens
-		// a shared native <dialog> showing the item's image. Image src is
-		// cleared on close so we don't hold the bitmap when not visible.
-		$(document).on('click', '.sydney-setup-checklist-help', function (e) {
-			e.preventDefault();
-			var dialog = document.getElementById('sydney-setup-checklist-help-dialog');
-			if (!dialog) {
-				return;
-			}
-			var src = $(this).data('help-image');
-			if (!src) {
-				return;
-			}
-			var img = dialog.querySelector('.sydney-setup-checklist-help-dialog-image');
-			if (img) {
-				img.src = src;
-				img.alt = $(this).attr('aria-label') || '';
-			}
-
-			// Opening the help image counts as engagement.
-			markChecklistUsed();
-
-			if (typeof dialog.showModal === 'function') {
-				dialog.showModal();
-			} else {
-				dialog.setAttribute('open', '');
-			}
-		});
-
-		// Close on backdrop click - a click landing outside the dialog's own box.
-		$(document).on('click', '.sydney-setup-checklist-help-dialog', function (e) {
-			if (is_backdrop_click(this, e) && typeof this.close === 'function') {
-				this.close();
-			}
-		});
-
-		// Close button inside the dialog.
-		$(document).on('click', '.sydney-setup-checklist-help-dialog-close', function () {
-			var dialog = this.closest('dialog');
-			if (dialog && typeof dialog.close === 'function') {
-				dialog.close();
-			}
-		});
-
-		// Release the image bitmap when the dialog closes. `close` doesn't
-		// bubble, so jQuery delegation can't catch it — bind directly.
-		(function () {
-			var helpDialog = document.getElementById('sydney-setup-checklist-help-dialog');
-			if (!helpDialog) {
-				return;
-			}
-			helpDialog.addEventListener('close', function () {
-				var img = helpDialog.querySelector('.sydney-setup-checklist-help-dialog-image');
-				if (img) {
-					img.removeAttribute('src');
-				}
-			});
-		}());
-
-		// Recompute fully-done state for a category after an item toggle.
-		function updateCategoryDoneState($section) {
-			if (!$section || !$section.length) {
-				return;
-			}
-			var $items    = $section.find('.sydney-setup-checklist-item');
-			var total     = $items.length;
-			var doneCount = $items.filter('.is-done').length;
-			var allDone   = total > 0 && doneCount === total;
-			var wasFully  = $section.hasClass('is-fully-done');
-
-			// Update fraction circle.
-			var $progress = $section.find('.sydney-setup-checklist-category-progress');
-			if ($progress.length) {
-				$progress.find('.sydney-setup-checklist-category-progress-fraction').text(doneCount + '/' + total);
-				$progress.attr('data-done', doneCount);
-				$progress.removeClass('is-state-empty is-state-partial is-state-done');
-				if (allDone) {
-					$progress.addClass('is-state-done');
-				} else if (doneCount > 0) {
-					$progress.addClass('is-state-partial');
-				} else {
-					$progress.addClass('is-state-empty');
-				}
-			}
-
-			if (allDone && !wasFully) {
-				$section.addClass('is-fully-done is-collapsed');
-				$section.find('.sydney-setup-checklist-category-toggle').attr('aria-expanded', 'false');
-			} else if (!allDone && wasFully) {
-				$section.removeClass('is-fully-done is-collapsed');
-				$section.find('.sydney-setup-checklist-category-toggle').attr('aria-expanded', 'true');
-			}
-		}
 
 	});
 

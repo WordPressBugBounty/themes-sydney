@@ -45,7 +45,7 @@ class Sydney_Dashboard
             return;
         }
 
-        if( $this->is_hero_notice_visible() || $this->is_sydney_dashboard_page() ) {
+        if( $this->is_hero_notice_visible() || $this->is_sydney_dashboard_page() || $this->is_setup_checklist_page() ) {
             add_action('init', array( $this, 'set_settings' ));
             add_action('admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ));
         }
@@ -93,8 +93,6 @@ class Sydney_Dashboard
         add_action( 'wp_ajax_sydney_coming_soon_save', array( $this, 'ajax_coming_soon_save' ) );
         add_action( 'wp_ajax_sydney_coming_soon_create_page', array( $this, 'ajax_coming_soon_create_page' ) );
         add_action( 'wp_ajax_sydney_module_activation_all_handler', array( $this, 'ajax_module_activation_all_handler' ) );
-        add_action( 'wp_ajax_sydney_setup_checklist_toggle',    array( $this, 'ajax_setup_checklist_toggle' ) );
-        add_action( 'wp_ajax_sydney_setup_homepage',            array( $this, 'ajax_setup_homepage' ) );
         add_action( 'wp_ajax_sydney_setup_checklist_mark_used', array( $this, 'ajax_setup_checklist_mark_used' ) );
         //The Template Builder's data class is Pro's. Free has no UI that calls
         //these, so they are registered only where the class exists.
@@ -178,6 +176,18 @@ class Sydney_Dashboard
         global $pagenow;
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         return $pagenow === 'admin.php' && ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] === 'sydney-dashboard' );
+    }
+
+    /**
+     * Check if is the Setup Checklist page
+     *
+     * Sydney_Setup_Checklist::PAGE_SLUG, spelled out: this file is required
+     * before the one that defines the class.
+     */
+    public function is_setup_checklist_page() {
+        global $pagenow;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        return $pagenow === 'admin.php' && ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] === 'sydney-setup-checklist' );
     }
 
     /**
@@ -344,6 +354,23 @@ class Sydney_Dashboard
                 }
             }
         }
+
+        // Add 'Setup Checklist' page, first in the submenu. Registered last on
+        // purpose: position 0 prepends it to the finished list, while
+        // registered earlier the positional items above would insert ahead of
+        // Theme Dashboard. While it is first, core links the top-level menu
+        // item to it.
+        if ( class_exists( 'Sydney_Setup_Checklist' ) && Sydney_Setup_Checklist::instance()->is_available() ) {
+            add_submenu_page( // phpcs:ignore WPThemeReview.PluginTerritory.NoAddAdminPages.add_menu_pages_add_submenu_page
+                'sydney-dashboard',
+                esc_html__('Sydney Setup Checklist', 'sydney'),
+                Sydney_Setup_Checklist::instance()->get_menu_title(),
+                'manage_options',
+                'sydney-setup-checklist',
+                array( $this, 'html_setup_checklist' ),
+                0
+            );
+        }
     }
 
 	/**
@@ -461,13 +488,13 @@ class Sydney_Dashboard
     public function admin_enqueue_scripts($hook)
     {
 
-        wp_enqueue_style('sydney-dashboard', get_template_directory_uri() . '/inc/dashboard/assets/css/sydney-dashboard.min.css', array(), '20261104');
+        wp_enqueue_style('sydney-dashboard', get_template_directory_uri() . '/inc/dashboard/assets/css/sydney-dashboard.min.css', array(), '20261125');
 
         if (is_rtl()) {
             wp_enqueue_style('sydney-dashboard-rtl', get_template_directory_uri() . '/inc/dashboard/assets/css/sydney-dashboard-rtl.min.css', array(), '20261016');
         }
 
-        wp_enqueue_script('sydney-dashboard', get_template_directory_uri() . '/inc/dashboard/assets/js/sydney-dashboard.min.js', array( 'jquery', 'wp-util', 'jquery-ui-sortable' ), '20261104', true);
+        wp_enqueue_script('sydney-dashboard', get_template_directory_uri() . '/inc/dashboard/assets/js/sydney-dashboard.min.js', array( 'jquery', 'wp-util', 'jquery-ui-sortable' ), '20261125', true);
 
         // Only the display conditions modal uses select2, and that lives in the
         // template builder - no need to ship it alongside the themes.php notice.
@@ -496,9 +523,6 @@ class Sydney_Dashboard
                 'deactivated' => esc_html__('Deactivated', 'sydney'),
                 'failed_message' => esc_html__('Something went wrong, contact support.', 'sydney'),
                 'error' => esc_html__('Error', 'sydney'),
-                'mark_complete' => esc_html__('Mark complete', 'sydney'),
-                'mark_incomplete' => esc_html__('Mark incomplete', 'sydney'),
-                'edit_homepage' => esc_html__('Edit homepage', 'sydney'),
                 'applies_label' => esc_html__('Applies to:', 'sydney'),
                 /* translators: shown without the "Applies to:" label, so it reads as a sentence on its own. */
                 'applies_global' => esc_html__('All pages, unless another template matches.', 'sydney'),
@@ -585,12 +609,13 @@ class Sydney_Dashboard
      * Install a plugin.
      *
      * @param string $plugin_slug Plugin slug.
+     * @return true|WP_Error|null True on success, WP_Error when the install failed, null without the install_plugins capability.
      */
     public function install_plugin($plugin_slug)
     {
 
         if (!current_user_can('install_plugins')) {
-            return;
+            return null;
         }
 
         if (!function_exists('plugins_api')) {
@@ -622,6 +647,10 @@ class Sydney_Dashboard
                 )
             );
 
+            if (is_wp_error($api)) {
+                return $api;
+            }
+
             $download_link = $api->download_link;
         } else {
             $download_link = $plugin_slug;
@@ -629,15 +658,22 @@ class Sydney_Dashboard
 
         // Use AJAX upgrader skin instead of plugin installer skin.
         // ref: function wp_ajax_install_plugin().
-        $upgrader = new Plugin_Upgrader(new WP_Ajax_Upgrader_Skin());
+        $skin     = new WP_Ajax_Upgrader_Skin();
+        $upgrader = new Plugin_Upgrader($skin);
 
         $install = $upgrader->install($download_link);
 
-        if (false === $install) {
-            return false;
-        } else {
-            return true;
+        if (is_wp_error($install)) {
+            return $install;
         }
+
+        if (!$install) {
+            $message = $skin->get_error_messages();
+
+            return new WP_Error('sydney_plugin_install_failed', $message ? $message : __('The plugin could not be installed.', 'sydney'));
+        }
+
+        return true;
     }
 
     /**
@@ -782,7 +818,19 @@ class Sydney_Dashboard
 
             if ('not_installed' === $this->get_plugin_status($plugin_path)) {
 
-                $this->install_plugin($plugin_slug);
+                $installed = $this->install_plugin($plugin_slug);
+
+                if (is_wp_error($installed)) {
+                    wp_send_json_error(
+                        sprintf(
+                            /* translators: %s: plugin installation error message. */
+                            esc_html__('Plugin installation failed: %s', 'sydney'),
+                            // wp_kses_post keeps the support-forum link core adds to plugins_api errors.
+                            wp_kses_post($installed->get_error_message())
+                        )
+                    );
+                }
+
                 $this->refresh_plugins_cache();
                 $activate = $this->activate_plugin($plugin_path);
 
@@ -1010,9 +1058,12 @@ class Sydney_Dashboard
         $modules = array();
         foreach( $all_modules_ids as $module_id ) {
 
-            // Skip some modules
+            // Skip some modules. One the owner never set stays unset, so it
+            // keeps its default: the header builder is on for new sites.
             if( in_array( $module_id, array( 'hf-builder', 'schema-markup', 'adobe-typekit' ), true ) ) {
-                $modules[ $module_id ] = $current_modules[ $module_id ];
+                if ( array_key_exists( $module_id, $current_modules ) ) {
+                    $modules[ $module_id ] = $current_modules[ $module_id ];
+                }
             } else {
                 $modules[ $module_id ] = $activate;
             }
@@ -1026,66 +1077,8 @@ class Sydney_Dashboard
     }
 
     /**
-     * Manually mark a checklist item complete / incomplete.
-     */
-    public function ajax_setup_checklist_toggle() {
-        check_ajax_referer( 'nonce-bt-dashboard', 'nonce' );
-
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error();
-        }
-
-        $slug     = isset( $_POST['slug'] )     ? sanitize_key( wp_unslash( $_POST['slug'] ) )     : '';
-        $complete = isset( $_POST['complete'] ) ? sanitize_text_field( wp_unslash( $_POST['complete'] ) ) : '';
-        $complete = ( 'true' === $complete );
-
-        $checklist = Sydney_Setup_Checklist::instance();
-
-        if ( ! $checklist->has_item( $slug ) ) {
-            wp_send_json_error();
-        }
-
-        $checklist->set_manual_state( $slug, $complete );
-
-        // Only count "mark complete" as engagement — clearing a checkbox doesn't
-        // signal the user is using the checklist for its intended purpose.
-        if ( $complete ) {
-            Sydney_Setup_Checklist::mark_used();
-        }
-
-        wp_send_json_success( array(
-            'slug'     => $slug,
-            'is_done'  => $checklist->is_done( $slug ),
-            'all_done' => $checklist->all_done(),
-        ) );
-    }
-
-    /**
-     * 1-click homepage setup. Delegates to Sydney_Setup_Checklist::setup_homepage().
-     */
-    public function ajax_setup_homepage() {
-        check_ajax_referer( 'nonce-bt-dashboard', 'nonce' );
-
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error();
-        }
-
-        $result = Sydney_Setup_Checklist::instance()->setup_homepage();
-
-        if ( empty( $result['ok'] ) ) {
-            wp_send_json_error( isset( $result['error'] ) ? $result['error'] : '' );
-        }
-
-        Sydney_Setup_Checklist::mark_used();
-
-        unset( $result['ok'] );
-        wp_send_json_success( $result );
-    }
-
-    /**
-     * Lightweight ping endpoint for JS-only checklist engagement events
-     * (help-video open, action-button click, Merchant install via the
-     * checklist row). Server-side flows call `mark_used()` directly.
+     * Lightweight ping endpoint for checklist engagement: the first click on
+     * a checklist row's action.
      */
     public function ajax_setup_checklist_mark_used() {
         check_ajax_referer( 'nonce-bt-dashboard', 'nonce' );
@@ -1457,19 +1450,15 @@ class Sydney_Dashboard
     }
 
     /**
-     * HTML Dashboard
+     * Top bar shared by the dashboard and the Setup Checklist page: logo,
+     * version, notifications bell and website link.
+     *
+     * @param int    $notifications_count Unread notifications.
+     * @param string $theme_version       Version shown next to the logo.
      */
-    public function html_dashboard() {
-        $user_id             = get_current_user_id();
-        $current_user        = wp_get_current_user();
-        $notifications_count = $this->unread_notifications_count();
-        $notification_read   = 0 === $notifications_count;
-
-        $theme_slug    = get_template();
-        $theme_version = defined( 'SYDNEY_PRO_VERSION' ) ? SYDNEY_PRO_VERSION : wp_get_theme( $theme_slug )->get( 'Version' );
-
+    public function html_top_bar( $notifications_count, $theme_version ) {
+        $notification_read = 0 === $notifications_count;
 		?>
-      	<div class="sydney-dashboard sydney-dashboard-wrap">
 			<div class="sydney-dashboard-top-bar">
 				<a href="<?php echo esc_url( add_query_arg( 'page', $this->settings['menu_slug'], admin_url( 'admin.php' ) ) ); ?>" class="sydney-dashboard-top-bar-logo">
 					<svg width="96" height="24" viewBox="0 0 96 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1500,6 +1489,54 @@ class Sydney_Dashboard
 					</div>
 				</div>
 			</div>
+		<?php
+    }
+
+    /**
+     * HTML Setup Checklist page.
+     *
+     * The dashboard shell (top bar, notifications sidebar, container) around
+     * html-setup-checklist.php.
+     */
+    public function html_setup_checklist() {
+        if ( ! class_exists( 'Sydney_Setup_Checklist' ) || ! Sydney_Setup_Checklist::instance()->is_available() ) {
+            return;
+        }
+
+        $notifications_count = $this->unread_notifications_count();
+        $notification_read   = 0 === $notifications_count;
+
+        $theme_slug    = get_template();
+        $theme_version = defined( 'SYDNEY_PRO_VERSION' ) ? SYDNEY_PRO_VERSION : wp_get_theme( $theme_slug )->get( 'Version' );
+
+		?>
+      	<div class="sydney-dashboard sydney-dashboard-wrap">
+			<?php $this->html_top_bar( $notifications_count, $theme_version ); ?>
+
+            <?php require get_template_directory() . '/inc/dashboard/html-notifications-sidebar.php'; // phpcs:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound ?>
+
+			<div class="sydney-dashboard-container" data-theme="<?php echo esc_attr( $theme_slug ); ?>">
+                <?php require get_template_directory() . '/inc/dashboard/html-setup-checklist.php'; // phpcs:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound ?>
+			</div>
+      	</div>
+    <?php
+	}
+
+    /**
+     * HTML Dashboard
+     */
+    public function html_dashboard() {
+        $user_id             = get_current_user_id();
+        $current_user        = wp_get_current_user();
+        $notifications_count = $this->unread_notifications_count();
+        $notification_read   = 0 === $notifications_count;
+
+        $theme_slug    = get_template();
+        $theme_version = defined( 'SYDNEY_PRO_VERSION' ) ? SYDNEY_PRO_VERSION : wp_get_theme( $theme_slug )->get( 'Version' );
+
+		?>
+      	<div class="sydney-dashboard sydney-dashboard-wrap">
+			<?php $this->html_top_bar( $notifications_count, $theme_version ); ?>
 
             <?php require get_template_directory() . '/inc/dashboard/html-notifications-sidebar.php'; // phpcs:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound ?>
         

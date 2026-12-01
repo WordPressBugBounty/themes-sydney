@@ -17,6 +17,25 @@
 	--sydney-button-background: var(--sydney-global-color-1);
 	--sydney-border-color: var(--sydney-global-color-8);
 	--sydney-scrolltop-distance: 800;
+	--sydney-card-shadow: 0 1px 2px 0 rgba(0,16,46,0.02), 0 8px 20px 0 rgba(0,16,46,0.025);
+	--sydney-card-shadow-hover: 0 1px 3px 0 rgba(0,16,46,0.03), 0 10px 26px 0 rgba(0,16,46,0.05);
+	/* Corner radius. Square for sites that predate the redesign: new sites get theirs from the generated CSS. */
+	--sydney-radius: 0px;
+	/* White cards. Not Global Color 9: that is the page background, which new sites tint. Dark mode darkens it. */
+	--sydney-surface-background: #ffffff;
+	--sydney-space-1: 5px;
+	--sydney-space-2: 10px;
+	--sydney-space-3: 15px;
+	--sydney-space-4: 20px;
+	--sydney-space-5: 25px;
+	--sydney-space-6: 30px;
+	--sydney-space-7: 35px;
+	--sydney-space-8: 40px;
+	--sydney-space-10: 50px;
+	--sydney-space-12: 60px;
+	--sydney-space-16: 80px;
+	--sydney-space-20: 100px;
+	--sydney-space-24: 120px;
 }
 
 .valign {
@@ -49,10 +68,10 @@ Navigation
 	width: 50%;
 }
 .posts-navigation .nav-previous {
-	padding-left: 15px;
+	padding-left: var(--sydney-space-3);
 }
 .posts-navigation .nav-next {
-	padding-right: 15px;
+	padding-right: var(--sydney-space-3);
 }
 .post-navigation .nav-links {
 	display: -webkit-box;
@@ -60,9 +79,10 @@ Navigation
 	display: flex;
 	-ms-flex-wrap: wrap;
 	    flex-wrap: wrap;
-	margin: 0 0 60px;
+	margin: 0 0 var(--sydney-space-12);
 	position: relative;
-	border-top: 1px solid var(--sydney-border-color);
+	/* Post navigation: the light background, no border. */
+	background-color: var(--sydney-light-background);
 }
 .post-navigation .nav-next,
 .post-navigation .nav-previous {
@@ -87,30 +107,34 @@ Navigation
 }
 .post-navigation .nav-previous,
 .post-navigation .nav-next {
-	padding: 30px 60px;
+	padding: var(--sydney-space-6);
 }
 .post-navigation .nav-previous span {
-	margin-right: 10px;
-}
-.post-navigation .nav-previous {
-	border-right: 1px solid var(--sydney-border-color);
+	margin-right: var(--sydney-space-2);
 }
 .post-navigation .nav-next span {
-	margin-left: 10px;
+	margin-left: var(--sydney-space-2);
+}
+/* Pagination: light page number boxes, Global Color 1 for the current page and on hover, a centred row. */
+.navigation.pagination {
+	text-align: center;
 }
 .woocommerce nav.woocommerce-pagination ul li .page-numbers {
 	padding: 0;
 }
 .woocommerce nav.woocommerce-pagination ul li .page-numbers,
 .nav-links .page-numbers {
-	background-color: var(--sydney-dark-background);
-    width: 60px;
-	height: 60px;
-    line-height: 60px;
+	background-color: var(--sydney-global-color-7);
+    width: 45px;
+	height: 45px;
+    line-height: 45px;
 	text-align: center;
     display: inline-block;
-    color: #fff;
-	margin-right: 5px;
+    color: var(--sydney-global-color-4);
+	margin-right: var(--sydney-space-1);
+}
+.nav-links .page-numbers:last-child {
+	margin-right: 0;
 }
 .page-numbers.dots {
 	background: transparent;
@@ -119,7 +143,7 @@ Navigation
 .woocommerce nav.woocommerce-pagination ul li .page-numbers:hover,
 .nav-links .page-numbers:not(.dots):hover,
 .nav-links .page-numbers.current {
-    background-color: var(--sydney-grey-color);
+    background-color: var(--sydney-global-color-1);
     color: #fff;
 }
 
@@ -149,7 +173,7 @@ Accessibility
 	height: auto;
 	left: 5px;
 	line-height: normal;
-	padding: 15px 23px 14px;
+	padding: var(--sydney-space-3) var(--sydney-space-5) var(--sydney-space-3);
 	text-decoration: none;
 	top: 5px;
 	width: auto;
@@ -194,32 +218,32 @@ Content
 }
 .single .entry-header,
 .page .entry-header {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-8);
 }
 .entry-footer {
 	clear: both;
-	margin-top: 30px;
+	margin-top: var(--sydney-space-6);
 }
 .page-links {
 	clear: both;
-	margin: 0 0 30px;
+	margin: 0 0 var(--sydney-space-6);
 }
 .page-header {
 	margin: 0;
 	border: 0;
 }
 .archive-header {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 .archive-header h1 {
 	margin-bottom: 0;
 }
 .archive-header .taxonomy-description {
-	margin-top: 15px;
+	margin-top: var(--sydney-space-3);
 }
 .single .meta-post .post-cat::before {
 	content: '/';
-	padding: 0 10px;
+	padding: 0 var(--sydney-space-2);
 }
 .single .meta-post .post-cat:first-of-type::before {
 	content: '';
@@ -366,6 +390,12 @@ Repeatable Patterns
 		background: var(--sydney-global-color-9);
 		color: var(--sydney-text-color);
 	}
+	/* Type treatments on new sites. */
+	body.sydney-design-v2 {
+		font-optical-sizing: auto;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
 	a {
 		text-decoration: none;
 		transition: all 0.3s ease-in-out;
@@ -379,7 +409,7 @@ Repeatable Patterns
 	}
 	p {
 		margin-block-start: 0;
-		margin-bottom: 20px;
+		margin-bottom: var(--sydney-space-4);
 	}
 	.footer-widgets .widget ul,
 	.widget-area .widget ul {
@@ -387,7 +417,7 @@ Repeatable Patterns
 		padding: 0;
 	}
 	.widget .children {
-		padding-left: 15px;
+		padding-left: var(--sydney-space-3);
 	}
 	strong {
 		font-weight: 600;
@@ -402,10 +432,10 @@ Repeatable Patterns
 		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 		color: var(--sydney-headings-color);
 		font-weight: 600;
-		margin: 10px 0 24px;
+		margin: var(--sydney-space-2) 0 var(--sydney-space-5);
 		line-height: 1.2;
 	}
-	button,
+	button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle)),
 	.llms-button-action,
 	.llms-student-dashboard .llms-button-secondary,
 	input[type="button"],
@@ -418,7 +448,7 @@ Repeatable Patterns
 		display: inline-block;
 		font-size: 13px;
 		line-height: 24px;
-		padding: 12px 34px;
+		padding: var(--sydney-space-2) var(--sydney-space-7);
 		color: #fff;
 		text-transform: uppercase;
 		border-radius: 3px;
@@ -426,7 +456,7 @@ Repeatable Patterns
 		cursor: pointer;
 	}
 	
-	button:hover,
+	button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle, .wc-block-components-button)):hover,
 	.llms-button-action:hover,
 	.llms-student-dashboard .llms-button-secondary:hover,
 	input[type="button"]:hover,
@@ -452,9 +482,13 @@ Repeatable Patterns
 		color: var(--sydney-grey-color);
 		border: 1px solid var(--sydney-border-color);
 		height: 50px;
-		padding: 4px 20px;
+		padding: var(--sydney-space-1) var(--sydney-space-4);
 		border-radius: 0;
 		transition: all 0.3s ease-in-out;
+	}
+	.wc-block-components-quantity-selector .wc-block-components-quantity-selector__input {
+		padding-left: 0;
+		padding-right: 0;
 	}
 	textarea:focus,
 	input[type="text"]:focus,
@@ -470,7 +504,65 @@ Repeatable Patterns
 	textarea {
 		width: 100%;
 		height: 120px;
-		padding: 15px 20px;
+		padding: var(--sydney-space-3) var(--sydney-space-4);
+	}
+	/* Form fields on new sites: 46px high, the height of a default button.
+	   WooCommerce's quantity field too: Pro's box fills it to its own 46px. */
+	.sydney-design-v2 .select2-container--default .select2-selection--single,
+	.sydney-design-v2 select,
+	.sydney-design-v2 input[type="text"],
+	.sydney-design-v2 input[type="password"],
+	.sydney-design-v2 input[type="date"],
+	.sydney-design-v2 input[type="number"],
+	.sydney-design-v2 input[type="email"],
+	.sydney-design-v2 input[type="url"],
+	.sydney-design-v2 input[type="search"],
+	.sydney-design-v2 input[type="tel"] {
+		height: 46px;
+	}
+	/* select2 fields on new sites: the background the browser paints native
+	   fields with, white on a light page and dark grey on a dark one, under the
+	   text color the theme sets. A form background saved in the Customizer
+	   still wins. */
+	:where(.sydney-design-v2) .select2-container--default .select2-selection--single {
+		background-color: Field;
+	}
+	/* WPForms classic fields on new sites: 46px high and rounded like the theme's
+	   fields. The textarea, a multiple select and the number slider keep their
+	   height. */
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=datetime],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=datetime-local],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=month],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=time],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=week],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select:not([multiple]) {
+		height: 46px;
+	}
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=date],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=datetime],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=datetime-local],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=email],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=month],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=number],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=password],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=range],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=search],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=tel],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=text],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=time],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=url],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form input[type=week],
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form select,
+	.sydney-design-v2 div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form textarea {
+		border-radius: var(--sydney-radius);
 	}
 	input[type="checkbox"] {
 		display: inline;
@@ -500,7 +592,9 @@ Repeatable Patterns
 	}
 	th,td {
 		border: 1px solid #333;
-		padding: 5px;
+		padding: var(--sydney-space-1);
+	}
+	th {
 		text-align: center;
 	}
 /*--------------------------------------------------------------
@@ -527,7 +621,7 @@ Header
 	width: 100%;
 	z-index: 1000;
 	background-color: transparent;
-	padding: 20px 0;
+	padding: var(--sydney-space-4) 0;
 	transition: all 0.3s ease-out;
 }
 .admin-bar .site-header,
@@ -561,7 +655,7 @@ Header
 }
 
 .site-header .logo {
-	margin: 40px 0;
+	margin: var(--sydney-space-8) 0;
 	float: left;
 	transition: all 0.3s linear;
 }
@@ -578,7 +672,7 @@ Header
 
 .site-header.float-header {
 	background-color: rgba(0,0,0,0.9);
-	padding: 5px;
+	padding: var(--sydney-space-1);
 }
 .site-header.float-header #mainnav {
 	padding: 0;
@@ -590,7 +684,7 @@ Header
 }
 
 .site-header.float-header .logo {
-	margin: 20px 0;
+	margin: var(--sydney-space-4) 0;
 }
 /* navigation */
 #mainnav {
@@ -605,7 +699,7 @@ Header
 }
 #mainnav li {
 	float: left;
-	padding: 0 14px;
+	padding: 0 var(--sydney-space-3);
 	font-size: 14px;
 }
 #mainnav ul ul li {
@@ -651,7 +745,7 @@ Header
 }
 #mainnav .dropdown-symbol {
 	fill: #fff;
-	margin-left: 8px;
+	margin-left: var(--sydney-space-2);
 	position: relative;
 	top: -2px;
 }
@@ -674,7 +768,7 @@ Header
 #mainnav:not(.mainnav.toggled) li > ul.toggled,
 #mainnav:not(.mainnav.toggled) li:hover > ul {
 	opacity: 1;
-	padding-top: 10px;
+	padding-top: var(--sydney-space-2);
 	visibility: visible;
 	left: auto;
 	display: block !important;
@@ -693,7 +787,7 @@ Header
 	display: block;
 	line-height: 1;
 	background: #1c1c1c;
-	padding: 0 18px;
+	padding: 0 var(--sydney-space-4);
 	border-top: 1px solid #252525;
 	transition: all 0.3s ease;
 	word-wrap: break-word;
@@ -702,14 +796,14 @@ Header
 	color: #fff;
 }
 #mainnav li:hover > .sub-menu > li > a {
-	padding: 8px 18px;
+	padding: var(--sydney-space-2) var(--sydney-space-4);
 }
 /* Icons */
 #mainnav ul li::before {
 	font-family: "Fontawesome", "Font Awesome 5 Free";
 	color: #fff;
 	float: left;
-	margin: 5px 5px 0 0;
+	margin: var(--sydney-space-1) var(--sydney-space-1) 0 0;
 	font-size: 14px;
 	line-height: 1;
 	font-weight: 400;
@@ -731,8 +825,8 @@ Header
 	content: '';
 }
 .fw-menu-container {
-	padding-left: 60px;
-	padding-right: 60px;
+	padding-left: var(--sydney-space-12);
+	padding-right: var(--sydney-space-12);
 }	
 /* New header */
 .main-header {
@@ -752,8 +846,8 @@ Header
 	left: -9999em;
 }
 .site-header-inner {
-		padding-top: 15px;
-		padding-bottom: 15px;
+		padding-top: var(--sydney-space-3);
+		padding-bottom: var(--sydney-space-3);
 }
 .bottom-header-row #mainnav a,
 .main-header #mainnav a {
@@ -769,16 +863,16 @@ Header
 	background-color: #233452;
 	display: flex;
 	align-items: center;
-	padding: 5px 18px;
+	padding: var(--sydney-space-1) var(--sydney-space-4);
 	width: 100%;
 }
 .bottom-header-row #mainnav ul ul li:first-of-type,
 .main-header #mainnav ul ul li:first-of-type {
-	padding-top: 16px;
+	padding-top: var(--sydney-space-3);
 }
 .bottom-header-row #mainnav ul ul li:last-of-type,
 .main-header #mainnav ul ul li:last-of-type {
-	padding-bottom: 16px;
+	padding-bottom: var(--sydney-space-3);
 }
 
 .bottom-header_layout_4 #mainnav > div > ul > li:first-of-type,
@@ -795,7 +889,7 @@ Header
 }
 .header-contact i,
 .header-item.header-contact i {
-	margin-right: 5px;
+	margin-right: var(--sydney-space-1);
 }
 .header-item.header-woo {
 	display: flex;
@@ -816,18 +910,18 @@ Header
 	vertical-align: middle;
 }
 .sydney-offcanvas-menu .button {
-	margin-top: 30px;
+	margin-top: var(--sydney-space-6);
 }
 .sydney-offcanvas-menu #mainnav ul li a {
 	float: none !important;
 }
 .sydney-offcanvas-menu .header-contact a {
-	margin-bottom: 15px;
+	margin-bottom: var(--sydney-space-3);
 }
 .sydney-offcanvas-menu .header-contact {
 	background-color: transparent !important;
 	border: 0 !important;
-	margin-top: 30px;
+	margin-top: var(--sydney-space-6);
 	padding: 0 !important;
 }
 .sydney-offcanvas-menu svg {
@@ -840,7 +934,7 @@ Header
 	transition: all 0.4s;
 	top: 0;
 	box-shadow: 0 5px 15px 3px rgba(0, 0, 0, 0.07);
-	padding: 40px 30px 30px;
+	padding: var(--sydney-space-8) var(--sydney-space-6) var(--sydney-space-6);
 	margin: 0;
 	z-index: 99999;
 	background-color: var(--sydney-dark-background);
@@ -876,8 +970,8 @@ Header
 	width: calc(100% - 23px);
 	background: transparent;
 	border: 0;
-	padding-top: 10px;
-	padding-bottom: 10px;
+	padding-top: var(--sydney-space-2);
+	padding-bottom: var(--sydney-space-2);
 }
 .sydney-offcanvas-menu #mainnav ul li a,
 .sydney-offcanvas-menu #mainnav ul ul li a {
@@ -923,7 +1017,7 @@ Header
 	display: none;
 	margin: 0;
 	list-style: none;
-	padding-left: 10px;
+	padding-left: var(--sydney-space-2);
 	position: static;
 	float: none;
 	box-shadow: none;
@@ -939,10 +1033,10 @@ Header
 	visibility: visible;
 	opacity: 1;
 	width: 100%;
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 }
 .sydney-offcanvas-menu #mainnav li:hover > .sub-menu > li > a {
-	padding: 10px 18px;
+	padding: var(--sydney-space-2) var(--sydney-space-4);
 }
 .sydney-offcanvas-menu.toggled .menu {
 	display: block;
@@ -958,12 +1052,12 @@ Header
 	background: transparent !important;
 }
 	.mobile-header-item {
-		margin-bottom: 30px;
+		margin-bottom: var(--sydney-space-6);
 }
 .mobile-header-item.offcanvas-items {
 	display: flex;
 	flex-direction: column;
-	gap: 25px;
+	gap: var(--sydney-space-5);
 }
 .mobile-header-item.offcanvas-items > .header-item {
 	margin: 0;
@@ -997,7 +1091,7 @@ Header
 }
 .site-description {
 	color: #fff;
-	margin: 5px 0 0;
+	margin: var(--sydney-space-1) 0 0;
 }
 .header-elements {
 	display: -webkit-box;
@@ -1040,8 +1134,8 @@ Header
 			justify-content: flex-end;
 }
 	.header_layout_2 .header-col {
-		padding-left: 15px;
-		padding-right: 15px;
+		padding-left: var(--sydney-space-3);
+		padding-right: var(--sydney-space-3);
 }
 	.header_layout_1 .site-branding, .header_layout_3 .site-branding, .header_layout_5 .site-branding {
 		text-align: center;
@@ -1053,8 +1147,8 @@ Header
 		justify-content: flex-end;
 }
 	.main-header .top-header-row {
-		padding-top: 15px;
-		padding-bottom: 15px;
+		padding-top: var(--sydney-space-3);
+		padding-bottom: var(--sydney-space-3);
 }
 	.main-header.header_layout_3 .site-header-inner, .site-header.header_layout_4 .site-header-inner, .main-header.header_layout_5 .site-header-inner {
 		padding: 0;
@@ -1097,11 +1191,11 @@ Header
 	z-index: 999;
 }
 .bottom-header-inner {
-	padding-top: 15px;
-	padding-bottom: 15px;
+	padding-top: var(--sydney-space-3);
+	padding-bottom: var(--sydney-space-3);
 }
 .header-item {
-	margin-right: 25px;
+	margin-right: var(--sydney-space-5);
 	line-height: 1;
 	font-size: 14px;
 }
@@ -1110,7 +1204,7 @@ Header
 }
 .header-contact a {
 	display: block;
-	margin-bottom: 5px;
+	margin-bottom: var(--sydney-space-1);
 }
 .header-contact a:last-of-type {
 	margin-bottom: 0;
@@ -1126,9 +1220,10 @@ Header
 .header-search .icon-cancel.active {
 	display: inline-block;
 }
+/* Search close icon: the same 16px box as the search icon it replaces, so both share one centre. */
 .header-search .icon-cancel svg {
-	width: 20px;
-	height: 24px;
+	width: 16px;
+	height: 16px;
 }
 .icon-cancel {
 	cursor: pointer;
@@ -1137,7 +1232,7 @@ Header
 	position: absolute;
 	width: 100%;
 	top: auto;
-	padding: 20px;
+	padding: var(--sydney-space-4);
 	z-index: 999999;
 	left: -9999em;
 	opacity: 0;
@@ -1164,9 +1259,38 @@ Header
 	fill: #fff;
 }
 .header-search-form form button {
-	padding: 13px 24px !important;
+	padding: var(--sydney-space-3) var(--sydney-space-5) !important;
 	border-radius: 0 !important;
 	font-size: 14px !important;
+}
+/* Header search form: the field stretches to the button's height. */
+.header-search-form form label {
+	display: flex;
+}
+.header-search-form form .search-field {
+	height: auto;
+}
+/* New sites: the header search form rounds its outer corners, the field's start and the button's end. :where() keeps the button rule as specific as the square one above, so a radius set in Pro's search options still wins. */
+.sydney-design-v2 .header-search-form form .search-field {
+	border-start-start-radius: var(--sydney-radius);
+	border-end-start-radius: var(--sydney-radius);
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+:where(.sydney-design-v2) .header-search-form form button {
+	border-start-end-radius: var(--sydney-radius) !important;
+	border-end-end-radius: var(--sydney-radius) !important;
+}
+/* New sites: the builder header menu is 14px, its top-level items use weight 500, and the sticky header gets the card shadow: under the sticky row, or under the whole fixed header when every row is sticky, so no shadow falls between rows. */
+.sydney-design-v2 .shfb.shfb-header {
+	--bt-font-size-header-menu: 14px;
+}
+.sydney-design-v2 .shfb.shfb-header .main-navigation .menu > li > a {
+	font-weight: 500;
+}
+.sydney-design-v2 .shfb:not(.sticky-row-all) .shfb-sticky-header.sticky-active,
+.sydney-design-v2.sticky-header-active .shfb.has-sticky-header.sticky-row-all {
+	box-shadow: var(--sydney-card-shadow);
 }
 .header-search-form.active {
 	opacity: 1;
@@ -1205,8 +1329,8 @@ Header
 	}
 	.mobile-header {
 		display: block;
-		padding-top: 15px;
-		padding-bottom: 15px;
+		padding-top: var(--sydney-space-3);
+		padding-bottom: var(--sydney-space-3);
 	}
 	.mobile-header .align-right {
 		justify-content: flex-end;
@@ -1228,7 +1352,7 @@ Header
 	position: absolute;
     width: 100%;
     top: auto;
-	z-index: 999;
+	z-index: 1000;
 }
 @media (min-width: 1024px) {
 	.transparent-header .main-header:not(.sticky-active):not(.is-sticky),
@@ -1279,7 +1403,7 @@ Mobile navigation
 	width: 100%;
 	position: absolute;
 	background-color: #1c1c1c;
-	margin-top: 15px;
+	margin-top: var(--sydney-space-3);
 	z-index: 1000;
 }
 #mainnav-mobi {
@@ -1305,7 +1429,7 @@ Mobile navigation
 #mainnav-mobi ul > li > a {
 	display: block;
 	text-decoration: none;
-	padding: 10px 50px;
+	padding: var(--sydney-space-2) var(--sydney-space-10);
 	color: #fff;
 }
 .mainnav.toggled ul.sub-menu,
@@ -1326,17 +1450,17 @@ Mobile navigation
 }
 .mainnav.toggled > ul > li > ul > li >  a,
 #mainnav-mobi > ul > li > ul > li >  a {
-	padding-left: 70px !important
+	padding-left: var(--sydney-space-12) !important
 }
 .mainnav.toggled > ul > li > ul > li > ul > li a,
 #mainnav-mobi > ul > li > ul > li > ul > li a {
-	padding-left: 90px !important
+	padding-left: var(--sydney-space-16) !important
 }
 .mainnav.toggled ul.sub-menu > li > a,
 #mainnav-mobi ul.sub-menu > li > a {
 	display: block;
 	text-decoration: none;
-	padding: 10px 60px;
+	padding: var(--sydney-space-2) var(--sydney-space-12);
 	border-top-color: rgba(255,255,255,0.1);
 	transition: all 0.2s ease-out;
 }
@@ -1352,7 +1476,7 @@ Mobile navigation
 }
 
 #mainnav.toggled li > .sub-menu > li > a {
-	padding: 10px 50px;
+	padding: var(--sydney-space-2) var(--sydney-space-10);
 }
 
 #mainnav.toggled ul li ul:after {
@@ -1364,7 +1488,7 @@ Mobile navigation
 }
 
 #mainnav.toggled ul ul li {
-	padding: 0 14px;
+	padding: 0 var(--sydney-space-3);
 }
 
 .mainnav.toggled ul.sub-menu > li > a:hover,
@@ -1414,8 +1538,13 @@ Layout
 	opacity: 0.7;
 }
 .page-wrap {
-	padding: 83px 0 100px;
+	padding: var(--sydney-space-16) 0 var(--sydney-space-20);
 	clear: both;
+}
+/* Page wrapper padding on new sites. :where() keeps the rule as weak as
+   .page-wrap, so the Customizer's padding and the zero padding below still win. */
+:where(.sydney-design-v2) .page-wrap {
+	padding: var(--sydney-space-12) 0;
 }
 .page-template-page_front-page .page-wrap,
 .projects-template-post_full .page-wrap,
@@ -1423,10 +1552,10 @@ Layout
 	padding: 0;
 }
 .entry-post p {
-	margin-bottom: 24px;
+	margin-bottom: var(--sydney-space-5);
 }
 .entry-post img {
-	margin: 10px 0 20px;
+	margin: var(--sydney-space-2) 0 var(--sydney-space-4);
 }
 .header-slider,
 .owl-wrapper {
@@ -1454,39 +1583,53 @@ Parallax
 Blog
 --------------------------------------------------------------*/
 .single .hentry {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 .content-area.sidebar-left .post-wrap {
 	padding-right: 0;
 }
 .content-area.sidebar-left.no-sidebar {
 	float: none;
-	padding-left: 15px;
+	padding-left: var(--sydney-space-3);
 }
 .no-sidebar .content-area.sidebar-left {
-	padding-left: 15px;
+	padding-left: var(--sydney-space-3);
 }
 .content-area .post-wrap,
 .contact-form-wrap {
-	padding-right: 30px;
+	padding-right: var(--sydney-space-6);
 }
 .no-sidebar .page-wrap {
 	overflow-x: hidden;
 }
 .content-area.no-sidebar {
-	padding-left: 15px;
-	padding-right: 15px;
+	padding-left: var(--sydney-space-3);
+	padding-right: var(--sydney-space-3);
 }
 .no-sidebar .content-area .post-wrap {
 	padding-right: 0;
 	padding-left: 0;
 }
+/* No sidebar on new sites. Pages and other singulars carry no-sidebar on the
+   content area only, so they keep the 30px gap left for a sidebar. Pro has
+   the rule on every site. */
+.sydney-design-v2 .content-area.no-sidebar .post-wrap {
+	padding-right: 0;
+}
 .container-narrow {
-	max-width: 730px;
+	max-width: 780px;
 	margin-left: auto;
 	margin-right: auto;
 	float: none;
 	width: auto;
+}
+/* The single post featured image runs 60px past the narrow text column on each side, less where the viewport leaves no room. */
+@media (min-width: 1200px) {
+	.single .container-narrow .content-inner > .entry-thumb {
+		--sydney-thumb-bleed: calc(-1 * min(var(--sydney-space-12), max(0px, (100vw - 100%) / 2 - 15px)));
+		margin-left: var(--sydney-thumb-bleed);
+		margin-right: var(--sydney-thumb-bleed);
+	}
 }
 
 .entry-content > * {
@@ -1508,6 +1651,9 @@ body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page)
 	margin-top: 1.2em;
 	margin-bottom: 0.5em;
 }
+body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page) .entry-content .wc-block-cart__totals-title {
+	margin-top: 0;
+}
 .container-narrow .post-wrap {
 	padding-right: 0;
 }
@@ -1519,13 +1665,13 @@ body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page)
 }
 .content-area .entry-thumb {
 	text-align: center;
-	margin-bottom: 24px;
+	margin-bottom: var(--sydney-space-5);
 }
 .content-area .entry-thumb:empty {
 	margin: 0 !important;
 }
 .single .related-post .entry-thumb {
-	margin-bottom: 12px;
+	margin-bottom: var(--sydney-space-2);
 }
 .hentry .title-post {
 	margin: 0;
@@ -1534,7 +1680,7 @@ body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page)
 	padding: 0;
 }
 .posts-layout .hentry {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 .posts-layout .entry-title {
 	font-size: 32px;
@@ -1545,14 +1691,14 @@ body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page)
 	color: var(--sydney-headings-color);
 	text-decoration: underline;
 	display: inline-block;
-	margin-top: 20px;
+	margin-top: var(--sydney-space-4);
 }
 .single-post-author .author-link:hover,
 .posts-layout .read-more:hover {
 	color: var(--sydney-grey-color);
 }
 .posts-layout .entry-header {
-	margin-bottom: 24px;
+	margin-bottom: var(--sydney-space-5);
 }
 .posts-layout .entry-post p:last-of-type {
 	margin-bottom: 0;
@@ -1563,6 +1709,10 @@ body:not(.elementor-page):not(.panel-layout):not(.page-template-page_front-page)
 .posts-layout .entry-title a:hover {
 	color: var(--sydney-grey-color);
 }
+/* Archive post titles: Global Color 1 on hover. */
+.sydney-design-v2 .posts-layout .entry-title a:hover {
+	color: var(--sydney-global-color-1);
+}
 span.author.vcard {
 	padding: 0;
 	margin: 0;
@@ -1571,8 +1721,8 @@ span.author.vcard {
 .hentry blockquote {
 	background-color: var(--sydney-light-background);
 	font-size: 22px;
-	margin: 30px 0;
-	padding: 30px 30px 30px 40px;
+	margin: var(--sydney-space-6) 0;
+	padding: var(--sydney-space-6) var(--sydney-space-6) var(--sydney-space-6) var(--sydney-space-8);
 	position: relative;
 	font-style: normal;
 	border-left: 3px solid #000;
@@ -1592,8 +1742,11 @@ span.author.vcard {
 	font-size: 12px;
 }
 .hentry .wp-block-pullquote blockquote {
-	padding: 30px;
+	padding: var(--sydney-space-6);
 	border: 3px solid #000;
+}
+.wp-block-pullquote.has-background blockquote {
+	background-color: transparent;
 }
 .hentry .wp-block-pullquote p {
 	font-size: 32px;
@@ -1605,7 +1758,7 @@ span.author.vcard {
 	text-align: center;
 }
 .error-404 .page-content p {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .layout5 .hentry:after {
 	width: 0;
@@ -1617,6 +1770,46 @@ span.author.vcard {
 	display: flex;
 	-ms-flex-wrap: wrap;
 		flex-wrap: wrap;
+}
+.layout3 .posts-layout .hentry {
+	margin-bottom: var(--sydney-space-6);
+}
+.layout3 .posts-layout .content-inner {
+	height: 100%;
+}
+/* Only boxed cards draw the card shadow, so the hover swaps the variable and unboxed cards stay flat. */
+.posts-layout .content-inner {
+	transition: box-shadow 0.2s ease;
+}
+.posts-layout .content-inner:hover {
+	--sydney-card-shadow: var(--sydney-card-shadow-hover);
+}
+.sydney-design-v2 .layout3 .entry-thumb img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	width: 100%;
+}
+/* The card clips the featured image that bleeds to its edges, so only the image's top corners round. */
+.sydney-design-v2 .posts-layout .content-inner {
+	border-radius: var(--sydney-radius);
+	overflow: hidden;
+}
+.sydney-design-v2 .select2-container--default .select2-selection--single,
+.sydney-design-v2 select,
+.sydney-design-v2 textarea,
+.sydney-design-v2 input[type="text"],
+.sydney-design-v2 input[type="password"],
+.sydney-design-v2 input[type="date"],
+.sydney-design-v2 input[type="number"],
+.sydney-design-v2 input[type="email"],
+.sydney-design-v2 input[type="url"],
+.sydney-design-v2 input[type="search"],
+.sydney-design-v2 input[type="tel"],
+.sydney-design-v2 .nav-links .page-numbers,
+.sydney-design-v2 .comment-respond,
+.sydney-design-v2 .post-navigation .nav-links,
+.sydney-design-v2 .entry-content blockquote {
+	border-radius: var(--sydney-radius);
 }
 .posts-layout .post-align-center {
 	text-align: center;
@@ -1657,7 +1850,7 @@ span.author.vcard {
 	display: flex;
 }	
 .layout4 .entry-thumb, .layout6 .entry-thumb {
-	margin: 0 24px 0 0;
+	margin: 0 var(--sydney-space-5) 0 0;
 	height: 100%;
 }	
 .layout4 .entry-thumb a, .layout6 .entry-thumb a {
@@ -1684,7 +1877,7 @@ span.author.vcard {
 			order: 1;
 }	
 .layout4 .image-right .entry-thumb {
-	margin: 0 0 0 30px;
+	margin: 0 0 0 var(--sydney-space-6);
 }
 .list-image.image-left:empty {
 	display: none;
@@ -1695,15 +1888,15 @@ span.author.vcard {
 			order: 1;
 }	
 .layout6 article:nth-of-type(even) .list-image .entry-thumb {
-	margin: 0 0 0 24px;
+	margin: 0 0 0 var(--sydney-space-5);
 }	
 .no-sidebar .layout1,
 .no-sidebar .layout2 {
 	max-width: 920px;
 	margin-left: auto;
 	margin-right: auto;
-	padding-left: 15px !important;
-	padding-right: 15px !important;
+	padding-left: var(--sydney-space-3) !important;
+	padding-right: var(--sydney-space-3) !important;
 	float: none !important;
 }
 .single .meta-post a {
@@ -1723,13 +1916,13 @@ span.author.vcard {
 	display: table;
 }
 .single-meta .byline {
-	padding-left: 10px;
+	padding-left: var(--sydney-space-2);
 }	
 /* Post author bio */
 .single-post-author {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 	background-color: var(--sydney-light-background);
-	padding: 40px;
+	padding: var(--sydney-space-8);
 	text-align: center;
 }
 .single-post-author .author-avatar img {
@@ -1737,13 +1930,13 @@ span.author.vcard {
 }
 /* Related posts */
 .sydney-related-posts {
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 .related-post .entry-meta {
-	margin-bottom: 6px;
+	margin-bottom: var(--sydney-space-1);
 }
 .related-post .entry-title {
-	margin-top: 6px;
+	margin-top: var(--sydney-space-1);
 	margin-bottom: 0;
 }
 /* Meta */
@@ -1757,12 +1950,24 @@ span.author.vcard {
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	font-size: 12px;
-	margin-bottom: 15px;
+	margin-bottom: var(--sydney-space-3);
 }
+/* Post meta: a 20px round author avatar, flush with the meta item, 5px before the name and centred on it. White space pre keeps the space after "By", which flex would trim, and the top alignment keeps the byline as high as the other meta items. */
 .entry-meta .avatar {
+	width: 20px;
+	height: 20px;
 	border-radius: 50%;
-	margin-left: 5px;
+	margin-inline-end: var(--sydney-space-1);
 	vertical-align: middle;
+}
+.entry-meta .author:has(> .avatar) {
+	display: inline-flex;
+	align-items: center;
+	vertical-align: top;
+	white-space: pre;
+}
+.entry-meta .author:has(> .avatar) > a {
+	white-space: normal;
 }
 .entry-meta .author a.url {
 	color: var(--sydney-headings-color);
@@ -1775,8 +1980,18 @@ span.author.vcard {
 .entry-meta a:hover {
 	color: var(--sydney-headings-color);
 }
+/* Post meta: sentence case, no letter spacing, weight 500, Global Color 1 links on hover. The second hover selector outranks the single post meta color the theme prints. */
+.sydney-design-v2 .entry-meta {
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 500;
+}
+.sydney-design-v2 .entry-meta a:hover,
+.sydney-design-v2 .entry-header .entry-meta a:hover {
+	color: var(--sydney-global-color-1);
+}
 .entry-meta > * {
-	margin-right: 10px;
+	margin-right: var(--sydney-space-2);
 }
 .entry-meta > *:last-of-type {
 	margin-right: 0;
@@ -1789,7 +2004,7 @@ span.author.vcard {
 .entry-meta.delimiter-dot > *:after,
 .entry-meta.delimiter-vertical > *:after,
 .entry-meta.delimiter-horizontal > *:after {
-	padding: 0 10px;
+	padding: 0 var(--sydney-space-2);
 }
 .entry-meta.delimiter-dot > *:last-child:after,
 .entry-meta.delimiter-vertical > *:last-child:after,
@@ -1805,7 +2020,7 @@ span.author.vcard {
 	border-radius: 50%;
 	display: inline-block;
 	vertical-align: middle;
-	margin: 0 10px;
+	margin: 0 var(--sydney-space-2);
 	padding: 0;		
 }
 .entry-meta.delimiter-vertical > *:after {
@@ -1821,14 +2036,14 @@ span.author.vcard {
 Widgets
 --------------------------------------------------------------*/
 #secondary {
-	padding: 30px;
+	padding: var(--sydney-space-6);
 }
 .widget-area .widget {
 	position: relative;
-	margin-bottom: 60px;
+	margin-bottom: var(--sydney-space-12);
 }
 .widget-area .widget_block {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .widget-area .widget:last-child {
 	margin-bottom: 0;
@@ -1843,7 +2058,7 @@ Widgets
 .widget-area .widget-title {
 	font-size: 22px;
 	line-height: normal;
-	padding-bottom: 24px;
+	padding-bottom: var(--sydney-space-5);
 	margin: 0;
 }
 /* Block widgets print a bare heading without .widget-title, so they miss the 22px rule above and would inherit the 32px h2 size. */
@@ -1857,7 +2072,8 @@ Widgets
 	line-height: normal;
 }
 .widget-area .widget ul li {
-	padding: 5px 0;
+	padding: var(--sydney-space-1) 0;
+	margin-block-start: 0;
 }
 .widget-area .widget ul li:first-child {
 	padding-top: 0;
@@ -1882,8 +2098,8 @@ Widgets
 	font-size: 13px;
 	color: var(--sydney-grey-color);
 	border: 1px solid var(--sydney-border-color);
-	padding: 7px 15px;
-	margin: 4px;
+	padding: var(--sydney-space-1) var(--sydney-space-3);
+	margin: var(--sydney-space-1);
 	margin-left: 0;
 }
 .widget-tags .tag-list a:hover {
@@ -1893,7 +2109,19 @@ Widgets
 	max-width: 100%;
 }
 .wp-block-search__button.has-icon {
-	padding: 12px !important;
+	padding: var(--sydney-space-2) !important;
+}
+.wp-block-search__button-inside .wp-block-search__inside-wrapper .wp-block-search__input {
+	border: none;
+}
+.wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	border-color: var(--sydney-border-color);
+}
+.wp-block-search__button-inside .wp-block-search__inside-wrapper:focus-within {
+	border-color: var(--sydney-global-color-1);
+}
+.sydney-design-v2 .wp-block-search__button-inside .wp-block-search__inside-wrapper {
+	border-radius: var(--sydney-radius);
 }
 /*--------------------------------------------------------------
 Blog single
@@ -1902,9 +2130,9 @@ Blog single
 .tags-links a {
 	display: inline-block;
 	background-color: var(--sydney-grey-color);
-	padding: 2px 10px;
+	padding: 2px var(--sydney-space-2);
 	color: #fff;
-	margin: 0 4px;
+	margin: 0 var(--sydney-space-1);
 	font-size: 12px;
 	text-transform: uppercase;
 	font-weight: 600;
@@ -1925,7 +2153,7 @@ Footer
 	background-color: #252525;
 }
 .footer-widgets .widget {
-	margin-bottom: 30px;
+	margin-bottom: var(--sydney-space-6);
 }
 .footer-widgets .widget:last-of-type {
 	margin-bottom: 0;
@@ -1934,16 +2162,16 @@ Footer
 	text-transform: uppercase;
 	color: #fff;
 	line-height: normal;
-	margin: 5px 0 0;
+	margin: var(--sydney-space-1) 0 0;
 }
 .footer-widgets,
 .footer-widgets a {
 	color: #666666;
 }
 .footer-widgets-grid {
-	padding: 95px 0;
+	padding: var(--sydney-space-20) 0;
 	display: grid;
-	gap: 30px;
+	gap: var(--sydney-space-6);
 }
 .footer-widgets-grid.footer-layout-2 {
 	grid-template-columns: repeat(2, 1fr);
@@ -1997,7 +2225,7 @@ Footer
 Bottom
 --------------------------------------------------------------*/
 .site-info {
-	padding: 20px 0;
+	padding: var(--sydney-space-4) 0;
 }
 .site-footer {
 	background-color: #1c1c1c;
@@ -2013,7 +2241,7 @@ Bottom
 	text-align: right;
 }
 .social-profile a {
-	margin-right: 20px;
+	margin-right: var(--sydney-space-4);
 }
 .social-profile a:last-of-type {
 	margin-right: 0;
@@ -2110,7 +2338,7 @@ Go to top button
 	display: block;
 	line-height: 1;
 	text-align: center;
-	padding: 15px;
+	padding: var(--sydney-space-3);
 	visibility: hidden;
 	opacity: 0;
 	z-index: 9999;
@@ -2132,7 +2360,7 @@ Go to top button
 	bottom : 11px;
 }
 .go-top span {
-	margin-right: 7px;
+	margin-right: var(--sydney-space-1);
 	vertical-align: middle;
 }
 
@@ -2140,21 +2368,28 @@ Go to top button
 -------------------------------------------------------------- */
 .sydney_contact_info_widget span {
 	color: var(--sydney-global-color-1);
-	margin-right: 15px;
+	margin-right: var(--sydney-space-3);
 }
 .sydney_contact_info_widget div {
-	margin-bottom: 10px;
+	margin-bottom: var(--sydney-space-2);
 }
 
 /* Button
 -------------------------------------------------------------- */
+/* A link with the button class gets the button padding and border from the
+   generated CSS, so it must be a box: left inline, a label that wraps splits
+   the border on each line. WooCommerce's own button rule only covers links
+   inside .woocommerce, which plugin pages such as a wishlist are not. */
+:where(a.button) {
+	display: inline-block;
+}
 .roll-button {
 	position: relative;
 	display: inline-block;
 	font-size: 13px;
 	line-height: 24px;
 	font-weight: 500;
-	padding: 12px 35px;
+	padding: var(--sydney-space-2) var(--sydney-space-7);
 	letter-spacing: 1px;
 	color: #fff;
 	text-transform: uppercase;
@@ -2174,10 +2409,53 @@ Go to top button
 .roll-button.border.text-white {
 	color: #fff;
 }
+/* New sites: buttons and the back to top button round with the corner radius through their own variable. A saved radius setting prints its rule after this one. :where() keeps each selector as specific as that rule, so owner CSS still wins, and the second WooCommerce form covers the body's own woocommerce class. */
+:where(.sydney-design-v2) button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle)),
+:where(.sydney-design-v2) .roll-button,
+:where(.sydney-design-v2) a.button,
+:where(.sydney-design-v2) .wp-block-button__link,
+:where(.sydney-design-v2) input[type="button"],
+:where(.sydney-design-v2) input[type="reset"],
+:where(.sydney-design-v2) input[type="submit"],
+:where(.sydney-design-v2) .wp-element-button,
+:where(.sydney-design-v2) .woocommerce #respond input#submit,
+.woocommerce:where(.sydney-design-v2) #respond input#submit,
+:where(.sydney-design-v2) .woocommerce a.button,
+.woocommerce:where(.sydney-design-v2) a.button,
+:where(.sydney-design-v2) .woocommerce button.button,
+.woocommerce:where(.sydney-design-v2) button.button,
+:where(.sydney-design-v2) .woocommerce input.button,
+.woocommerce:where(.sydney-design-v2) input.button {
+	border-radius: var(--sydney-button-radius, var(--sydney-radius));
+}
+:where(.sydney-design-v2) .go-top.show {
+	border-radius: var(--sydney-scrolltop-radius, var(--sydney-radius));
+}
 .more-button {
 	display: table;
-	margin: 30px auto 0;
+	margin: var(--sydney-space-6) auto 0;
 	clear: both;
+}
+/* Buttons on new sites: one weight, no letter spacing and line height 1 for
+   every button type. With the 2px border set after the base button rule,
+   the default 15px padding and 12px font size, they are all 46px high. */
+.sydney-design-v2 button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle)),
+.sydney-design-v2 .roll-button,
+.sydney-design-v2 a.button,
+.sydney-design-v2 .wp-block-button__link,
+.sydney-design-v2 .wp-element-button,
+.sydney-design-v2 input[type="button"],
+.sydney-design-v2 input[type="reset"],
+.sydney-design-v2 input[type="submit"],
+.sydney-design-v2 .shfb-component-button .button {
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1;
+}
+/* The search block's button on new sites: Global Color 1 instead of core's
+   grey. The :where() keeps a button color saved in the Customizer winning. */
+:where(.sydney-design-v2) .wp-block-search__button {
+	background-color: var(--sydney-global-color-1);
 }
 
 /* Elements
@@ -2194,7 +2472,7 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
 	color: var(--sydney-headings-color);
 }
 .text-color { color: var(--sydney-global-color-1);}
-button,
+button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle)),
 input[type="button"],
 input[type="reset"],
 input[type="submit"],
@@ -2204,7 +2482,46 @@ div.wpforms-container-full:not(.wpforms-render-modern) .wpforms-form .wpforms-pa
 	background-color: var(--sydney-global-color-1);
 	border: 1px solid var(--sydney-global-color-1);
 }
-button:hover,
+/* Buttons on new sites: a 2px border. The bare button stays at the rule
+   above's specificity, so it wins by order and a component that resets its
+   own button's border with one class still wins. */
+:where(.sydney-design-v2) button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle)),
+.sydney-design-v2 .roll-button,
+.sydney-design-v2 a.button,
+.sydney-design-v2 input[type="button"],
+.sydney-design-v2 input[type="reset"],
+.sydney-design-v2 input[type="submit"],
+.sydney-design-v2 .shfb-component-button .button {
+	border-width: 2px;
+	border-style: solid;
+}
+/* Disabled buttons on new sites: faded. Disabled ones also take no pointer
+   events, so no hover style applies and they keep their rest colors. The
+   disabled class keeps them, because scripts handle clicks on such buttons.
+   The bare button stays at the base rule's specificity, like the border. */
+:where(.sydney-design-v2) button:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 .roll-button:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 a.button:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 .wp-block-button__link:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 .wp-element-button:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 input[type="button"]:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 input[type="reset"]:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 input[type="submit"]:is(:disabled, [disabled], .disabled),
+.sydney-design-v2 .shfb-component-button .button:is(:disabled, [disabled], .disabled) {
+	opacity: 0.5;
+}
+:where(.sydney-design-v2) button:is(:disabled, [disabled]),
+.sydney-design-v2 .roll-button:is(:disabled, [disabled]),
+.sydney-design-v2 a.button:is(:disabled, [disabled]),
+.sydney-design-v2 .wp-block-button__link:is(:disabled, [disabled]),
+.sydney-design-v2 .wp-element-button:is(:disabled, [disabled]),
+.sydney-design-v2 input[type="button"]:is(:disabled, [disabled]),
+.sydney-design-v2 input[type="reset"]:is(:disabled, [disabled]),
+.sydney-design-v2 input[type="submit"]:is(:disabled, [disabled]),
+.sydney-design-v2 .shfb-component-button .button:is(:disabled, [disabled]) {
+	pointer-events: none;
+}
+button:not(:where(.wp-block-tab-list button, .wp-block-playlist button, .wp-block-accordion-heading__toggle, .wc-block-components-button)):hover,
 input[type="button"]:hover,
 input[type="reset"]:hover,
 input[type="submit"]:hover,
@@ -2223,6 +2540,12 @@ div.wpforms-container-full.wpforms-render-modern .wpforms-page-button {
 	   CSS that sets height:auto on the submit button (shipped by some starter
 	   sites) can't collapse it. min-height is unaffected by a height override. */
 	min-height: var(--wpforms-button-size-height);
+}
+/* WPForms modern buttons on new sites: weight 500, like every other button. */
+.sydney-design-v2 div.wpforms-container-full.wpforms-render-modern button[type="submit"],
+.sydney-design-v2 div.wpforms-container-full.wpforms-render-modern input[type="submit"],
+.sydney-design-v2 div.wpforms-container-full.wpforms-render-modern .wpforms-page-button {
+	font-weight: 500;
 }
 
 textarea:focus,
@@ -2318,18 +2641,18 @@ Integrations
 .page-template-page_front-page.elementor-page .page-wrap .content-wrapper,
 .page-template-page_front-page.fl-builder .page-wrap .content-wrapper {
 	width: 100%;
-	padding: 0 15px;
+	padding: 0 var(--sydney-space-3);
 }
 
 .fl-widget .widgettitle,
 div[class*="elementor-widget-wp-widget-sydney"] h5 {
 	text-align: center;
-	margin-bottom: 50px;
+	margin-bottom: var(--sydney-space-10);
 	position: relative;
 	font-weight: 600;
 	line-height: normal;
 	text-transform: uppercase;
-	padding-bottom: 10px;
+	padding-bottom: var(--sydney-space-2);
 	font-size: 32px;
 }
 /* Mailchimp for WordPress */
@@ -2343,9 +2666,9 @@ div[class*="elementor-widget-wp-widget-sydney"] h5 {
 /* Yoast SEO breadcrumbs */
 .sydney-breadcrumbs {
     background-color: var(--sydney-light-background);
-    padding: 15px;
-    margin-bottom: 30px;
-    margin-right: 20px;
+    padding: var(--sydney-space-3);
+    margin-bottom: var(--sydney-space-6);
+    margin-right: var(--sydney-space-4);
 }
 .sydney-breadcrumbs,
 .sydney-breadcrumbs a {
@@ -2395,7 +2718,7 @@ SVGs
 .single-meta .sydney-svg-icon {
 	width: 14px;
 	height: 20px;
-	margin-right: 7px;
+	margin-right: var(--sydney-space-1);
 }
 .wp-custom-header button {
 	fill: #fff;
@@ -2450,10 +2773,10 @@ SVGs
 		margin-bottom: 0 !important;
 	}
 	.margin-bottom-device {
-		margin-bottom: 50px;
+		margin-bottom: var(--sydney-space-10);
 	}
 	.margin-top-device {
-		margin-top: 50px;
+		margin-top: var(--sydney-space-10);
 	}
 	.content-area .post-wrap,
 	.contact-form-wrap {
@@ -2461,10 +2784,10 @@ SVGs
 	}
 	.contact-form-aside,
 	.widget-area {
-		margin-top: 50px;
+		margin-top: var(--sydney-space-10);
 	}
 	.footer-widgets .widget {
-		margin-bottom: 50px;
+		margin-bottom: var(--sydney-space-10);
 	}						
 }
 @media only screen and (max-width: 1024px) {
@@ -2480,7 +2803,7 @@ SVGs
 	}		
 	.posts-navigation {
 		overflow: hidden;
-		margin-bottom: 30px;
+		margin-bottom: var(--sydney-space-6);
 	}
 	#mainnav {
 		display: none;
@@ -2489,8 +2812,8 @@ SVGs
 		display: block;
 	}	
 	.fw-menu-container {
-		padding-left: 30px;
-		padding-right: 30px;
+		padding-left: var(--sydney-space-6);
+		padding-right: var(--sydney-space-6);
 	}			
 }
 @media only screen and (max-width: 780px) {
@@ -2533,7 +2856,7 @@ SVGs
 		width: 100% !important;
 	}
 	.posts-layout .list-image .entry-thumb {
-		margin: 0 0 30px !important;
+		margin: 0 0 var(--sydney-space-6) !important;
 	}
 	.col-grow-mobile {
 		-webkit-box-flex: 1;
@@ -2545,17 +2868,17 @@ SVGs
 		max-width: 100%;
 	}
 	.roll-button {
-		padding: 10px 30px;
+		padding: var(--sydney-space-2) var(--sydney-space-6);
 	}
 	.comment-list .children {
-		margin-left: 75px;
+		margin-left: var(--sydney-space-16);
 	}
 	.social-menu-widget a:before {
 		font-size: 42px;
 	}
 	.btn-menu {
 		float: none;
-		margin: 15px auto 0;
+		margin: var(--sydney-space-3) auto 0;
 	}
 	.header-wrap {
 		text-align: center;
@@ -2564,8 +2887,8 @@ SVGs
 		top: auto;
 	}
 	.site-header.float-header {
-		padding-top: 20px;
-		padding-bottom: 20px;
+		padding-top: var(--sydney-space-4);
+		padding-bottom: var(--sydney-space-4);
 	}
 	.fluid-width-video-wrapper + #wp-custom-header-video-button {
 		display: none;
@@ -2578,7 +2901,7 @@ SVGs
 		text-align: center;
 	}
 	.site-info .social-profile {
-		margin-top: 15px;;
+		margin-top: var(--sydney-space-3);;
 	}				
 	input, optgroup, select, textarea {
 		max-width: 100%;
@@ -2591,6 +2914,12 @@ SVGs
 			width: 100%;
 	}
 }
+/* The cookies consent label stays on its checkbox's line. Bootstrap makes
+   labels inline-block, which dropped a long one below the checkbox. */
+.comment-form-cookies-consent label {
+	display: inline;
+}
+
 @media only screen and (max-width: 575px) {
 	.post-navigation .nav-previous, 
 	.post-navigation .nav-next {
@@ -2598,12 +2927,8 @@ SVGs
 		float: none;
 		text-align: left;
 		text-align: center;
-		padding: 15px;
+		padding: var(--sydney-space-3);
 	}
-	.post-navigation .nav-previous {
-		border: 0;
-		border-bottom:1px solid rgba(0, 16, 46, 0.1);
-	}	
 	#commentform .comment-form-email,
 	#commentform .comment-form-url {
 		width: 100%;
@@ -2611,7 +2936,7 @@ SVGs
 		margin-right: 0;
 	}
 	.comment-respond {
-		padding: 20px;
+		padding: var(--sydney-space-4);
 	}		
 }
 
@@ -2668,6 +2993,12 @@ SVGs
 :root .site :where(a:where(:not(.wp-element-button))) {
 	text-decoration: none !important;
 }
+/* Content links on new sites: weight 500 and underlined, which beats the rule above. Buttons, menus, split-post page numbers, links in headings and bold text, Elementor widgets other than the text editor, WooCommerce, and the theme's and WooCommerce's link buttons stay without, which covers every link the generated link colors leave alone. */
+.sydney-design-v2 .entry-content a:not(.button):not(.elementor-button-link):not(.wp-block-button__link):not(:where(.has-link-color a, .wp-block-post-title a, .wp-block-latest-posts__post-title)):not(:where(.wp-element-button, .wp-block-file__button, .elementor-button, .wp-block-navigation a, .elementor-nav-menu a, .page-links a, h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, strong a, b a, .elementor-widget:not(.elementor-widget-text-editor) a, .woocommerce a, .roll-button, .checkout-button, .wc-block-components-button, .woocommerce-info a, .woocommerce-message a, .woocommerce-error a)) {
+	font-weight: 500;
+	text-decoration: underline !important;
+	text-underline-offset: 2px;
+}
 .wp-block-post {
 	width: 100% !important;
 }
@@ -2675,9 +3006,14 @@ SVGs
 	font-weight: 600;
 	background-color: var(--sydney-button-background);
 }
-.wp-block-button__link:hover {
+.wp-block-button__link:hover,
+.wc-block-components-button:where(:not(.is-link)):hover {
 	opacity: 0.85;
 	color: #fff;
+}
+/* Block buttons on new sites: a solid hover. The :where() keeps the fade's specificity. */
+:where(.sydney-design-v2) .wp-block-button__link:hover {
+	opacity: 1;
 }
 .is-style-outline .wp-block-button__link,
 .wp-block-button__link.is-style-outline {
@@ -2694,24 +3030,25 @@ SVGs
 	border-color: var(--sydney-button-background);
 	color: #fff;
 }
+/* Outline buttons on new sites hover like Fill buttons: Global Color 2. */
+.sydney-design-v2 .wp-block-button.is-style-outline a:not(.has-text-color):hover {
+	background-color: var(--sydney-global-color-2);
+	border-color: var(--sydney-global-color-2);
+}
+/* Outline buttons with their own text color on new sites stay transparent
+   on hover, as in the editor. */
+.sydney-design-v2 .wp-block-button.is-style-outline .wp-block-button__link.has-text-color:not(.has-background):hover {
+	background-color: transparent;
+}
 
 .post-template-post_nosidebar .content-area {
 	max-width: 805px;
 	margin-left: auto;
 	margin-right: auto;
 }
-.post-template-post_nosidebar .alignfull,
-.post-template-post_nosidebar .wp-block-cover-image {
-	max-width: 100vw;
-	width: auto;
-	margin-left: -182px;
-	margin-right: -182px;
-}
-.post-template-post_nosidebar .alignwide {
-	max-width: none;
-    width: calc(100% + 200px);
-    position: relative;
-    left: -100px;
+.post-template-post_nosidebar .page-wrap,
+.post-template-post_full .page-wrap {
+	overflow-x: clip;
 }
 
 .page-template-page_front-page .alignfull {
@@ -2732,17 +3069,32 @@ SVGs
 }
 @media (min-width: 1024px) {
 	.no-sidebar .entry-content .alignfull {
-		margin: 20px calc(50% - 50vw);
+		margin: var(--sydney-space-4) calc(50% - 50vw);
 		max-width: 100vw;
 		width: 100vw;	
 	}
 	.no-sidebar .entry-content .alignwide {
-		margin: 20px calc(25% - 25vw);
+		margin: var(--sydney-space-4) calc(25% - 25vw);
 		width: auto;
 	}	
+	.post-template-post_nosidebar .entry-content > .alignfull,
+	.post-template-post_nosidebar .entry-content > .wp-block-cover-image,
+	.post-template-post_full .site-main > .alignfull {
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+		max-width: 100vw;
+		width: 100vw;
+	}
+	.post-template-post_nosidebar .entry-content > .alignwide,
+	.post-template-post_full .site-main > .alignwide,
+	.page-template-page_front-page .entry-content > .alignwide {
+		margin-left: calc(25% - 25vw);
+		margin-right: calc(25% - 25vw);
+		width: auto;
+	}
 }
 .wp-block-group.has-background {
-	padding: 20px 30px;
+	padding: var(--sydney-space-4) var(--sydney-space-6);
 }
 .is-layout-flex.is-vertical > .wp-block-image.is-resized img {
 	max-width: none;
@@ -2791,8 +3143,8 @@ SVGs
 }
 @media (min-width: 991px) {
 	.content-area.sidebar-left {
-		padding-right: 15px;
-		padding-left: 60px;
+		padding-right: var(--sydney-space-3);
+		padding-left: var(--sydney-space-12);
 		float: right;
 	}
 }

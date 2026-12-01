@@ -6,7 +6,7 @@
 	.single-lp_course .sidebar-left .post-wrap,
 	.post-type-archive-lp_course .sidebar-left .post-wrap {
 		padding-right: 0;
-		padding-left: 50px;
+		padding-left: var(--sydney-space-10);
 	}
 }
 #learn-press-user-profile #learn-press-profile-header {

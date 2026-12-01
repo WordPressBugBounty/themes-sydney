@@ -17,6 +17,12 @@ function sydney_migrate_blog_layout() {
         return;
     }
 
+    // New sites keep the grid as an unsaved default.
+    if ( ! sydney_is_legacy_design() ) {
+        set_theme_mod( 'sydney_migrate_blog_layout_flag', true );
+        return;
+    }
+
     //Migrate blog layout
     $layout = get_theme_mod( 'blog_layout', 'classic-alt' );
 
@@ -84,6 +90,12 @@ function sydney_migrate_typography() {
     $flag = get_theme_mod( 'sydney_migrate_typography', false );
 
     if ( true === $flag ) {
+        return;
+    }
+
+    // New sites keep the type sizes as unsaved defaults.
+    if ( ! sydney_is_legacy_design() ) {
+        set_theme_mod( 'sydney_migrate_typography', true );
         return;
     }
 
@@ -271,17 +283,6 @@ add_action( 'after_switch_theme', 'sydney_footer_default_colors' );
 
 
 /**
- * Set local Google Fonts by default
- * 
- */
-function sydney_default_local_google_fonts() {
-    set_theme_mod( 'perf_google_fonts_local', 1 );
-}
-if ( ! sydney_is_pro() ) {
-	add_action( 'after_switch_theme', 'sydney_default_local_google_fonts' );
-}
-
-/**
  * Migrate primary color to global color 1
  * 
  */
@@ -415,32 +416,6 @@ if ( ! sydney_is_pro() ) {
 }
 
 /**
- * Update settings
- * 
- * @since 2.54
- */
-function sydney_update_settings_2_54() {
-    // Enable page min height
-    $flag = get_theme_mod( 'sydney_enable_page_min_height_flag', false );
-
-    if ( true !== $flag ) {
-        set_theme_mod( 'sydney_enable_page_min_height', true );
-        set_theme_mod( 'sydney_enable_page_min_height_flag', true );
-    }
-
-    // Default sticky background
-    $flag = get_theme_mod( 'sydney_default_sticky_background_flag', false );
-
-    if ( true !== $flag ) {
-        set_theme_mod( 'sydney_header_row__main_header_row_sticky_background_color', '#ffffff' );
-        set_theme_mod( 'sydney_default_sticky_background_flag', true );
-    }
-}
-if ( ! sydney_is_pro() ) {
-	add_action( 'after_switch_theme', 'sydney_update_settings_2_54' );
-}
-
-/**
  * Set footer border opacity defaults for new users
  * 
  * @since 2.56
@@ -473,6 +448,12 @@ function sydney_hf_mobile_offcanvas_background() {
     $flag = get_theme_mod( 'sydney_hf_mobile_offcanvas_background_flag', false );
 
     if ( true === $flag ) {
+        return;
+    }
+
+    // New sites link the drawer to Global Color 6 by default instead.
+    if ( ! sydney_is_legacy_design() ) {
+        set_theme_mod( 'sydney_hf_mobile_offcanvas_background_flag', true );
         return;
     }
 
@@ -542,11 +523,11 @@ add_action( 'after_switch_theme', 'sydney_use_height_for_logo' );
 
 /**
  * Setup Checklist
- * Enable the dashboard Setup tab for new users only. Existing sites that
+ * Enable the Setup Checklist page for new users only. Existing sites that
  * update into the version that ships this feature never trigger
  * `after_switch_theme` and therefore never get the eligibility flag, so the
- * tab stays hidden for them. Sites that newly switch to Sydney from a
- * non-Sydney theme do get the flag and see the checklist until they finish.
+ * page stays hidden for them. Sites that newly switch to Sydney from a
+ * non-Sydney theme do get the flag and see the checklist until they dismiss it.
  */
 function sydney_setup_checklist_enable_for_new_users( $old_theme_name ) {
     if ( get_option( 'sydney_setup_checklist_eligible' ) ) {
@@ -558,6 +539,60 @@ function sydney_setup_checklist_enable_for_new_users( $old_theme_name ) {
     update_option( 'sydney_setup_checklist_eligible', 1 );
 }
 add_action( 'after_switch_theme', 'sydney_setup_checklist_enable_for_new_users' );
+
+/**
+ * Setup Checklist
+ * Carry the manual ticks the old Setup tab stored per admin over to the
+ * Setup Checklist page's recorded completions, then delete the old meta.
+ * Ticks whose item the page detects on its own (logo, menu, homepage) or no
+ * longer lists (Merchant) are dropped.
+ */
+function sydney_migrate_setup_checklist_state() {
+	if ( get_option( 'sydney_setup_checklist_state_migrated' ) ) {
+		return;
+	}
+
+	$map = array(
+		'header_layout'  => 'header_customized',
+		'mobile_layout'  => 'header_customized',
+		'footer_layout'  => 'footer_customized',
+		'footer_credits' => 'footer_customized',
+		'global_colors'  => 'brand_style_customized',
+		'typography'     => 'brand_style_customized',
+		'blog_layout'    => 'blog_customized',
+		'single_posts'   => 'blog_customized',
+		'shop_layout'    => 'shop_customized',
+		'product_layout' => 'product_customized',
+	);
+
+	$user_ids = get_users(
+		array(
+			'meta_key' => 'sydney_setup_checklist_state', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'fields'   => 'ID',
+		)
+	);
+
+	foreach ( $user_ids as $user_id ) {
+		$old_state   = get_user_meta( $user_id, 'sydney_setup_checklist_state', true );
+		$completions = get_user_meta( $user_id, 'sydney_setup_checklist_completions', true );
+		$completions = is_array( $completions ) ? $completions : array();
+
+		foreach ( $map as $old_slug => $signal ) {
+			if ( is_array( $old_state ) && ! empty( $old_state[ $old_slug ] ) ) {
+				$completions[ $signal ] = true;
+			}
+		}
+
+		if ( ! empty( $completions ) ) {
+			update_user_meta( $user_id, 'sydney_setup_checklist_completions', $completions );
+		}
+
+		delete_user_meta( $user_id, 'sydney_setup_checklist_state' );
+	}
+
+	update_option( 'sydney_setup_checklist_state_migrated', 1, false );
+}
+add_action( 'admin_init', 'sydney_migrate_setup_checklist_state' );
 
 /**
  * YITH Compare icon migration for existing installs.
@@ -578,3 +613,70 @@ function sydney_yith_compare_icon_migration() {
 	}
 }
 add_action( 'init', 'sydney_yith_compare_icon_migration', 5 );
+
+/**
+ * When Sydney was first used on this site, kept across theme switches.
+ *
+ * Recorded on the first request that loads either edition. A site that
+ * already has saved Sydney settings but no stored date gets 1: an existing
+ * site whose real start date is unknown.
+ *
+ * @return int Unix timestamp, or 1 for an existing site without a date.
+ */
+function sydney_get_install_time() {
+	$time = (int) get_option( 'sydney_theme_installed_time' );
+
+	if ( ! $time ) {
+		$time = sydney_has_saved_settings() ? 1 : time();
+		update_option( 'sydney_theme_installed_time', $time );
+	}
+
+	return $time;
+}
+
+/**
+ * Store the install time on the first request that loads either edition.
+ *
+ * Priority 0 runs it before sydney_setup(), which saves the
+ * forked_owl_carousel theme mod on every request and would make a fresh
+ * site read as one with saved settings.
+ */
+function sydney_record_install_time() {
+	sydney_get_install_time();
+}
+add_action( 'after_setup_theme', 'sydney_record_install_time', 0 );
+
+/**
+ * Whether the site has saved Sydney settings: in the active theme (child
+ * theme included), in its parent, or in free Sydney, whose settings remain
+ * after a move to Sydney Pro.
+ *
+ * Ignores what WordPress writes on its own: activation stores
+ * (array) get_option( 'mods_' . $new_name ), which gives [ 0 => false ],
+ * plus nav_menu_locations, and wp_get_custom_css_post() sets
+ * custom_css_post_id when it reads the custom CSS.
+ *
+ * @return bool
+ */
+function sydney_has_saved_settings() {
+	$ignored = array( 'nav_menu_locations', 'sidebars_widgets', 'custom_css_post_id' );
+	$sources = array(
+		get_theme_mods(),
+		get_option( 'theme_mods_' . get_template() ),
+		get_option( 'theme_mods_sydney' ),
+	);
+
+	foreach ( $sources as $mods ) {
+		if ( ! is_array( $mods ) ) {
+			continue;
+		}
+
+		foreach ( array_keys( $mods ) as $key ) {
+			if ( is_string( $key ) && ! in_array( $key, $ignored, true ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
+}

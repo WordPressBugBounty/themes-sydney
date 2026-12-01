@@ -13,9 +13,15 @@ License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 b) Bootstrap
-All files from the /bootstrap folder are from the Bootstrap v3.1.1 package.
+All files from the /css/bootstrap folder are from a Bootstrap v3.3.2 Customizer build, with its normalize.css replaced by modern-normalize.
 Resource URI: http://getbootstrap.com/
-Copyright: 2011-2014 Twitter, Inc
+Copyright: 2011-2015 Twitter, Inc
+License: MIT
+License URI: http://opensource.org/licenses/MIT
+
+modern-normalize
+Resource URI: https://github.com/sindresorhus/modern-normalize
+Copyright: Sindre Sorhus
 License: MIT
 License URI: http://opensource.org/licenses/MIT
 
@@ -81,6 +87,20 @@ Resource URI: http://isotope.metafizzy.co
 License: MIT/GPL
 License URI: http://opensource.org/licenses/MIT
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
+
+m) Lucide
+Header interface icons, strokes expanded to filled paths.
+Copyright: 2026 Lucide Icons and Contributors; icons derived from Feather 2013-present Cole Bemis
+Resource URI: https://lucide.dev
+License: ISC; icons derived from Feather: MIT
+License URI: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+
+n) Tabler Icons
+Header search icon, strokes expanded to filled paths.
+Copyright: 2020-2026 Paweł Kuna
+Resource URI: https://tabler.io/icons
+License: MIT
+License URI: http://opensource.org/licenses/MIT
 
 III. Documentation
 

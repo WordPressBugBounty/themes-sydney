@@ -95,11 +95,11 @@ foreach ( $post_types as $current_post_type ) {
 		)
 	) );
 
-	//Sidebar
+	//Sidebar. New sites start with it off.
 	$wp_customize->add_setting(
 		'sidebar_single_' . $current_post_type->name,
 		array(
-			'default'           => 1,
+			'default'           => sydney_is_legacy_design() ? 1 : 0,
 			'sanitize_callback' => 'sydney_sanitize_checkbox',
 		)
 	);
@@ -131,7 +131,7 @@ foreach ( $post_types as $current_post_type ) {
 				'sidebar-right'     => esc_html__( 'Right', 'sydney' ),
 			),
 			'active_callback'   => function() use ( $current_post_type ) {
-				$enable = get_theme_mod( 'sidebar_single_' . $current_post_type->name, 1 );
+				$enable = get_theme_mod( 'sidebar_single_' . $current_post_type->name, sydney_is_legacy_design() ? 1 : 0 );
 
 				if ( $enable ) {
 					return true;

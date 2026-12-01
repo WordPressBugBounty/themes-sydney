@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'athemes/sydney',
-        'pretty_version' => 'dev-335d635b1718b7801849662a6d50496f27465498',
-        'version' => 'dev-335d635b1718b7801849662a6d50496f27465498',
-        'reference' => '335d635b1718b7801849662a6d50496f27465498',
+        'pretty_version' => 'dev-6d2b2d09e83a6808911d7c630057f01b5197ea0a',
+        'version' => 'dev-6d2b2d09e83a6808911d7c630057f01b5197ea0a',
+        'reference' => '6d2b2d09e83a6808911d7c630057f01b5197ea0a',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'athemes/sydney' => array(
-            'pretty_version' => 'dev-335d635b1718b7801849662a6d50496f27465498',
-            'version' => 'dev-335d635b1718b7801849662a6d50496f27465498',
-            'reference' => '335d635b1718b7801849662a6d50496f27465498',
+            'pretty_version' => 'dev-6d2b2d09e83a6808911d7c630057f01b5197ea0a',
+            'version' => 'dev-6d2b2d09e83a6808911d7c630057f01b5197ea0a',
+            'reference' => '6d2b2d09e83a6808911d7c630057f01b5197ea0a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
